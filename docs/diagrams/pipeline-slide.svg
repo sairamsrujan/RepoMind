@@ -32,7 +32,6 @@
   <!-- ════════════════════ ROW 1: STAGES 1–4 · OFFLINE INDEXING ═══════════════ -->
   <!-- ========================================================================= -->
   <rect x="24" y="64" width="1232" height="268" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-  <rect x="24" y="64" width="4" height="268" rx="2" fill="#2563eb"/>
   <text x="40" y="86" font-size="11.5" font-weight="700" fill="#2563eb">STAGES 1–4 · OFFLINE INGESTION &amp; INDEXING</text>
   <text x="365" y="86" font-size="10" fill="#64748b">(Runs once per repository · Reused on future queries if manifest matches)</text>
 
@@ -96,7 +95,7 @@
   <text x="314" y="172" font-size="8.5" font-weight="700" fill="#dc2626">No</text>
 
   <!-- Decision YES branch (Bypass over top clear corridor) -->
-  <path d="M256,152 L256,110 L1232,110 L1232,296" fill="none" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <path d="M256,152 L256,110 L1232,110 L1232,278" fill="none" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#agreen)"/>
   <text x="264" y="104" font-size="9" font-weight="700" fill="#16a34a">Yes (Manifest matches fingerprint → reuse index instantly)</text>
 
   <!-- Fetch → Chunk → Link → Embed -->
@@ -120,7 +119,7 @@
   <line x1="1068" y1="180" x2="1082" y2="180" stroke="#64748b" stroke-width="1.4" marker-end="url(#a)"/>
 
   <!-- Manifest → Ready Exit Point -->
-  <path d="M1218,180 L1232,180 L1232,296" fill="none" stroke="#0891b2" stroke-width="1.4"/>
+  <path d="M1218,180 L1232,180 L1232,278" fill="none" stroke="#0891b2" stroke-width="1.4" marker-end="url(#a)"/>
 
   <!-- Row 1 to Row 2 Transition Badge -->
   <rect x="1106" y="278" width="134" height="26" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
@@ -130,9 +129,8 @@
   <!-- ════════════════════ ROW 2: STAGES 5–7 · ONLINE QUERY PIPELINE ═══════════ -->
   <!-- ========================================================================= -->
   <rect x="24" y="348" width="1232" height="332" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-  <rect x="24" y="348" width="4" height="332" rx="2" fill="#16a34a"/>
-  <text x="40" y="370" font-size="11.5" font-weight="700" fill="#16a34a">STAGES 5–7 · ONLINE RETRIEVAL, GENERATION &amp; VERIFICATION</text>
-  <text x="480" y="370" font-size="10" fill="#64748b">(Executes on every question · Fully offline &amp; verifiable)</text>
+  <text x="50" y="370" font-size="11.5" font-weight="700" fill="#16a34a">STAGES 5–7 · ONLINE RETRIEVAL, GENERATION &amp; VERIFICATION</text>
+  <text x="490" y="370" font-size="10" fill="#64748b">(Executes on every question · Fully offline &amp; verifiable)</text>
 
   <!-- Stage 5: Ask Question Start -->
   <circle cx="54" cy="466" r="8" fill="#0f172a"/>
@@ -196,6 +194,10 @@
   <text x="963" y="587" text-anchor="middle" font-size="8.5" font-weight="600" fill="#d97706">2× pool · MMR disabled</text>
 
   <!-- ──── ROW 2 CONNECTORS & FLOW ──── -->
+  <!-- Direct Connection: Row 1 Index Ready → Row 2 Query Pipeline Start -->
+  <path d="M1173,304 L1173,340 L34,340 L34,466 L46,466" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#ablue)"/>
+  <text x="640" y="336" text-anchor="middle" font-size="9" font-weight="600" fill="#2563eb">Index ready on disk → Direct transition to Online Query &amp; Verification Pipeline</text>
+
   <!-- Start → Ask Question -->
   <line x1="62" y1="466" x2="74" y2="466" stroke="#64748b" stroke-width="1.4" marker-end="url(#a)"/>
 

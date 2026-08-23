@@ -9,7 +9,6 @@
 
   <!-- ================= BAND 1 · INGEST ================= -->
   <rect x="24" y="24" width="806" height="120" rx="8" fill="#f8fafc" stroke="#e9edf2"/>
-  <rect x="24" y="24" width="4" height="120" rx="2" fill="#2563eb"/>
   <text x="44" y="72" font-size="13" font-weight="700" fill="#2563eb">1 · INGEST</text>
   <text x="44" y="90" font-size="10.5" fill="#94a3b8">once per</text>
   <text x="44" y="104" font-size="10.5" fill="#94a3b8">repository</text>
@@ -34,7 +33,6 @@
 
   <!-- ================= BAND 2 · PROCESS ================= -->
   <rect x="24" y="190" width="806" height="100" rx="8" fill="#f8fafc" stroke="#e9edf2"/>
-  <rect x="24" y="190" width="4" height="100" rx="2" fill="#7c3aed"/>
   <text x="44" y="234" font-size="13" font-weight="700" fill="#7c3aed">2 · PROCESS</text>
   <text x="44" y="252" font-size="10.5" fill="#94a3b8">shape the</text>
   <text x="44" y="266" font-size="10.5" fill="#94a3b8">evidence</text>
@@ -51,7 +49,6 @@
 
   <!-- ================= BAND 3 · INDEX ================= -->
   <rect x="24" y="336" width="806" height="100" rx="8" fill="#f8fafc" stroke="#e9edf2"/>
-  <rect x="24" y="336" width="4" height="100" rx="2" fill="#0891b2"/>
   <text x="44" y="380" font-size="13" font-weight="700" fill="#0891b2">3 · INDEX</text>
   <text x="44" y="398" font-size="10.5" fill="#94a3b8">reused unless</text>
   <text x="44" y="412" font-size="10.5" fill="#94a3b8">config changes</text>
@@ -70,7 +67,6 @@
 
   <!-- ================= BAND 4 · QUERY ================= -->
   <rect x="24" y="482" width="806" height="170" rx="8" fill="#f8fafc" stroke="#e9edf2"/>
-  <rect x="24" y="482" width="4" height="170" rx="2" fill="#16a34a"/>
   <text x="44" y="556" font-size="13" font-weight="700" fill="#16a34a">4 · QUERY</text>
   <text x="44" y="574" font-size="10.5" fill="#94a3b8">every</text>
   <text x="44" y="588" font-size="10.5" fill="#94a3b8">question</text>

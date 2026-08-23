@@ -9,7 +9,6 @@
 
   <!-- ============ ROW 1 · INDEXING ============ -->
   <rect x="30" y="40" width="1220" height="290" rx="10" fill="#f8fafc" stroke="#e9edf2"/>
-  <rect x="30" y="40" width="5" height="290" rx="2.5" fill="#2563eb"/>
   <text x="52" y="172" font-size="17" font-weight="700" fill="#2563eb">1–3</text>
   <text x="52" y="196" font-size="17" font-weight="700" fill="#2563eb">INDEXING</text>
   <text x="52" y="222" font-size="12.5" fill="#94a3b8">once per</text>
@@ -69,7 +68,6 @@
 
   <!-- ============ ROW 2 · QUERY ============ -->
   <rect x="30" y="395" width="1220" height="290" rx="10" fill="#f8fafc" stroke="#e9edf2"/>
-  <rect x="30" y="395" width="5" height="290" rx="2.5" fill="#16a34a"/>
   <text x="52" y="530" font-size="17" font-weight="700" fill="#16a34a">4</text>
   <text x="52" y="554" font-size="17" font-weight="700" fill="#16a34a">QUERY</text>
   <text x="52" y="580" font-size="12.5" fill="#94a3b8">every</text>
