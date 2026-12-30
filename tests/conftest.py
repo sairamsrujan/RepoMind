@@ -131,3 +131,14 @@ def fixture_repo(tmp_path):
     _write_json(ctx.raw_releases_dir / "page_0001.json", releases)
 
     return ctx
+
+
+def pytest_addoption(parser):
+    parser.addoption("--integration", action="store_true",
+                     help="Run tests requiring local Ollama and model caches")
+
+
+def pytest_configure(config):
+    import os
+    if config.getoption("--integration"):
+        os.environ["REPOMIND_INTEGRATION"] = "1"

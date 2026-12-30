@@ -51,8 +51,7 @@ def check_ollama() -> bool:
         return False
 
     def present(model: str) -> bool:
-        base = model.split(":")[0]
-        return any(t == model or t.split(":")[0] == base for t in tags)
+        return model in tags
 
     missing = [m for m in (config.EMBEDDING_MODEL, config.GENERATION_MODEL)
                if not present(m)]
@@ -98,8 +97,8 @@ def check_grounded_answer(full_name: str, question: str) -> bool:
     import query_pipeline
     ctx, r, a, n, since, until, _ = _pipeline_for(full_name)
     pr = query_pipeline.answer_query(r, a, n, question, since, until)
-    if pr.empty or not pr.text.strip():
-        record(FAIL, "Grounded answer", f"empty answer for {full_name}")
+    if pr.empty or not pr.text.strip() or not pr.guard_pass or pr.refusal or pr.declined:
+        record(FAIL, "Grounded answer", f"no verified substantive answer for {full_name}")
         return False
     valid = len(pr.ref_report.valid_citations) if pr.ref_report else 0
     if valid < 1:
@@ -198,6 +197,7 @@ def check_cloud_and_fallback() -> bool:
 
     # Force a failure and confirm we still get a local answer.
     orig = config.GENERATION_API_KEY
+    orig_retries = config.GENERATION_API_MAX_RETRIES
     try:
         config.GENERATION_API_KEY = "deliberately-invalid"
         config.GENERATION_API_MAX_RETRIES = 0
@@ -216,6 +216,7 @@ def check_cloud_and_fallback() -> bool:
         return False
     finally:
         config.GENERATION_API_KEY = orig
+        config.GENERATION_API_MAX_RETRIES = orig_retries
 
 
 # --------------------------------------------------------------------------- #

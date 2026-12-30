@@ -1,0 +1,20 @@
+{
+  "source_sha256": {
+    "query_pipeline.py": "f2b03ff0c13aebf3aeefd6200893824a0c9e186b8f102530134886457c13c42b",
+    "guard/nli_verifier.py": "f342c2a16244e093312bbf41d991e384813f0ab79d3568c64e95511e7f4d9f11",
+    "guard/reference_validator.py": "2499a94c15322ee694c297c948dabe107995b1a88e3ee95b5c50b7f86c58427d",
+    "generation/answerer.py": "f373497a26296194be791d2489bea6a1f4c7e25cf80ee55cac3c7d8677d777f3",
+    "generation/prompt.py": "fc21229bd6107af5c47f830a4b7ecb771efca463e7f3bde3a76261689aa0c94b",
+    "retrieval/mmr.py": "8618886e7f3dfbb0561e68985ae239473a8bf3a2f555d516fe5050b9161ec37b",
+    "retrieval/reranker.py": "d9d2223b48a0ef0bb839d593215c45ac61adb79505c3526b5427f63075985bfb",
+    "scripts/demo_check.py": "a8cab1f1b689db6d0ab3325f55c21ca18341b7b61051766cd36f5bed3599713c",
+    "config.py": "4e5609758dbe62e70774646bab3446c045a1fe1d617a9678206b59ba231112ac"
+  },
+  "generator": "qwen2.5:7b-instruct",
+  "provider": "ollama",
+  "adaptive_retry": false,
+  "graph_expansion": false,
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "nli": "cross-encoder/nli-deberta-v3-base",
+  "selection": "first causal and first unanswerable in each mixed file"
+}

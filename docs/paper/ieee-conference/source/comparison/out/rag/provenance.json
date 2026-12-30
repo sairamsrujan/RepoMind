@@ -1,0 +1,11 @@
+{
+  "system": "rag",
+  "generator": "qwen2.5:7b-instruct",
+  "temperature": 0.1,
+  "max_tokens": 1024,
+  "retrieval": "dense only (Qwen3-Embedding, Chroma), top 6, no BM25, no RRF partner, no MMR, no reranker",
+  "guard": "none",
+  "prompt": "RepoMind's generation prompt (generation/prompt.py), unchanged",
+  "torch_device": "cpu",
+  "started": "2026-12-21T02:45:59+0530"
+}

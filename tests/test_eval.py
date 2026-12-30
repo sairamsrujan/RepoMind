@@ -7,12 +7,15 @@ import pytest
 import requests
 
 import config
+from tests.live import enabled
 from eval import metrics
 from eval.synth_questions import synthesize_gold_set
 from process import chunker, linker
 
 
 def _ollama_up() -> bool:
+    if not enabled():
+        return False
     try:
         requests.get(f"{config.OLLAMA_HOST}/api/tags", timeout=3)
         return True
@@ -81,9 +84,11 @@ def test_make_judge_defaults_local_without_keys(monkeypatch):
     assert callable(judge)
 
 
+@pytest.mark.integration
 @pytest.mark.skipif(not _ollama_up(), reason="Ollama not running")
 def test_local_judge_scores_faithfulness(monkeypatch):
     monkeypatch.setattr(config, "JUDGE_PROVIDER", "ollama")
+    monkeypatch.setattr(config, "JUDGE_CHAIN", [f"ollama:{config.JUDGE_MODEL_OLLAMA}"])
     out = metrics.judge_faithfulness_relevancy(
         "What was fixed?",
         "The startup crash was fixed by null-checking config [pr_101].",

@@ -50,9 +50,7 @@ def check_models_present() -> tuple[bool, str]:
         return False, f"could not list models: {exc}"
 
     def present(model: str) -> bool:
-        # Ollama tags include an implicit ":latest"; match on the base too.
-        base = model.split(":")[0]
-        return any(t == model or t.split(":")[0] == base for t in tags)
+        return model in tags
 
     missing = [m for m in (config.EMBEDDING_MODEL, config.GENERATION_MODEL)
                if not present(m)]
@@ -67,8 +65,8 @@ def check_hf_models_cached() -> tuple[bool, str]:
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     try:
         from sentence_transformers import CrossEncoder
-        CrossEncoder(config.RERANKER_MODEL, max_length=512)
-        CrossEncoder(config.NLI_MODEL, max_length=512)
+        CrossEncoder(config.RERANKER_MODEL, max_length=512, device=config.TORCH_DEVICE)
+        CrossEncoder(config.NLI_MODEL, max_length=512, device=config.TORCH_DEVICE)
         return True, "reranker + NLI resolved from local cache (offline)"
     except Exception as exc:  # noqa: BLE001
         return False, (f"reranker/NLI NOT cached — would need to download "
@@ -129,8 +127,8 @@ def check_github_token() -> tuple[bool, str]:
 def check_pinned_dependencies() -> tuple[bool, str]:
     """Installed versions must still match requirements.txt exactly.
 
-    The whole "runs unattended for a year" claim rests on these pins. A stray
-    `pip install` in the venv breaks reproducibility without any visible symptom.
+    Pins detect direct dependency drift; they do not guarantee unattended
+    operation or freeze transitive dependencies and model weights.
     """
     import re
     from importlib.metadata import PackageNotFoundError, version
@@ -246,8 +244,8 @@ def check_end_to_end() -> tuple[bool, str]:
     since, until = m["coverage"].get("since", ""), m["coverage"].get("until", "")
     pr = query_pipeline.answer_query(Retriever(ctx), Answerer(), NLIVerifier(),
                                      question, since, until)
-    if pr.empty or not pr.text.strip():
-        return False, f"empty answer for {ctx.slug!r}"
+    if pr.empty or not pr.text.strip() or not pr.guard_pass or pr.refusal or pr.declined:
+        return False, f"no verified substantive answer for {ctx.slug!r}"
     valid = len(pr.ref_report.valid_citations) if pr.ref_report else 0
     if valid < 1:
         return False, f"answer had no valid citation ({ctx.slug})"

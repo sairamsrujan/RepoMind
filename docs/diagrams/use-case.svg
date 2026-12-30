@@ -115,5 +115,5 @@
 
   <text x="30" y="650" font-size="11" fill="#94a3b8">Declining is an extension of "Ask a question", not a use case of its own: the user's goal is unchanged, only the outcome differs.</text>
   <text x="30" y="670" font-size="11" fill="#94a3b8">Retrieving and verifying are included because every answered question performs both, every time.</text>
-  <text x="30" y="690" font-size="11" fill="#94a3b8">Ollama embeds the query and can generate locally; a cloud model only generates or judges. Verifying calls nothing external — its cross-encoder ships with the app.</text>
+  <text x="30" y="690" font-size="11" fill="#94a3b8">Ollama embeds the query and can generate locally; a cloud model only generates or judges. Verifying calls nothing external — its model weights must be downloaded first.</text>
 </svg>

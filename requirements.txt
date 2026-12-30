@@ -1,5 +1,5 @@
-# RepoMind — exact pinned dependencies (Phase 9 freeze).
-# Pinned with `==` for reproducibility and 1+ year unattended operation.
+# RepoMind — exact direct dependency pins.
+# Transitive dependencies and downloaded model weights are not locked here.
 # Tested on macOS (Apple Silicon), Python 3.11.
 
 # --- UI ---

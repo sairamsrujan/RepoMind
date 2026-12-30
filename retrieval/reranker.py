@@ -19,8 +19,12 @@ def _load_cross_encoder(model_name: str):
         return _MODEL_CACHE[model_name]
     from sentence_transformers import CrossEncoder
 
-    model = CrossEncoder(model_name, max_length=512,
-                         device=config.TORCH_DEVICE)
+    try:
+        model = CrossEncoder(model_name, max_length=512,
+            device=config.TORCH_DEVICE, local_files_only=True)
+    except OSError:
+        model = CrossEncoder(model_name, max_length=512,
+            device=config.TORCH_DEVICE)
     _MODEL_CACHE[model_name] = model
     return model
 

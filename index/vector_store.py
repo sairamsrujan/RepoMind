@@ -128,6 +128,7 @@ def build_index(
         progress("sparse index built")
 
     stats = {
+        "embedding_model": embedder.model,
         "chunks": len(chunks),
         "contributors": len({c.get("author", "") for c in chunks if c.get("author")}),
         "embedding_dim": dim,
@@ -147,7 +148,7 @@ def _update_manifest_after_build(
         from core.repo_url import RepoRef
         m = manifest_mod.new_manifest(RepoRef(ctx.ref.owner, ctx.ref.name))
 
-    m["pipeline"]["embedding_model"] = config.EMBEDDING_MODEL
+    m["pipeline"]["embedding_model"] = stats["embedding_model"]
     m["pipeline"]["embedding_dim"] = stats["embedding_dim"]
     m["pipeline"]["chunker_version"] = config.CHUNKER_VERSION
     m["pipeline"]["reranker_model"] = config.RERANKER_MODEL
@@ -159,7 +160,7 @@ def _update_manifest_after_build(
         m["coverage"]["until"] = dates[-1]
 
     def _count(stype):
-        return sum(1 for c in chunks if c["source_type"] == stype)
+        return len({str(c["ref_id"]) for c in chunks if c["source_type"] == stype})
 
     m["coverage"]["commits"]["count"] = _count("commit")
     m["coverage"]["prs"]["count"] = _count("pr")

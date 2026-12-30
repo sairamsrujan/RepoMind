@@ -1,0 +1,11 @@
+{
+ "answerable": 215,
+ "rejected": 185,
+ "line_scope": 103,
+ "bare_number": 7,
+ "unverified": 155,
+ "uncited": 106,
+ "cited_passages": 382,
+ "cited_over_512_tokens": 102,
+ "cited_over_450_tokens": 119
+}

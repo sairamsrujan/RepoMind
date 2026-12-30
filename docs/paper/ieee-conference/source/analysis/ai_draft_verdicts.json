@@ -1,0 +1,826 @@
+{
+ "baseline|fastapi/fastapi|auto-factual-007": {
+  "verdict": "correct",
+  "note": "PR title states the reason (speed up coverage processing).",
+  "answers_question": true
+ },
+ "baseline|fastapi/fastapi|auto-causal-001": {
+  "verdict": "wrong",
+  "note": "Reverses the relation: the env variable is where the Click bug appeared; the PR's workaround is passing an empty value.",
+  "answers_question": true,
+  "kind": "contradicted"
+ },
+ "baseline|fastapi/fastapi|auto-causal-005": {
+  "verdict": "correct",
+  "note": "Matches the PR's What changed / Why sections.",
+  "answers_question": true
+ },
+ "baseline|fastapi/fastapi|auto-cross_commit-004": {
+  "verdict": "correct",
+  "note": "Release notes state the migration motivation.",
+  "answers_question": true
+ },
+ "baseline|fastapi/fastapi|auto-cross_commit-011": {
+  "verdict": "partly",
+  "note": "Attributes the scopes-declaration fix (#14455, deduplication) to the corner-case fix of a different PR (#14459).",
+  "answers_question": true
+ },
+ "baseline|fastapi/fastapi|auto-evolution-003": {
+  "verdict": "correct",
+  "note": "Paraphrases the PR's stated reason.",
+  "answers_question": true
+ },
+ "baseline|fastapi/fastapi|auto-evolution-005": {
+  "verdict": "correct",
+  "note": "Near-verbatim from the release notes.",
+  "answers_question": true
+ },
+ "baseline|pallets/click|auto-factual-002": {
+  "verdict": "correct",
+  "note": "PR fixes indentation of two code blocks.",
+  "answers_question": true
+ },
+ "baseline|pallets/click|auto-factual-008": {
+  "verdict": "correct",
+  "note": "Issue text states the separator difference.",
+  "answers_question": true
+ },
+ "baseline|pallets/click|auto-factual-009": {
+  "verdict": "correct",
+  "note": "PR title: fix bad merge in changes.",
+  "answers_question": true
+ },
+ "baseline|pallets/click|auto-cross_commit-009": {
+  "verdict": "correct",
+  "note": "Claims supported (issue #3572, fixed by PR #3653), but the answer does not give the cause the PR states (a regression from #2969).",
+  "answers_question": false
+ },
+ "baseline|pallets/click|auto-cross_commit-011": {
+  "verdict": "correct",
+  "note": "PR #3676 restores a test change lost in the #3674 merge.",
+  "answers_question": true
+ },
+ "baseline|pallets/click|auto-evolution-002": {
+  "verdict": "correct",
+  "note": "Commit title: streamline option flag management (#3641).",
+  "answers_question": true
+ },
+ "baseline|psf/black|auto-factual-004": {
+  "verdict": "partly",
+  "note": "The fix is listed under Hatchling v1.16.1, not Hatch v1.16.1; the answer follows the question's wrong package name.",
+  "answers_question": true
+ },
+ "baseline|psf/black|auto-factual-005": {
+  "verdict": "correct",
+  "note": "The issue's code raises RuntimeError on an unexpected status code.",
+  "answers_question": true
+ },
+ "baseline|psf/black|auto-factual-011": {
+  "verdict": "correct",
+  "note": "Sphinx 9.0.0 release notes in the Dependabot PR state the parameter change.",
+  "answers_question": true
+ },
+ "baseline|psf/black|auto-causal-007": {
+  "verdict": "correct",
+  "note": "Commit title: fix PIP_UPLOADED_PRIOR_TO in Dockerfile.",
+  "answers_question": true
+ },
+ "baseline|psf/black|auto-evolution-009": {
+  "verdict": "partly",
+  "note": "The motivation matches, but PR #4957 only documented --force-exclude for pre-commit; it did not add the option.",
+  "answers_question": true
+ },
+ "baseline|psf/requests|auto-factual-002": {
+  "verdict": "correct",
+  "note": "Dependabot PR bodies list the rebase command.",
+  "answers_question": true
+ },
+ "baseline|psf/requests|auto-factual-003": {
+  "verdict": "correct",
+  "note": "Dependabot PR bodies list the command.",
+  "answers_question": true
+ },
+ "baseline|psf/requests|auto-factual-004": {
+  "verdict": "correct",
+  "note": "setup-python release notes state the path traversal fix.",
+  "answers_question": true
+ },
+ "baseline|psf/requests|auto-factual-006": {
+  "verdict": "correct",
+  "note": "Dependabot PR bodies state this behaviour.",
+  "answers_question": true
+ },
+ "baseline|psf/requests|auto-causal-003": {
+  "verdict": "correct",
+  "note": "PR #7576 states the relative link did not work inside .github.",
+  "answers_question": true
+ },
+ "baseline|psf/requests|auto-cross_commit-005": {
+  "verdict": "partly",
+  "note": "Issue #2018 attributes the interference with the proxies argument to proxy precedence; the answer attributes it to urllib ignoring trust_env, a separate point in the same issue.",
+  "answers_question": true
+ },
+ "baseline|psf/requests|auto-cross_commit-011": {
+  "verdict": "correct",
+  "note": "PR #7345 states the problem it fixes.",
+  "answers_question": true
+ },
+ "baseline|pydantic/pydantic|auto-factual-011": {
+  "verdict": "correct",
+  "note": "PR title: Fix Skill layout.",
+  "answers_question": true
+ },
+ "baseline|pydantic/pydantic|auto-causal-004": {
+  "verdict": "correct",
+  "note": "Supported by the pymdown-extensions commit listed in a Dependabot PR; the change is in that dependency's documentation.",
+  "answers_question": true
+ },
+ "baseline|pydantic/pydantic|auto-causal-007": {
+  "verdict": "correct",
+  "note": "Supported, but a why-question answered with what changed; the cited commit gives no reason.",
+  "answers_question": false
+ },
+ "baseline|pydantic/pydantic|auto-cross_commit-005": {
+  "verdict": "correct",
+  "note": "Issue #12514 quotes the documentation's explanation.",
+  "answers_question": true
+ },
+ "baseline|pydantic/pydantic|auto-cross_commit-010": {
+  "verdict": "correct",
+  "note": "Restates the PR #13037 summary.",
+  "answers_question": true
+ },
+ "repomind|pallets/click|auto-evolution-004": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PRs #3262/#3165/#3290/#3295 all describe the inconsistency; the answer asserts #3295 is the one that fixed it, which the records do not establish."
+ },
+ "repomind|pallets/click|auto-evolution-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3248: reorder by precedence (issue #2879) so explicit values can be detected with a comparison."
+ },
+ "repomind|pallets/click|auto-evolution-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3430: #3423 hinted at inconsistent deprecated messages; discussion on #2902 recalled duplicates."
+ },
+ "repomind|pallets/click|auto-evolution-008": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #2636 shows print(..., file=sys.stderr) is not captured; the answer restates the symptom as the cause and says the issue 'suggests modifying the test to ensure capture', whereas the modified test demonstrates the bug."
+ },
+ "repomind|pallets/click|auto-evolution-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3369: start is a cmd.exe built-in, so shell=True is needed for non-local URLs."
+ },
+ "repomind|psf/black|auto-factual-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #4836: could not commit directly to main because it is a protected branch."
+ },
+ "repomind|psf/black|auto-factual-003": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "Restates the PR #4904 title; the reason (main is protected, a PR is required) is in the PR but not given."
+ },
+ "repomind|psf/black|auto-factual-004": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "The Dependabot release notes list this fix under Hatchling v1.16.1, not Hatch v1.16.1; the answer adopts the question's premise."
+ },
+ "repomind|psf/black|auto-factual-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5128 (wcwidth bump) lists commit 82c83e1 'Bump requests from 2.32.5 to 2.33.0 in /docs' (wcwidth's docs)."
+ },
+ "repomind|psf/black|auto-factual-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #4811: comments between fmt: off/on were reformatted (issue #1245)."
+ },
+ "repomind|psf/black|auto-factual-008": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5158 title."
+ },
+ "repomind|psf/black|auto-factual-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #5002 and PR #5003: Atom sunset in Dec 2022; links resolve to the sunset announcement."
+ },
+ "repomind|psf/black|auto-factual-012": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5139: fmt: skip cleared the prefix on the NEWLINE/INDENT boundary, losing # type: ignore and failing the AST check."
+ },
+ "repomind|psf/black|auto-causal-001": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #4773 added arm builds (fixes #4418); the first sentence gives the feature request itself as the reason no arm binary existed."
+ },
+ "repomind|psf/black|auto-causal-003": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5185: T->t normalisation was omitted when t-strings were added in #4805."
+ },
+ "repomind|psf/black|auto-causal-004": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "PR #4857 says 'Closes #4846'; the question ('this pull request') is ambiguous and targets PR #4789."
+ },
+ "repomind|psf/black|auto-causal-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Commit 33de187: fix PIP_UPLOADED_PRIOR_TO in Dockerfile (#5293)."
+ },
+ "repomind|psf/black|auto-cross_commit-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #4803: fresh analysis for every file and never updates the cache."
+ },
+ "repomind|psf/black|auto-cross_commit-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #4899: check in visit_atom for more than one string leaf."
+ },
+ "repomind|psf/black|auto-cross_commit-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #4773: arm builder so arm users get the binary; fixes #4418."
+ },
+ "repomind|psf/black|auto-cross_commit-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5222: dead fields never read anywhere."
+ },
+ "repomind|psf/black|auto-cross_commit-008": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #4951: the tokenizer emitted DEDENT on physical indentation during backslash continuations."
+ },
+ "repomind|psf/black|auto-cross_commit-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5096 / commit 825c249: _validate_msg checked pragmas only on the string leaves."
+ },
+ "repomind|psf/black|auto-cross_commit-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Release 26.5.1: unstable formatting of annotated assignments with an inline comment in the subscript (#5130)."
+ },
+ "repomind|psf/black|auto-cross_commit-011": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5241: omitting the parens re-parented the comment; can_omit_invisible_parens now returns false."
+ },
+ "repomind|psf/black|auto-evolution-001": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "Restates issue #2491 and its 'should probably be consistent'; gives no reason."
+ },
+ "repomind|psf/black|auto-evolution-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5201: BLACK_CACHE_DIR cannot be set for a pre-commit hook, so a --cache-dir option; PR #5022 adds a docstring."
+ },
+ "repomind|psf/black|auto-evolution-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #4437 and PR #4772: one message for both causes; the fix reports old Vim and missing Python 3 separately."
+ },
+ "repomind|psf/black|auto-evolution-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #4729 (yanked click 8.2.2) and PR #4750 (UNSET sentinel for click >= 8.3.0)."
+ },
+ "repomind|psf/black|auto-evolution-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #4721: a tuple default with action='append' fails on .append; default=[] would work."
+ },
+ "repomind|psf/black|auto-evolution-008": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5019 release notes: v8 adds direct downloads and makes digest checks enforced (marked breaking)."
+ },
+ "repomind|psf/black|auto-evolution-009": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PRs #4909/#4957/#4898 only document --force-exclude for pre-commit; the answer adopts the premise that the option was added for it (same pattern as run 1)."
+ },
+ "repomind|psf/black|auto-evolution-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #5148: leading tabs expanded with 8-column stops while code uses 4; fixed to 4-space columns."
+ },
+ "repomind|psf/requests|auto-factual-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Dependabot PR bodies: comment '@dependabot rebase'."
+ },
+ "repomind|psf/requests|auto-factual-003": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Dependabot PR bodies list the show-ignore-conditions command."
+ },
+ "repomind|psf/requests|auto-factual-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #7026 release notes: setuptools 78.1.1 fixes path traversal in PackageIndex.download."
+ },
+ "repomind|psf/requests|auto-factual-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #7068: no_proxy in proxies was not fully honoured and NO_PROXY not always checked."
+ },
+ "repomind|psf/requests|auto-factual-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Dependabot PR bodies: ignore this minor version closes the PR and stops further PRs for it."
+ },
+ "repomind|psf/requests|auto-factual-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #6453: the redirect location with non-ASCII characters fails in to_native_string(location, 'utf8')."
+ },
+ "repomind|psf/requests|auto-factual-011": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #7257: 'This pull request was automatically generated by AI.'"
+ },
+ "repomind|psf/requests|auto-factual-013": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #7032 and PR #7109: no explicit way to install simplejson; an extra makes the relationship explicit."
+ },
+ "repomind|psf/requests|auto-causal-001": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "PR #7316 records the timeout change; the stated purpose is a restatement, and the PR says the root cause is unclear."
+ },
+ "repomind|psf/requests|auto-causal-003": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #7576: the relative link did not work inside .github."
+ },
+ "repomind|psf/requests|auto-causal-004": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Cites PR #7138 (wrong package_data key for LICENSE and NOTICE) for NOTICE and AUTHORS.rst; AUTHORS.rst is not in #7138, and PR #7046 gives a different reason."
+ },
+ "repomind|psf/requests|auto-causal-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PRs #7448/#7424/#7216: f-strings rendered the bytes repr of UTF-8 encoded credentials."
+ },
+ "repomind|psf/requests|auto-cross_commit-003": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #7456 is right about TYPE_CHECKING-only imports; the claim that PEP 563 annotations are 'only evaluated if TYPE_CHECKING is defined' misstates the mechanism."
+ },
+ "repomind|psf/requests|auto-cross_commit-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #7564 and PR #7582: FileNotFoundError for missing TLS material; .filename comparison."
+ },
+ "repomind|psf/requests|auto-cross_commit-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #2018: trust_env=False is not passed to urllib, which still uses environment proxies."
+ },
+ "repomind|psf/requests|auto-cross_commit-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #4795 and PR #7300: raw .endswith() match without domain boundaries."
+ },
+ "repomind|psf/requests|auto-cross_commit-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #6949 and PR #7224: httpbin adds a dynamic X-Amzn-Trace-Id header."
+ },
+ "repomind|psf/requests|auto-cross_commit-008": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #7015: http.CookieJar needs EmailMessage; CaseInsensitiveDict was provided."
+ },
+ "repomind|psf/requests|auto-cross_commit-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #7076: Python 3.9 reached end of life on 5 Oct 2025."
+ },
+ "repomind|psf/requests|auto-cross_commit-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PRs #7212/#7128/#7346 and issue #5950: 'if toReturn:' is False for empty strings."
+ },
+ "repomind|psf/requests|auto-cross_commit-011": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #7335 and PR #7345: RFC 7230 forbids control characters; only CR/LF were rejected."
+ },
+ "repomind|psf/requests|auto-cross_commit-012": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #7353: html_sidebars uses sidebarlogo.html (no linked logo) except on index."
+ },
+ "repomind|psf/requests|auto-evolution-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Rejects the question's premise: PR #7081 shows an intermediate step (4.30.8 to 4.31.2)."
+ },
+ "repomind|psf/requests|auto-evolution-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #6279: the chunked path uses conn._get_conn and sends manually instead of conn.urlopen."
+ },
+ "repomind|psf/requests|auto-evolution-008": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "Issues #7140/#7141 report the WHATWG-like backslash handling; no explanation is given in the records, and none is invented."
+ },
+ "repomind|psf/requests|auto-evolution-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PRs #7491/#7197: urlparse moves text after ';' into params, truncating the digest uri."
+ },
+ "repomind|psf/requests|auto-evolution-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #7197 and issue #6990: semicolon params dropped by urlparse; covers the semicolon part of the question."
+ },
+ "repomind|psf/requests|auto-evolution-011": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "Issue #5316 itself says it may not be supported and gives no fix; the answer says exactly that."
+ },
+ "repomind|pydantic/pydantic|auto-factual-011": {
+  "verdict": "correct",
+  "note": "PR title: Fix Skill layout.",
+  "answers_question": true,
+  "reused": "run1"
+ },
+ "repomind|pydantic/pydantic|auto-factual-012": {
+  "verdict": "correct",
+  "note": "PR #13566 bumps pypa/gh-action-pypi-publish from 1.14.0 to 1.14.1.",
+  "reused": "rescore"
+ },
+ "repomind|pydantic/pydantic|auto-factual-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Commit/PR #13584: try Format.VALUE before FORWARDREF."
+ },
+ "repomind|pydantic/pydantic|auto-factual-004": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #12146 requested it and PR #12650 proposes it; 'can now be used' assumes a merge the records do not show."
+ },
+ "repomind|pydantic/pydantic|auto-factual-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #12841: val_json_bytes is the input encoding in validation mode, ser_json_bytes the output encoding in serialization mode."
+ },
+ "repomind|pydantic/pydantic|auto-factual-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #12300 proposes an ascii_only option."
+ },
+ "repomind|pydantic/pydantic|auto-factual-013": {
+  "verdict": "wrong",
+  "answers_question": false,
+  "note": "PR #13522 says calls == [1, 1] is the behaviour on 2.13.4 and [1] with the PR; the answer says the PR makes the validator run exactly twice (reversed; NLI 0.911).",
+  "kind": "contradicted"
+ },
+ "repomind|pydantic/pydantic|auto-causal-001": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #12906: Rust 1.94 warns that && suffices and short-circuits."
+ },
+ "repomind|pydantic/pydantic|auto-causal-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #12680: the error 'needs field ... to be of type Literal' when the Literal is wrapped in RootModel."
+ },
+ "repomind|pydantic/pydantic|auto-causal-003": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #12079 and PR #12438: InitVar fields assigned Field() were not collected by collect_dataclass_fields; the answer locates the bug in __post_init__ handling."
+ },
+ "repomind|pydantic/pydantic|auto-causal-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #12433 quotes the warning: validate_default is field-specific metadata for Annotated or assignment."
+ },
+ "repomind|pydantic/pydantic|auto-causal-007": {
+  "verdict": "wrong",
+  "answers_question": false,
+  "note": "PR #13518 only says it replaces #13497; #13497 already encodes str to UTF-8 so non-ASCII secrets work. The stated motivation (a regression, ASCII-only support, a TypeError) is not in #13518 and is contradicted by #13497.",
+  "kind": "contradicted"
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-001": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #12792: TypeAliasType yields a definition-ref the discriminator logic did not unwrap, so all validators ran; tying this to the duplicated error text of issue #11043 is the answer's inference."
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-003": {
+  "verdict": "wrong",
+  "answers_question": false,
+  "note": "Explains the Python 3.14 ClassVar/lazy-annotation failure (issue #12393) with PR #13106, an unrelated fix for a runtime extra='allow' override (NLI 0.522).",
+  "kind": "misattributed"
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #12918: extras iterator did not check collisions with serialized field keys."
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #12514 quotes the docs: PositiveInt takes precedence over Field constraints."
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #13007 and PR #13010: None host values were not accepted by MultiHostUrl.build."
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #12647 and PR #12946: MRO loop per class; early exit for processed bases."
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #13037 and issue #12947: validate pinned runtime dependencies at build time."
+ },
+ "repomind|pydantic/pydantic|auto-cross_commit-011": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #13215 and PR #13238: create_generic_submodel never copies __slots__."
+ },
+ "repomind|pydantic/pydantic|auto-evolution-001": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #12940: cached_property values live in __dict__, which model_copy copies wholesale."
+ },
+ "repomind|pydantic/pydantic|auto-evolution-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #12240: the many keyword arguments to SchemaSerializer.to_json cost time in PyO3 argument parsing."
+ },
+ "repomind|pydantic/pydantic|auto-evolution-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #12300 and PR #12907: a boolean flag instead of an unintuitive regex."
+ },
+ "repomind|pydantic/pydantic|auto-evolution-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #12556: configuration does not propagate globally; a global option is proposed."
+ },
+ "repomind|pydantic/pydantic|auto-evolution-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #6615: adding __init__ replicating the __new__ type-checking block fixes mypy inference."
+ },
+ "repomind|pydantic/pydantic|auto-evolution-010": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #12488 drops PyPy 3.10 to simplify the matrix before larger test changes; 'address performance issues' misreads its remark that PyPy was apparently slow, and PyPy 3.9 is not covered."
+ },
+ "repomind|fastapi/fastapi|auto-factual-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14965 title: exclude benchmark tests to speed up coverage processing.",
+  "reused": "run2-gpu-segment"
+ },
+ "repomind|fastapi/fastapi|auto-factual-010": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #2008 requests automatic OPTIONS responses so a React frontend can build forms without duplicating field definitions.",
+  "reused": "run2-gpu-segment"
+ },
+ "repomind|fastapi/fastapi|auto-factual-002": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #14458 fixed support for class (not instance) dependencies with a coroutine __call__; the answer keeps the question's premise that the fix 'used a class dependency'."
+ },
+ "repomind|fastapi/fastapi|auto-factual-004": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #15300 is not tied to Python 3.10 and is merged with the separate PR #14485."
+ },
+ "repomind|fastapi/fastapi|auto-factual-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #14271: the security section of openapi.json is omitted in 0.120.3, unlike 0.120.2."
+ },
+ "repomind|fastapi/fastapi|auto-factual-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14777: viewport meta tag to improve Swagger UI on mobile devices."
+ },
+ "repomind|fastapi/fastapi|auto-factual-013": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #15876: not needed because the workflows do not check out PR branches."
+ },
+ "repomind|fastapi/fastapi|auto-causal-001": {
+  "verdict": "wrong",
+  "answers_question": false,
+  "note": "Same reversal as run 1: PR #15151 says the Click bug appeared when the value was passed via the environment variable; the answer gives the bug as the reason for using the variable (NLI 0.959).",
+  "kind": "contradicted"
+ },
+ "repomind|fastapi/fastapi|auto-causal-003": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "Circular: says work is mixed because it is alternated and mixed (issue #10370); nothing unsupported, but no reason."
+ },
+ "repomind|fastapi/fastapi|auto-cross_commit-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14301: get_parameterless_sub_dependant ignored depends.scope; aligns with user expectations.",
+  "reused": "run2-gpu-segment"
+ },
+ "repomind|fastapi/fastapi|auto-causal-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #15932 (and the parallel #15933): default branch explicitly; actions/checkout@v7 refuses fork PR code in pull_request_target."
+ },
+ "repomind|fastapi/fastapi|auto-causal-006": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #15300 is not tied to Python 3.10 and is merged with the separate PR #14485."
+ },
+ "repomind|fastapi/fastapi|auto-cross_commit-001": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14616 and release 0.128.2: Form() treated Json[list[str]] as a sequence, causing a TypeError."
+ },
+ "repomind|fastapi/fastapi|auto-cross_commit-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14448: unwrap wraps/partials at all levels to detect async callables."
+ },
+ "repomind|fastapi/fastapi|auto-cross_commit-003": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14962 and release 0.130.0: Rust serialization with a Pydantic response model, 2x or more faster."
+ },
+ "repomind|fastapi/fastapi|auto-cross_commit-011": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #14454 is right, but the fix in commit 0ec4baf is PR #14455; the answer folds it into the separate PR #14459.",
+  "reused": "run2-gpu-segment"
+ },
+ "repomind|fastapi/fastapi|auto-evolution-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #15745: preserve router/route instances instead of cloning; intermediate inclusion classes."
+ },
+ "repomind|fastapi/fastapi|auto-evolution-003": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14486: not feasible to list all links; some links now point to products."
+ },
+ "repomind|fastapi/fastapi|auto-evolution-004": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "Commit f6f3d25 lists dependabot and Yurii Motov as co-authors; the answer restates this and says the evidence gives no reason."
+ },
+ "repomind|fastapi/fastapi|auto-evolution-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #14262: scope='request' (default) and scope='function'; naming discussed."
+ },
+ "repomind|pallets/click|auto-factual-002": {
+  "verdict": "correct",
+  "note": "PR fixes indentation of two code blocks.",
+  "answers_question": true,
+  "reused": "run1"
+ },
+ "repomind|fastapi/fastapi|auto-evolution-010": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Release 0.128.1 lists PR #14757 (dependency install command) and #14753 (return annotations); the stated purpose ('clarity and accuracy', 'user experience') is not in the sources (NLI 0.50-0.62)."
+ },
+ "repomind|pallets/click|auto-factual-001": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #3391 motivates the capture modes by #3384 (dup2-based tests broke); the answer gives capturing logging output (issue #2497) as the particular reason, which the cited PR does not state."
+ },
+ "repomind|pallets/click|auto-factual-003": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3312 and issue #3059: show COMMAND as optional with invoke_without_command; PRs #3507/#3578 related."
+ },
+ "repomind|pallets/click|auto-factual-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3578: choices were double-bracketed when optional; mirrors the fix in #3507."
+ },
+ "repomind|pallets/click|auto-factual-015": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3508: cherry-pick #3504 to stable for the 8.4.2 release.",
+  "reused": "run2-gpu-segment"
+ },
+ "repomind|pallets/click|auto-causal-003": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #3044 explains why decorators.pyi helps IDEs; the answer adopts the question's premise that it was made 'instead of' adding it to Click, which the issue proposes doing.",
+  "reused": "run2-gpu-segment"
+ },
+ "repomind|pallets/click|auto-factual-008": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #2771: requires a non-whitespace separator to avoid the ambiguity of #2537."
+ },
+ "repomind|pallets/click|auto-factual-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3390: fix bad merge in changes."
+ },
+ "repomind|pallets/click|auto-factual-013": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3470 / commit d15f3c2: flaky in parallel execution on macOS free-threaded 3.14t."
+ },
+ "repomind|pallets/click|auto-factual-014": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3470: temporarily skipped until the parallel flakiness is resolved."
+ },
+ "repomind|pallets/click|auto-causal-001": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #2986 gives two separate reasons (native ANSI on Windows >= 10; Colorama unmaintained since 2022); the answer says the lack of maintenance makes it unnecessary on Windows 10."
+ },
+ "repomind|pallets/click|auto-causal-006": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #3089: Click-generated help plus a low-level path for libraries such as Rich.",
+  "reused": "run2-gpu-segment"
+ },
+ "repomind|pallets/click|auto-causal-004": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3245: remove the last shell=True; PR #3330 follow-up adds docs and tests."
+ },
+ "repomind|pallets/click|auto-causal-007": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #2994 and PRs #3307/#3440/#3216/#3331: unquoted explorer /select path; quote it."
+ },
+ "repomind|pallets/click|auto-causal-008": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #2827: the reporter suspects CliRunner's isolation replacing sys.stdout/stderr; the answer keeps the hedge."
+ },
+ "repomind|pallets/click|auto-cross_commit-002": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3248: reorder by precedence (issue #2879) so explicit values can be detected with a comparison."
+ },
+ "repomind|pallets/click|auto-cross_commit-003": {
+  "verdict": "correct",
+  "answers_question": false,
+  "note": "Issue #2012 and PR #3363 (auto-detect UNPROCESSED for non-basic flag_value); does not state the cause (flag_value passed through ParamType.convert)."
+ },
+ "repomind|pallets/click|auto-cross_commit-005": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3288: stdin pipe not flushed after each write."
+ },
+ "repomind|pallets/click|auto-cross_commit-007": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "Issue #3111 reports the 8.3.0 default/flag_value change for a single negative flag; the answer's mechanism ('always returns the flag_value instead of True') is muddled and is applied to the --with/--without pair of issue #3403, which is not cited."
+ },
+ "repomind|pallets/click|auto-cross_commit-009": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PRs #3646/#3584: since 8.4.0 the prompt bypasses echo()'s should_strip_ansi; CliRunner writes it directly."
+ },
+ "repomind|pallets/click|auto-cross_commit-011": {
+  "verdict": "partly",
+  "answers_question": true,
+  "note": "PR #3676: the test change from #3505 was lost in #3674; the answer says it was lost in the merge of #3505."
+ },
+ "repomind|pallets/click|auto-cross_commit-012": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PRs #3514/#3564/#3579: under -Wdefault the warning is not raised, the command exits 0, and the assertions fail."
+ },
+ "repomind|pallets/click|auto-evolution-001": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "PR #3344: the hint suggested a help name shadowed by a subcommand option; uses get_help_option_names."
+ },
+ "repomind|pallets/click|auto-evolution-003": {
+  "verdict": "correct",
+  "answers_question": true,
+  "note": "Issue #2886: rst files and an md index could not be combined."
+ }
+}

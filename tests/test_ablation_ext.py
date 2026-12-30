@@ -8,6 +8,7 @@ import pytest
 import requests
 
 import config
+from tests.live import enabled
 from eval import ablation
 
 
@@ -64,6 +65,8 @@ def test_format_golden_ablation_runs():
 
 
 def _ready(slug: str) -> bool:
+    if not enabled():
+        return False
     from core.context import RepositoryContext
     from core.repo_url import parse_repo_url
     try:
@@ -73,6 +76,7 @@ def _ready(slug: str) -> bool:
     return RepositoryContext.for_ref(parse_repo_url(slug)).manifest_path.exists()
 
 
+@pytest.mark.integration
 @pytest.mark.skipif(not _ready("acme/widgets"),
                     reason="Ollama down or acme/widgets not indexed")
 def test_run_golden_ablation_live(monkeypatch):

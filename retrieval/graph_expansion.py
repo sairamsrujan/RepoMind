@@ -17,7 +17,7 @@ Design constraints:
     decides the final ordering, so a useless neighbour is ranked away rather
     than displacing a good hit.
   * **Bounded.** Every added candidate costs a cross-encoder pass later, which
-    is the dominant query latency (HANDOFF.md §3.2). Expansion is capped per
+    is the dominant query latency on the reference CPU environment. Expansion is capped per
     seed and overall.
   * **Data only.** Reads ``links.json`` from the repository context; imports
     nothing from ``eval/`` and adds no new dependency.

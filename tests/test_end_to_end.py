@@ -9,12 +9,15 @@ import pytest
 import requests
 
 import config
+from tests.live import enabled
 from guard.reference_validator import validate_references
 from index import vector_store
 from process import chunker, linker
 
 
 def _ollama_up() -> bool:
+    if not enabled():
+        return False
     try:
         requests.get(f"{config.OLLAMA_HOST}/api/tags", timeout=3)
         return True
@@ -22,7 +25,7 @@ def _ollama_up() -> bool:
         return False
 
 
-pytestmark = pytest.mark.skipif(not _ollama_up(), reason="Ollama not running")
+pytestmark = [pytest.mark.integration, pytest.mark.skipif(not _ollama_up(), reason="Ollama not running")]
 
 
 def test_full_pipeline_answers_and_guards(fixture_repo):
@@ -52,3 +55,10 @@ def test_full_pipeline_answers_and_guards(fixture_repo):
     # Every inline citation must resolve to a retrieved chunk.
     report = validate_references(result.text, retrieved)
     assert report.is_valid, f"fabricated citations: {report.invalid_citations}"
+    from guard.nli_verifier import NLIVerifier
+    from query_pipeline import answer_query
+    verified = answer_query(retriever, Answerer(), NLIVerifier(),
+                            "How was the startup crash fixed?",
+                            "2024-03-01", "2024-03-10")
+    assert verified.guard_pass and not verified.refusal and not verified.declined
+    assert "null" in verified.text.lower()

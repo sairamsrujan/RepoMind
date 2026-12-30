@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Phase G3: build an offline wheelhouse + model-cache archive, and record an
-# exact environment snapshot into ENVIRONMENT.md. See ENVIRONMENT.md for the
+# exact environment snapshot into docs/ENVIRONMENT.md. See docs/ENVIRONMENT.md for the
 # matching restore procedure. Safe to re-run.
 set -euo pipefail
 
@@ -26,7 +26,7 @@ for pat in \
   fi
 done
 
-echo "==> [3/3] Recording environment snapshot into ENVIRONMENT.md..."
+echo "==> [3/3] Recording environment snapshot into docs/ENVIRONMENT.md..."
 SNAP="$(mktemp)"
 {
   echo "## Snapshot"
@@ -45,14 +45,14 @@ SNAP="$(mktemp)"
   echo '```'
 } > "$SNAP"
 
-# Rebuild ENVIRONMENT.md: keep everything outside the SNAPSHOT markers, replace
+# Rebuild docs/ENVIRONMENT.md: keep everything outside the SNAPSHOT markers, replace
 # the content between them with the fresh snapshot.
 awk -v snapfile="$SNAP" '
   /<!-- SNAPSHOT:BEGIN -->/ { print; while ((getline l < snapfile) > 0) print l; skip=1; next }
   /<!-- SNAPSHOT:END -->/   { skip=0 }
   skip != 1 { print }
-' ENVIRONMENT.md > ENVIRONMENT.md.tmp && mv ENVIRONMENT.md.tmp ENVIRONMENT.md
+' docs/ENVIRONMENT.md > docs/ENVIRONMENT.md.tmp && mv docs/ENVIRONMENT.md.tmp docs/ENVIRONMENT.md
 rm -f "$SNAP"
 
-echo "==> Done. wheelhouse/ built and ENVIRONMENT.md snapshot updated."
+echo "==> Done. wheelhouse/ built and docs/ENVIRONMENT.md snapshot updated."
 echo "    Keep wheelhouse/ on external storage (it is gitignored)."

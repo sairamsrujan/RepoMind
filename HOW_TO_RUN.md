@@ -1,231 +1,157 @@
-# How to Run RepoMind
+# Setup and operation
 
-Everything you need to start the app, verify it works, and fix it if it doesn't.
-Written to still make sense months from now.
+## Install
 
----
-
-## 1. Quick start (if it's already set up on this machine)
+Use Python 3.11 and install [Ollama](https://ollama.com/). The reference machine
+is macOS Apple Silicon with 16 GB RAM; run one model-heavy job at a time.
 
 ```bash
-cd /path/to/RepoMind
-open -a Ollama
-.venv/bin/streamlit run app.py
-```
-
-Then open **http://localhost:8501**.
-
-To stop the app: press `Ctrl+C` in the terminal, or run `pkill -f "streamlit run app.py"`.
-
----
-
-## 2. Before a demo — always run this first
-
-```bash
-cd /path/to/RepoMind
-.venv/bin/python scripts/demo_check.py
-```
-
-It exercises exactly what an evaluator will see and prints `DEMO READY ✅` or
-tells you what is broken:
-
-| Check | Why it matters in the demo |
-|---|---|
-| Ollama + models present | The app cannot answer without them |
-| Indexed repositories load | You need something to show |
-| Grounded answer + real citations | The citations must be clickable |
-| Guard catches a fake citation | Your headline "it can't hallucinate" moment |
-| Refuses a made-up premise | Proves it says "I don't know" |
-| Flags out-of-coverage dates | Proves it knows its own limits |
-| Evolution graph has links | The visual everyone reacts to |
-| Cloud works **and** falls back | Proves the demo survives bad wifi |
-
-**Run this before every presentation.** It takes a couple of minutes and removes
-the risk of finding out live that something broke.
-
----
-
-## 3. Monthly health check (during the months before the final evaluation)
-
-```bash
-cd /path/to/RepoMind
-.venv/bin/python scripts/smoke_test.py
-```
-
-This is the long-term insurance. It additionally confirms the reranker and NLI
-models still load **offline** from the local cache and runs the full test suite.
-If it says `ALL CHECKS PASSED`, the project is healthy.
-
-Put a monthly reminder in your calendar. This one habit is what protects you
-against environment drift over nine months.
-
----
-
-## 4. Using the app
-
-1. Paste a public GitHub repo URL (e.g. `https://github.com/psf/requests`) or
-   just `owner/name`, set the months window, click **Index / Open**.
-2. Already-indexed repos load instantly (the index is reused, not rebuilt).
-   Switch between them from the sidebar.
-3. Ask a question. You get an answer with inline citations that link to the real
-   commits, PRs, and issues, plus guard badges showing whether the answer was
-   verified.
-4. Panels available: **stats**, **evolution graph** (issue ↔ PR ↔ commit ↔
-   release), **evaluation metrics**, **recent questions**, and
-   **export answer to Markdown**.
-
-### Repos currently indexed
-
-| Repo | Good for showing |
-|---|---|
-| `pallets/click` | Rich evolution graph (570 PRs, 376 links) |
-| `psf/requests` | Well-known project, 658 PRs |
-| `fastapi/fastapi` | Large corpus (1,885 chunks) |
-| `acme/widgets` | Tiny synthetic repo — fast, predictable answers |
-
----
-
-## 5. First-time setup (new machine, or if `.venv` is missing)
-
-```bash
-cd /path/to/RepoMind
 python3.11 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
-
-Install [Ollama](https://ollama.com), then pull the two pinned models:
-
-```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
 ollama pull qwen3-embedding:0.6b
 ollama pull qwen2.5:7b-instruct
 ```
 
-Create `.env` in the project root (it is gitignored — never commit it):
+Start Ollama (`open -a Ollama` on macOS, or `ollama serve` where appropriate).
+Set `GITHUB_TOKEN` in `.env` for authenticated GitHub access. Use a token permitted
+to read the target public repository; the PR/review fetcher requires GraphQL
+authentication. Without a token, REST ingestion is rate-limited and PR ingestion
+is unavailable. Never commit `.env`.
 
+The first query downloads the reranker and NLI models from Hugging Face. For
+later offline use, keep those caches and both Ollama model tags available.
+The [restore guide](docs/ENVIRONMENT.md) explains compatible offline backups.
+
+## Start and use the application
+
+```bash
+.venv/bin/python scripts/start.py
 ```
-GITHUB_TOKEN=your_github_token_here
+
+Open [localhost:8501](http://localhost:8501). The launcher starts a local Ollama
+service when needed and checks the exact model tags before starting Streamlit.
+It does not download models automatically. Existing API generation settings in
+`.env` are preserved. Add `--local` only when you want local generation instead.
+Keep the terminal running while using the app. Use `--port 8502` to select another port.
+
+1. Enter a public GitHub URL or `owner/name`, select a lookback window, and click
+   **Index / Open**. Indexing runs in a separate process; progress appears in the UI.
+2. Select an existing repository in the sidebar to reuse its index.
+3. Ask a question about records within the displayed coverage window.
+4. Read the answer and inspect its citations. A neutral NLI result can show exact
+   source excerpts instead of the rejected explanation. Unsafe drafts produce a
+   refusal; neither outcome proves the premise never existed.
+5. Expand the relationship graph or evaluation panel as needed. Supported answers
+   can be exported to Markdown. Recent questions are kept in the browser session.
+
+Stop the application with `Ctrl+C` in its terminal. A new clone has no downloaded
+indexes. The synthetic `acme/widgets` corpus used during development is a local
+fixture, not a public repository to fetch from GitHub.
+
+## Index lifecycle
+
+A ready index is reusable when its schema, embedding model and chunker version
+match the application, and its stored embedding dimension is valid. Reopening
+reuses its existing snapshot; changing the Months field alone does not refresh it.
+
+An interrupted download resumes from saved pages/cursors using its original
+coverage window. Re-enter the same repository after the failed process ends.
+Partial ingestion can produce a usable index with warnings; read those warnings.
+
+To fetch a new snapshot, preserve any needed local data, wait for ingestion to
+finish, then use the sidebar's delete control and confirm the selected repository.
+Index it again with the desired window. Deletion removes that local snapshot;
+it does not modify the remote GitHub repository. Active ingestion blocks deletion.
+
+## Local and optional hosted models
+
+Local operation:
+
+```dotenv
+GENERATION_PROVIDER=ollama
+JUDGE_CHAIN=ollama:qwen2.5:7b-instruct
 ```
 
-`GITHUB_TOKEN` needs only the **`public_repo`** scope. Without it you get
-60 requests/hour and **no pull requests at all**, because PR ingestion uses the
-GraphQL API, which requires authentication.
+Optional hosted generation uses an OpenAI-compatible endpoint:
 
-**Offline install:** if you have the `wheelhouse/` folder from
-`scripts/freeze_environment.sh`, you can install with no network:
-`.venv/bin/pip install --no-index --find-links wheelhouse -r requirements.txt`.
-See `ENVIRONMENT.md` for the full restore procedure.
-
----
-
-## 6. Optional: cloud generation (better answers, needs internet)
-
-By default everything runs **locally** — no internet, nothing can fail. To use a
-hosted model instead, add to `.env`:
-
-```
+```dotenv
 GENERATION_PROVIDER=api
-GENERATION_API_BASE_URL=https://api.groq.com/openai/v1
-GENERATION_API_MODEL=openai/gpt-oss-20b
-GENERATION_API_KEY=your_groq_key_here
-JUDGE_PROVIDER=groq
-GROQ_API_KEY=your_groq_key_here
+GENERATION_API_BASE_URL=https://your-provider.example/v1
+GENERATION_API_MODEL=your-available-model-id
+GENERATION_API_KEY=your-private-key
+GENERATION_API_FALLBACK=true
 ```
 
-If the API fails for **any** reason — bad key, rate limit, retired model, no
-wifi — the app automatically answers with the local model instead and shows a
-`☁️→💻 cloud unavailable, answered locally` badge. The demo cannot go down
-because a provider did.
+Use your provider's actual endpoint, available model, and account terms. An API
+key does not imply free inference. Questions and retrieved evidence are sent to
+that provider. A failure can trigger another configured model or local fallback;
+the interface reports the model used. The app tries `GENERATION_CHAIN` cloud
+alternatives before a single local fallback, skips missing keys and duplicate
+models, and uses a 20-second interactive timeout plus a 30-second alternative
+provider budget by default. Set named-provider keys such as `OPENROUTER_API_KEY`
+for those alternatives. Local fallback still requires Ollama.
 
-To go back to fully local, just delete or comment out `GENERATION_PROVIDER=api`.
+Judge dispatch uses `JUDGE_CHAIN`; `JUDGE_PROVIDER` alone does not select the
+runtime judge. Inventory checks (`python scripts/check_providers.py`) do not
+validate inference, quotas, or model quality. See `.env.example` for optional flags.
 
-> **Safer for a live demo:** run **local** (`GENERATION_PROVIDER` unset). Zero
-> external dependencies. Use the API for offline evaluation runs instead.
-
----
-
-## 7. Running tests and evaluation
+## Verification
 
 ```bash
-.venv/bin/python -m pytest -q                       # full test suite
-.venv/bin/python -m eval.run --repo pallets/click \
-    --dataset eval/datasets/pallets_click.jsonl \
-    --out results/my-run                            # evaluation
-.venv/bin/python scripts/summarise_metrics.py       # per-query latency/guard stats
+python -m pip check
+python -m pytest -m "not integration"
+python scripts/audit_project.py
+
+GENERATION_PROVIDER=ollama JUDGE_CHAIN=ollama:qwen2.5:7b-instruct \
+  HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
+  python -m pytest --integration -rs
+
+GENERATION_PROVIDER=ollama python scripts/demo_check.py \
+  --repo owner/name --question "A question supported by this index"
 ```
 
-Evaluations **checkpoint after every question**. If one is interrupted, re-run
-the exact same command and it resumes where it stopped.
+Integration checks require local models; some also require the saved synthetic
+fixture. Read skip reasons. A passing demo check validates its selected questions,
+not every possible question. `scripts/smoke_test.py` checks the wider environment,
+model caches, token health, saved indexes, and a bounded answer test.
 
----
-
-## 8. ⚠️ Important: memory (16 GB machines)
-
-This is the single most common cause of trouble, so read it before running
-anything heavy.
-
-The models are large: the chat model is ~4.7 GB, embeddings ~2.4 GB, reranker
-~2.3 GB, NLI guard ~0.8 GB. **Run only ONE heavy job at a time.**
-
-**Do not** run the app, `pytest`, and an evaluation simultaneously. On 16 GB the
-machine starts swapping, becomes very laggy and hot, and the OS may kill a
-process **with no error message at all** — a job that stops silently is almost
-always this.
-
-Free Ollama's models between jobs:
+## Evaluation
 
 ```bash
-curl -s localhost:11434/api/generate -d '{"model":"qwen2.5:7b-instruct","keep_alive":0}'
+# Full local evaluation: all datasets and the two-repository ablation
+bash scripts/run_full_evaluation.sh all results/my-new-run
+
+# One repository
+GENERATION_PROVIDER=ollama JUDGE_CHAIN=ollama:qwen2.5:7b-instruct \
+  python -m eval.run --repo pallets/click \
+  --dataset eval/datasets/pallets_click.jsonl --out results/my-click-run
+
+# Application query timing logs
+python scripts/summarise_metrics.py
 ```
 
-Check available memory:
+The full script needs all five benchmark repositories and the synthetic fixture
+indexed. It may take hours on a laptop. Use the single-repository command when
+those corpora are unavailable. Run only one heavy evaluation or demo at a time.
 
-```bash
-memory_pressure | tail -1
-```
+Resume with the same output path only when code, corpus, settings and selected
+questions are unchanged. A mismatch requires a new directory. The script uses
+local generation and local judging, so judge scores are not independent evidence.
 
-For long evaluations, either use the cloud API (moves the biggest model off your
-machine) or the smaller local model with `GENERATION_MODEL=qwen2.5:3b`.
+## Troubleshooting
 
----
+| Symptom | Action |
+|---|---|
+| Cannot reach Ollama | Start the service and check `OLLAMA_HOST`. |
+| Model not found | Pull the exact model tag shown in the error. |
+| First query is slow | Allow initial model downloads/loading; later queries may still take tens of seconds. |
+| PRs/reviews missing | Check GitHub token access and ingestion warnings. |
+| Provider unavailable | Check its model inventory and quota; verify local fallback prerequisites. |
+| Answerable question refused | Inspect evidence and citation support; try a narrower question. Do not disable verification. |
+| Index marked stale | Preserve the snapshot, then rebuild with the configured embedding model. |
+| Memory pressure | Stop other heavy jobs; keep cross-encoders on CPU. |
+| Port 8501 in use | Reuse the existing app or stop its own terminal process. |
 
-## 9. Troubleshooting
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| A job stops with no error | Out of memory | Close other apps; run one job at a time (§8) |
-| Laptop lagging / hot | Too many jobs at once | Same as above |
-| "Could not reach Ollama" | Ollama not running | `open -a Ollama` |
-| PRs show 0 for a repo | Indexed without a valid token | Fix `GITHUB_TOKEN`, then re-index |
-| "Bad credentials" | Token invalid/expired | Generate a new one (`public_repo` scope) |
-| Answers slow (~10s) | Normal — reranker + guard | Expected; mention it as a design tradeoff |
-| First query very slow | Models loading into RAM | Ask one warm-up question before demoing |
-| Cloud badge shows fallback | API rate-limited or down | Working as designed; local answered instead |
-| Port 8501 already in use | App already running | `pkill -f "streamlit run app.py"` |
-
-### Reset a repository's index
-
-```bash
-rm -rf "repositories/<owner>_<name>"
-```
-
-Then re-index it from the app.
-
----
-
-## 10. Demo script (suggested 5-minute flow)
-
-1. **Warm up first** — ask one question before the audience is watching, so
-   models are already in RAM and the first live answer is fast.
-2. Open `pallets/click` from the sidebar — show the stats panel.
-3. Expand the **evolution graph** — 376 real issue↔PR↔commit links.
-4. Ask: *"Why was isolated_filesystem deprecated?"* — show the answer, then
-   **click a citation** to open the real GitHub page.
-5. Point at the **guard badges** — explain citations were verified against the
-   retrieved evidence.
-6. Ask something fabricated: *"Why was the blockchain module removed?"* — it
-   refuses instead of inventing. **This is the moment that lands.**
-7. Mention: everything runs locally; the cloud model is optional and falls back
-   automatically.
-
-Keep `scripts/demo_check.py` output from earlier that day as proof it was
-verified working.
+See [validation](docs/PROJECT_AUDIT.md) for measured behavior and known boundaries.

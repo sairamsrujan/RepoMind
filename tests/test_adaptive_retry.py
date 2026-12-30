@@ -12,6 +12,7 @@ import pytest
 import config
 import query_pipeline
 from generation.answerer import extract_citations
+from guard.nli_verifier import ClaimVerdict, NLIReport
 
 CHUNKS = [{"chunk_id": "pr_1", "source_type": "pr", "text": "PR #1 fixes it."}]
 
@@ -33,19 +34,19 @@ class FakeAnswerer:
     def __init__(self, texts):
         self.texts = texts
         self.calls = 0
+        self.feedback = []
 
-    def answer(self, question, chunks, since, until):
+    def answer(self, question, chunks, since, until, **kwargs):
+        self.feedback.append(kwargs)
         text = self.texts[min(self.calls, len(self.texts) - 1)]
         self.calls += 1
         return SimpleNamespace(text=text, cited_chunk_ids=extract_citations(text))
 
 
 def _nli_report(grounded: bool):
-    return SimpleNamespace(
-        is_grounded=grounded,
-        contradicted=[] if grounded else [SimpleNamespace(claim="x", contradiction=0.9)],
-        unverified=[],
-    )
+    return NLIReport([ClaimVerdict('x [pr_1].', ['pr_1'],
+                                 .9 if grounded else .01, .01 if grounded else .9,
+                                 'entailed' if grounded else 'contradicted')])
 
 
 class FakeNLI:
@@ -106,15 +107,15 @@ def test_double_failure_produces_refusal_not_unverified(monkeypatch):
     assert "Still unverified" not in pr.text
 
 
-def test_flag_off_is_identical_to_today(monkeypatch):
+def test_flag_off_still_withholds_rejected_answer(monkeypatch):
     monkeypatch.setattr(config, "ENABLE_ADAPTIVE_RETRY", False)
     r = FakeRetriever([CHUNKS])
     a = FakeAnswerer(["Weak answer [pr_1]."])
     nli = FakeNLI([False])                   # guard fails
     pr = _answer(r, a, nli)
     assert len(r.calls) == 1                 # NO retry when flag off
-    assert not pr.retry_attempted and not pr.refusal
-    assert pr.text == "Weak answer [pr_1]."  # answer returned as today
+    assert not pr.retry_attempted and pr.refusal
+    assert pr.text == query_pipeline.REFUSAL_TEXT
     assert pr.guard_pass is False            # guard reports still attached
 
 
@@ -137,3 +138,13 @@ def test_retry_reason_records_trigger(monkeypatch):
     pr = _answer(r, a, nli)
     assert pr.retry_attempted
     assert "fabricated_citations" in pr.retry_reason
+
+
+def test_retry_supplies_feedback_without_changing_original_question(monkeypatch):
+    monkeypatch.setattr(config, "ENABLE_ADAPTIVE_RETRY", True)
+    a = FakeAnswerer(["Bad [pr_999].", "Fixed [pr_1]."])
+    result = _answer(FakeRetriever([CHUNKS]), a, FakeNLI([False, True]))
+    assert result.guard_pass
+    assert a.feedback[0] == {}
+    assert "fabricated_citations" in a.feedback[1]["feedback"]
+    assert a.calls == 2

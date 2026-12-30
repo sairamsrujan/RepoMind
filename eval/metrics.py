@@ -60,9 +60,11 @@ def ndcg_at_k(retrieved: list[str], relevant: list[str], k: int) -> float:
     if not rel:
         return 0.0
     dcg = 0.0
+    seen = set()
     for i, cid in enumerate(retrieved[:k], start=1):
-        if _base(cid) in rel:
+        if _base(cid) in rel and _base(cid) not in seen:
             dcg += 1.0 / math.log2(i + 1)
+        seen.add(_base(cid))
     ideal_hits = min(len(rel), k)
     idcg = sum(1.0 / math.log2(i + 1) for i in range(1, ideal_hits + 1))
     return dcg / idcg if idcg > 0 else 0.0
@@ -173,8 +175,12 @@ def make_judge() -> Callable[[str], str]:
     # Walk the judge chain: free tiers retire models and exhaust quotas without
     # warning, and a long evaluation must not die (or silently switch models)
     # because the first provider went down. The chain always ends locally.
-    return lambda prompt: providers.chat_chain(
-        config.JUDGE_CHAIN, prompt, temperature=0.0)[0]
+    def judge(prompt):
+        text, used = providers.chat_chain(config.JUDGE_CHAIN, prompt, temperature=0.0)
+        judge.last_model = used
+        return text
+    judge.last_model = "unrecorded"
+    return judge
 
 
 def build_judge_prompt(question: str, answer: str, contexts: list[str]) -> str:
@@ -216,6 +222,7 @@ def judge_faithfulness_relevancy(
     )
     try:
         raw = judge(prompt)
+        label = getattr(judge, "last_model", "unrecorded (custom judge)")
         parsed = _extract_json(raw)
     except Exception as exc:  # noqa: BLE001
         return {"faithfulness": None, "answer_relevancy": None,
@@ -231,5 +238,7 @@ def _clamp01(v: Any) -> float | None:
     try:
         f = float(v)
     except (TypeError, ValueError):
+        return None
+    if not math.isfinite(f):
         return None
     return max(0.0, min(1.0, f))

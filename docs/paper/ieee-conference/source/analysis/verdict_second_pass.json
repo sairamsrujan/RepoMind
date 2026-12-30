@@ -1,0 +1,867 @@
+{
+ "_note": "Second reading of the 162 verified answers on 29 December 2026 by the same AI assistant that gave the first labels (ai_draft_verdicts.json). It read the question, the answer and the full cited text again without looking up the first labels, but about ten of them had been printed on screen shortly before, so the passes are not independent. The answers on which the passes differ were settled by the cited wording.",
+ "total": 162,
+ "agreed": 149,
+ "settled": 13,
+ "verdicts": {
+  "baseline|fastapi/fastapi|auto-causal-001": {
+   "first": "wrong",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "Reverses the relation: passing the flag by env variable is what exposed the Click bug."
+  },
+  "repomind|fastapi/fastapi|auto-causal-001": {
+   "first": "wrong",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "Reverses the relation: the Click bug is a consequence of the env variable, not the reason for it."
+  },
+  "repomind|fastapi/fastapi|auto-cross_commit-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-evolution-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-evolution-004": {
+   "first": "correct",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Issue 15236 concerns the Pydantic floor bump, not these updates.",
+   "settled_because": "The answer says issue #15236 discusses the reasons for these dependency updates; the issue is about the Pydantic floor bump."
+  },
+  "repomind|fastapi/fastapi|auto-factual-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-factual-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-factual-013": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pallets/click|auto-cross_commit-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-causal-003": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The author asks to add the feature to base Click; no reason for 'instead of' is given."
+  },
+  "repomind|pallets/click|auto-causal-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-causal-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-causal-008": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-cross_commit-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-cross_commit-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-cross_commit-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-evolution-001": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-evolution-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-evolution-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-evolution-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-factual-003": {
+   "first": "correct",
+   "second": "partly",
+   "final": "correct",
+   "second_note": "PR 3578 fixes an older, separate bracket bug, not one related to this change.",
+   "settled_because": "PR #3578 itself says it mirrors the fix for commands, so 'related' is supported."
+  },
+  "repomind|pallets/click|auto-factual-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-factual-008": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-factual-013": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-factual-014": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/black|auto-causal-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/black|auto-evolution-009": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The PR only documents --force-exclude; the option already existed."
+  },
+  "baseline|psf/black|auto-factual-004": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The fix is in Hatchling v1.16.1, not Hatch v1.16.1."
+  },
+  "baseline|psf/black|auto-factual-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/black|auto-factual-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-causal-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-causal-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-evolution-001": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-evolution-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-evolution-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-evolution-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-evolution-008": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-evolution-009": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The PRs only document --force-exclude; the option already existed."
+  },
+  "repomind|psf/black|auto-evolution-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-factual-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-factual-004": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The fix is in Hatchling v1.16.1, not Hatch v1.16.1."
+  },
+  "repomind|psf/black|auto-factual-009": {
+   "first": "correct",
+   "second": "partly",
+   "final": "correct",
+   "second_note": "The section was removed because the projects were sunset, not 'to clarify' that they are retired.",
+   "settled_because": "The reason given (projects sunset, links resolve to the sunset post) is the PR's reason; 'to clarify' is only loose wording."
+  },
+  "repomind|psf/black|auto-factual-012": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/requests|auto-causal-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/requests|auto-cross_commit-005": {
+   "first": "partly",
+   "second": "correct",
+   "final": "correct",
+   "settled_because": "The issue says urllib uses the environment proxies anyway and that they interfere regardless of trust_env. The same claim by RepoMind (auto-cross_commit-005) was already labelled correct."
+  },
+  "baseline|psf/requests|auto-cross_commit-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-causal-001": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-causal-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-003": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Annotations are not evaluated 'if TYPE_CHECKING is defined'; the names are only imported there."
+  },
+  "repomind|psf/requests|auto-cross_commit-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-008": {
+   "first": "correct",
+   "second": "partly",
+   "final": "correct",
+   "second_note": "CaseInsensitiveDict is provided to MockResponse, not by it.",
+   "settled_because": "The need for EmailMessage is stated correctly; 'provided by' instead of 'provided to' MockResponse is a wording slip."
+  },
+  "repomind|psf/requests|auto-cross_commit-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-012": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-evolution-002": {
+   "first": "correct",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The main point is right, but PR #7081 (4.31.2) shows only a proposed bump; the indexed history merged 4.31.6 instead.",
+   "settled_because": "The main point is right, but PR #7081 (4.31.2) shows only a proposed bump; the indexed history merged 4.31.6 instead."
+  },
+  "repomind|psf/requests|auto-evolution-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-evolution-008": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-evolution-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-evolution-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-evolution-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pydantic/pydantic|auto-cross_commit-005": {
+   "first": "correct",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "The issue quotes this docs comment to report that it is not true: the lt constraint works.",
+   "settled_because": "The issue quotes this documentation comment to report that it is not true: the lt constraint works."
+  },
+  "repomind|pydantic/pydantic|auto-causal-001": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-causal-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-causal-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-007": {
+   "first": "correct",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The None values are inside the host dicts; hosts itself is not None.",
+   "settled_because": "PR #13010 says values inside the host dictionaries are None; the answer says hosts itself is None."
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-evolution-001": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-evolution-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-evolution-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-evolution-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|fastapi/fastapi|auto-causal-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|fastapi/fastapi|auto-cross_commit-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|fastapi/fastapi|auto-cross_commit-011": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Explains PR 14455's change with the text of a different PR (14459)."
+  },
+  "baseline|fastapi/fastapi|auto-evolution-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|fastapi/fastapi|auto-evolution-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|fastapi/fastapi|auto-factual-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-causal-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-causal-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-causal-006": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Links PR 15300 to the TYPE_CHECKING work of PR 14485, which the records do not state."
+  },
+  "repomind|fastapi/fastapi|auto-cross_commit-001": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-cross_commit-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-cross_commit-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-cross_commit-011": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Assigns the declaration fix (PR 14455) to PR 14459."
+  },
+  "repomind|fastapi/fastapi|auto-evolution-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-evolution-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-evolution-010": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The stated aims (clarity, user experience) are not in the release notes."
+  },
+  "repomind|fastapi/fastapi|auto-factual-002": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The fix makes class dependencies work; it did not choose a class instead of an instance."
+  },
+  "repomind|fastapi/fastapi|auto-factual-004": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Links PR 15300 to the TYPE_CHECKING work of PR 14485, which the records do not state."
+  },
+  "repomind|fastapi/fastapi|auto-factual-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|fastapi/fastapi|auto-factual-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pallets/click|auto-cross_commit-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pallets/click|auto-evolution-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pallets/click|auto-factual-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pallets/click|auto-factual-008": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pallets/click|auto-factual-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-causal-001": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Lack of maintenance is not what makes Colorama unnecessary; native ANSI support is."
+  },
+  "repomind|pallets/click|auto-causal-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-cross_commit-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-cross_commit-007": {
+   "first": "partly",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "Source shows False in 8.3.0 (True in 8.2); the answer says True instead of False.",
+   "settled_because": "Issue #3111 shows False in 8.3.0 and True in 8.2; the answer says it returns True instead of False."
+  },
+  "repomind|pallets/click|auto-cross_commit-011": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The change came from PR 3505 and was lost in PR 3674."
+  },
+  "repomind|pallets/click|auto-cross_commit-012": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-evolution-004": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "Four PRs propose this fix; the records do not show that 3295 was the one used."
+  },
+  "repomind|pallets/click|auto-evolution-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-evolution-008": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The modified test demonstrates the bug; it does not make the capture work."
+  },
+  "repomind|pallets/click|auto-factual-001": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The main stated reason is the fileno conflict (3244, 3384), not logging."
+  },
+  "repomind|pallets/click|auto-factual-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-factual-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pallets/click|auto-factual-015": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-causal-001": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The binary is not missing 'because' the request was made."
+  },
+  "repomind|psf/black|auto-causal-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-008": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-cross_commit-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-evolution-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-factual-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-factual-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-factual-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/black|auto-factual-008": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/requests|auto-factual-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/requests|auto-factual-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/requests|auto-factual-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|psf/requests|auto-factual-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-causal-004": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The PR covers LICENSE and NOTICE; AUTHORS.rst is not mentioned."
+  },
+  "repomind|psf/requests|auto-causal-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-cross_commit-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-003": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-006": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|psf/requests|auto-factual-013": {
+   "first": "correct",
+   "second": "partly",
+   "final": "correct",
+   "second_note": "The problem was having no explicit way to install simplejson, not needing to.",
+   "settled_because": "The rationale (explicit dependency relationship, packaging practice, core unchanged) matches the PR."
+  },
+  "baseline|pydantic/pydantic|auto-causal-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pydantic/pydantic|auto-causal-007": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pydantic/pydantic|auto-cross_commit-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "baseline|pydantic/pydantic|auto-factual-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-causal-003": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "The bug is in field collection, not in __post_init__."
+  },
+  "repomind|pydantic/pydantic|auto-causal-007": {
+   "first": "wrong",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "PR 13518 only says it replaces 13497, and 13497 encodes to utf-8 so non-ASCII works."
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-001": {
+   "first": "partly",
+   "second": "correct",
+   "final": "partly",
+   "settled_because": "The mechanism matches PR #12792, but the cited records do not mention the duplicated error text."
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-003": {
+   "first": "wrong",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "PR 13106 is about __pydantic_extra__ at runtime, not lazy ClassVar annotations in Python 3.14."
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-004": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-005": {
+   "first": "correct",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "Same as the baseline answer: the issue reports that the quoted docs comment is not true.",
+   "settled_because": "Same claim as the baseline answer: the issue reports that the quoted documentation comment is not true."
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-cross_commit-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-evolution-009": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-evolution-010": {
+   "first": "partly",
+   "second": "partly",
+   "final": "partly",
+   "second_note": "PyPy speed is not given as a reason, and PyPy 3.9 is not mentioned."
+  },
+  "repomind|pydantic/pydantic|auto-factual-002": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-factual-004": {
+   "first": "partly",
+   "second": "correct",
+   "final": "partly",
+   "settled_because": "'Can now be used' assumes a merge that the indexed records do not show."
+  },
+  "repomind|pydantic/pydantic|auto-factual-005": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-factual-010": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-factual-011": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-factual-012": {
+   "first": "correct",
+   "second": "correct",
+   "final": "correct"
+  },
+  "repomind|pydantic/pydantic|auto-factual-013": {
+   "first": "wrong",
+   "second": "wrong",
+   "final": "wrong",
+   "second_note": "[1, 1] is the old behaviour; with the PR the validator runs once."
+  }
+ }
+}

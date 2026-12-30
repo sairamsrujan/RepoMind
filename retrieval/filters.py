@@ -22,17 +22,22 @@ class RetrievalFilters:
         return not (self.source_types or self.since or self.until)
 
 
-def build_chroma_where(filters: RetrievalFilters | None) -> dict[str, Any] | None:
+def build_chroma_where(filters: RetrievalFilters | None,
+                       available_dates=None) -> dict[str, Any] | None:
     """Translate filters into a Chroma ``where`` clause (or None)."""
     if filters is None or filters.is_empty():
         return None
     clauses: list[dict[str, Any]] = []
     if filters.source_types:
         clauses.append({"source_type": {"$in": list(filters.source_types)}})
-    if filters.since:
-        clauses.append({"date": {"$gte": filters.since}})
-    if filters.until:
-        clauses.append({"date": {"$lte": filters.until}})
+    if filters.since or filters.until:
+        # Chroma range operators accept numbers, not ISO date strings. Match
+        # known in-window dates using $in, preserving existing on-disk indexes.
+        if available_dates is None:
+            raise ValueError("available_dates is required for date filtering")
+        predicate = make_predicate(RetrievalFilters(since=filters.since, until=filters.until))
+        dates = sorted({d for d in available_dates if predicate({"date": d})})
+        clauses.append({"date": {"$in": dates or ["__no_matching_date__"]}})
     if not clauses:
         return None
     if len(clauses) == 1:
@@ -56,7 +61,9 @@ def make_predicate(
             if not date or date < filters.since:
                 return False
         if filters.until:
-            if not date or date > filters.until:
+            # A date-only upper bound includes the entire calendar day.
+            compared = date[:10] if len(filters.until) == 10 else date
+            if not date or compared > filters.until:
                 return False
         return True
 

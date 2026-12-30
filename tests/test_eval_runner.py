@@ -7,6 +7,7 @@ import pytest
 import requests
 
 import config
+from tests.live import enabled
 from eval import golden_set, run as eval_run
 
 
@@ -139,6 +140,8 @@ def test_aggregate_breaks_down_by_query_type():
 # Live end-to-end (needs Ollama + an indexed acme/widgets)
 # --------------------------------------------------------------------------- #
 def _ready(slug: str) -> bool:
+    if not enabled():
+        return False
     from core.repo_url import parse_repo_url
     from core.context import RepositoryContext
     try:
@@ -149,12 +152,21 @@ def _ready(slug: str) -> bool:
     return ctx.manifest_path.exists()
 
 
+@pytest.mark.integration
 @pytest.mark.skipif(not _ready("acme/widgets"),
                     reason="Ollama down or acme/widgets not indexed")
 def test_eval_run_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "JUDGE_PROVIDER", "ollama")
+    # This is a runner integration check, not a complete benchmark. Exercise
+    # both scoring branches without rerunning a growing 50+ question corpus.
+    from eval.golden_set import load_golden_set
+    entries = load_golden_set("eval/datasets/acme_widgets.jsonl")
+    sample = [next(e for e in entries if not e.is_unanswerable),
+              next(e for e in entries if e.is_unanswerable)]
+    dataset = tmp_path / "sample.jsonl"
+    dataset.write_text("".join(json.dumps(e.to_dict()) + "\n" for e in sample))
     rc = eval_run.run(
-        repo="acme/widgets", dataset="eval/datasets/acme_widgets.jsonl",
+        repo="acme/widgets", dataset=str(dataset),
         metrics_list=["citation_precision", "recall_at_k"],  # skip judge = fast
         subset="full", out_dir=tmp_path / "out", sleep=0.0, limit=None)
     assert rc == 0

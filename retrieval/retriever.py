@@ -113,7 +113,7 @@ class Retriever:
         self,
         query: str,
         filters: RetrievalFilters | None = None,
-        use_mmr: bool = True,
+        use_mmr: bool | None = None,
         use_reranker: bool = True,
         top_k: int | None = None,
         trace: dict[str, Any] | None = None,
@@ -132,11 +132,23 @@ class Retriever:
         ``dense_k`` / ``sparse_k`` override the dense / BM25 candidate-pool sizes
         (default ``None`` uses ``config.DENSE_TOP_K`` / ``config.SPARSE_TOP_K``);
         the Phase B adaptive retry uses these to widen the pools.
+
+        ``use_mmr=None`` (the live default) follows ``config.ENABLE_MMR``; with
+        MMR off, the reranker scores the top ``config.RERANK_POOL_SIZE`` fused
+        passages. An explicit True/False keeps the earlier behaviour (False
+        reranks the whole fused pool), so the ablation and the retry path are
+        unchanged.
         """
         k = top_k or config.FINAL_TOP_K
-        where = build_chroma_where(filters)
+        rerank_cap = None
+        if use_mmr is None:
+            use_mmr = config.ENABLE_MMR
+            if not use_mmr:
+                rerank_cap = config.RERANK_POOL_SIZE
+        where = build_chroma_where(filters, (c.get("date", "") for c in self._chunks.values()))
         _t0 = time.perf_counter()
-        query_vec = self.embedder.embed_query(query)
+        # Sparse-only retrieval without MMR must work without an embedder.
+        query_vec = self.embedder.embed_query(query) if use_dense or use_mmr else []
 
         dense = (self.dense_search(query_vec, dense_k or config.DENSE_TOP_K, where)
                  if use_dense else [])
@@ -155,6 +167,8 @@ class Retriever:
 
         if use_mmr:
             pool_ids = self._mmr(query_vec, pool_ids)
+        elif rerank_cap:
+            pool_ids = pool_ids[:rerank_cap]
         mmr_count = len(pool_ids)
 
         # Graph expansion runs AFTER MMR on purpose. Linked neighbours are
@@ -173,8 +187,11 @@ class Retriever:
                 max_per_seed=config.GRAPH_EXPANSION_MAX_PER_SEED,
                 max_total=config.GRAPH_EXPANSION_MAX_TOTAL,
             )
-            graph_ids = set(expanded[len(pool_ids):])
-            pool_ids = expanded
+            predicate = make_predicate(filters)
+            added = [cid for cid in expanded[len(pool_ids):]
+                     if cid in self._chunks and predicate(self._chunks[cid])]
+            graph_ids = set(added)
+            pool_ids = pool_ids + added
         graph_count = len(graph_ids)
 
         candidates = [dict(self._chunks[cid]) for cid in pool_ids if cid in self._chunks]

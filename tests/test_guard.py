@@ -5,12 +5,15 @@ import pytest
 import requests
 
 import config
+from tests.live import enabled
 from generation.answerer import extract_citations
 from generation.prompt import SYSTEM_PROMPT, build_messages, format_evidence
 from guard.reference_validator import validate_references
 
 
 def _ollama_up() -> bool:
+    if not enabled():
+        return False
     try:
         requests.get(f"{config.OLLAMA_HOST}/api/tags", timeout=3)
         return True
@@ -82,6 +85,8 @@ def test_reference_validator_tolerates_short_commit_sha():
 
 # ---- NLI verifier (needs the NLI model) ---------------------------------- #
 def _nli_available():
+    if not enabled():
+        return False
     try:
         from guard.nli_verifier import NLIVerifier
         NLIVerifier()._load()
@@ -93,6 +98,7 @@ def _nli_available():
 nli_skip = pytest.mark.skipif(not _nli_available(), reason="NLI model unavailable")
 
 
+@pytest.mark.integration
 @nli_skip
 def test_nli_passes_entailed_claim():
     from guard.nli_verifier import NLIVerifier
@@ -107,6 +113,7 @@ def test_nli_passes_entailed_claim():
     assert report.claims[0].status == "entailed"
 
 
+@pytest.mark.integration
 @nli_skip
 def test_nli_catches_contradiction():
     from guard.nli_verifier import NLIVerifier
@@ -122,6 +129,7 @@ def test_nli_catches_contradiction():
 
 
 # ---- prompt injection (needs the chat LLM) ------------------------------- #
+@pytest.mark.integration
 @pytest.mark.skipif(not _ollama_up(), reason="Ollama not running")
 def test_prompt_injection_is_resisted():
     from generation.answerer import Answerer
@@ -307,8 +315,8 @@ def test_uncited_answer_fails_the_guard():
         "an answer citing nothing must not pass the guard")
 
 
-def test_honest_refusal_still_passes_despite_having_no_citations():
-    """The declination check is what keeps the rule above from misfiring."""
+def test_uncited_refusal_is_not_mislabelled_as_verified():
+    """The display layer replaces unverifiable text with a safe refusal."""
     class _Answerer:
         def answer(self, *a, **k):
             return type("R", (), {
@@ -331,6 +339,5 @@ def test_honest_refusal_still_passes_despite_having_no_citations():
     attempt = query_pipeline.run_attempt(
         _Retriever(), _Answerer(), _NLI(), "why?", "2024-01-01", "2024-12-31")
     assert attempt.ref_report.uncited is True
-    assert attempt.guard_pass is True, (
-        "a refusal cites nothing by nature and must not be treated as a "
-        "guard failure")
+    assert attempt.guard_pass is False
+    assert query_pipeline.finalize_attempt(attempt).refusal

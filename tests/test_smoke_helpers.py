@@ -5,11 +5,18 @@ import config
 from scripts import smoke_test
 
 
-def test_models_present_matches_base_and_latest(monkeypatch):
-    # Ollama reports ":latest"-style tags; the check must match on the base name.
+def test_models_present_rejects_wrong_tag(monkeypatch):
+    # A different size/tag cannot satisfy the pinned generation model.
     monkeypatch.setattr(smoke_test, "_ollama_tags",
                         lambda: [config.EMBEDDING_MODEL,
                                  config.GENERATION_MODEL.split(":")[0] + ":latest"])
+    ok, msg = smoke_test.check_models_present()
+    assert not ok and config.GENERATION_MODEL in msg
+
+
+def test_models_present_accepts_exact_pinned_tags(monkeypatch):
+    monkeypatch.setattr(smoke_test, "_ollama_tags",
+                        lambda: [config.EMBEDDING_MODEL, config.GENERATION_MODEL])
     ok, msg = smoke_test.check_models_present()
     assert ok, msg
 

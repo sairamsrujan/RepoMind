@@ -65,7 +65,7 @@ def did_abstain(pr) -> bool:
     """Whether the system declined to give a confident, verified answer."""
     if getattr(pr, "empty", False) or getattr(pr, "refusal", False):
         return True
-    if not getattr(pr, "guard_pass", False):
+    if getattr(pr, "guard_applied", True) and not getattr(pr, "guard_pass", False):
         return True
     return looks_like_abstention(getattr(pr, "text", ""))
 
@@ -76,22 +76,30 @@ class CachedJudge:
     def __init__(self, cache_path: Path, sleep_seconds: float):
         self.cache_path = cache_path
         self.sleep_seconds = sleep_seconds
-        self._cache: dict[str, str] = {}
+        self._cache: dict[str, str | dict[str, str]] = {}
         if cache_path.exists():
             try:
                 self._cache = json.loads(cache_path.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, OSError):
                 self._cache = {}
         self._judge = None
+        self.last_model = "unrecorded"
 
     def __call__(self, prompt: str) -> str:
-        key = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+        identity = json.dumps(config.JUDGE_CHAIN) + "\n" + prompt
+        key = hashlib.sha256(identity.encode("utf-8")).hexdigest()
         if key in self._cache:
-            return self._cache[key]
+            cached = self._cache[key]
+            if isinstance(cached, dict):
+                self.last_model = cached.get("model", "unrecorded")
+                return cached["text"]
+            self.last_model = "unrecorded (legacy cache)"
+            return cached
         if self._judge is None:
             self._judge = metrics.make_judge()
         raw = self._judge(prompt)          # may raise -> caller degrades
-        self._cache[key] = raw
+        self.last_model = getattr(self._judge, "last_model", "unrecorded")
+        self._cache[key] = {"text": raw, "model": self.last_model}
         try:
             self.cache_path.parent.mkdir(parents=True, exist_ok=True)
             self.cache_path.write_text(json.dumps(self._cache), encoding="utf-8")
@@ -103,6 +111,8 @@ class CachedJudge:
 
 
 def _cited_ids(pr) -> list[str]:
+    if getattr(pr, "refusal", False) or getattr(pr, "evidence_only", False):
+        return []  # source excerpts do not earn credit for a verified answer
     r = getattr(pr, "ref_report", None)
     if r is None:
         return []
@@ -123,12 +133,15 @@ def metrics_for_entry(pr, entry: GoldEntry, metrics_list: list[str], judge,
                  "latency_ms": latency_ms, "answer": pr.text,
                  "guard_pass": bool(getattr(pr, "guard_pass", False)),
                  "refusal": bool(getattr(pr, "refusal", False)),
+                 "evidence_only": bool(getattr(pr, "evidence_only", False)),
                  # Per-row provenance. The configured model is NOT the model
                  # that answered: when a provider's daily quota is exhausted the
                  # pipeline falls back to local mid-run, and a report claiming
                  # the cloud model would be wrong for most of its own rows.
                  "model": getattr(pr, "model", ""),
                  "fell_back": bool(getattr(pr, "fell_back", False))}
+    row["abstained"] = did_abstain(pr)
+    row["empty"] = bool(getattr(pr, "empty", False))
 
     if entry.is_unanswerable:
         abstained = did_abstain(pr)
@@ -157,6 +170,7 @@ def metrics_for_entry(pr, entry: GoldEntry, metrics_list: list[str], judge,
             judge_state["reason"] = scored["judge"]
         row["faithfulness"] = scored["faithfulness"]
         row["answer_relevancy"] = scored["answer_relevancy"]
+        row["judge_model"] = scored["judge"]
     return row
 
 
@@ -211,6 +225,10 @@ def aggregate(rows: list[dict]) -> dict:
             summary["abstention_accuracy"] = correct / len(group) if group else 0.0
             summary["hallucinated"] = len(group) - correct
         else:
+            known = [r for r in group if "abstained" in r]
+            summary["false_refusal_rate"] = _mean(known, "abstained")
+            summary["answer_rate"] = (1 - summary["false_refusal_rate"]
+                                      if known else None)
             for k in ("recall_at_k", "mrr", "ndcg", "citation_precision",
                       "citation_recall", "faithfulness", "answer_relevancy"):
                 summary[k] = _mean(group, k)
@@ -240,7 +258,8 @@ def format_report(repo: str, by_type: dict, judge_state: dict,
                          f"({s['hallucinated']} hallucinated)")
         else:
             for k in ("recall_at_k", "mrr", "ndcg", "citation_precision",
-                      "citation_recall", "faithfulness", "answer_relevancy"):
+                      "citation_recall", "faithfulness", "answer_relevancy",
+                      "answer_rate", "false_refusal_rate"):
                 v = s.get(k)
                 lines.append(f"  {k:<20}: "
                              + ("n/a" if v is None else f"{v:.3f}"))
@@ -281,6 +300,10 @@ def run(repo: str, dataset: str, metrics_list: list[str], subset: str,
         return 1
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    from eval.provenance import bind_run, fingerprint
+    provenance = bind_run(out_dir / "run.json",
+                          fingerprint(ctx, entries, metrics_list),
+                          [out_dir / "rows_partial.jsonl", out_dir / "results.json"])
     from generation.answerer import Answerer
     from guard.nli_verifier import NLIVerifier
     from retrieval.retriever import Retriever
@@ -331,7 +354,7 @@ def run(repo: str, dataset: str, metrics_list: list[str], subset: str,
     print(report)
 
     (out_dir / "results.json").write_text(json.dumps({
-        "repo": ref.full_name, "dataset": str(dataset),
+        "repo": ref.full_name, "dataset": str(dataset), "provenance": provenance,
         "distribution": category_distribution(entries),
         "by_query_type": by_type, "rows": rows,
         "judge": judge_state, "created_at": datetime.now(timezone.utc).isoformat(),

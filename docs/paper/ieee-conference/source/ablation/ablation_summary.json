@@ -1,0 +1,340 @@
+{
+ "second_stage": {
+  "n": {
+   "dev": 40,
+   "test": 175,
+   "all": 215
+  },
+  "fused": {
+   "dev": {
+    "recall": 0.7325,
+    "hit": 0.9,
+    "rr": 0.7750000000000001,
+    "ndcg": 0.687565810132768
+   },
+   "test": {
+    "recall": 0.7415457637600494,
+    "hit": 0.8914285714285715,
+    "rr": 0.7351428571428573,
+    "ndcg": 0.6600140616607049
+   },
+   "all": {
+    "recall": 0.7398628309674822,
+    "hit": 0.8930232558139535,
+    "rr": 0.7425581395348836,
+    "ndcg": 0.6651399683531817
+   }
+  },
+  "v1": {
+   "dev": {
+    "recall": 0.5991666666666666,
+    "hit": 0.775,
+    "rr": 0.7333333333333333,
+    "ndcg": 0.6148634351905674
+   },
+   "test": {
+    "recall": 0.5469154230862304,
+    "hit": 0.7657142857142857,
+    "rr": 0.6559047619047618,
+    "ndcg": 0.5338417847503575
+   },
+   "all": {
+    "recall": 0.5566365846825907,
+    "hit": 0.7674418604651163,
+    "rr": 0.6703100775193799,
+    "ndcg": 0.548915580181094
+   }
+  },
+  "mmr07_20": {
+   "dev": {
+    "recall": 0.7825,
+    "hit": 0.95,
+    "rr": 0.7729166666666666,
+    "ndcg": 0.7204570542697023
+   },
+   "test": {
+    "recall": 0.736078984162835,
+    "hit": 0.9028571428571428,
+    "rr": 0.711047619047619,
+    "ndcg": 0.6397449380809968
+   },
+   "all": {
+    "recall": 0.7447154522255632,
+    "hit": 0.9116279069767442,
+    "rr": 0.7225581395348837,
+    "ndcg": 0.6547611457440118
+   }
+  },
+  "rr40": {
+   "dev": {
+    "recall": 0.7880555555555555,
+    "hit": 0.925,
+    "rr": 0.7562499999999999,
+    "ndcg": 0.7180838445941831
+   },
+   "test": {
+    "recall": 0.7267932698771207,
+    "hit": 0.8914285714285715,
+    "rr": 0.7069523809523809,
+    "ndcg": 0.6352196435099143
+   },
+   "all": {
+    "recall": 0.7381909044219457,
+    "hit": 0.8976744186046511,
+    "rr": 0.7161240310077519,
+    "ndcg": 0.6506362390604759
+   }
+  },
+  "v2": {
+   "dev": {
+    "recall": 0.7908333333333333,
+    "hit": 0.95,
+    "rr": 0.7625,
+    "ndcg": 0.722511659505461
+   },
+   "test": {
+    "recall": 0.7232011373719447,
+    "hit": 0.8857142857142857,
+    "rr": 0.6981904761904763,
+    "ndcg": 0.6288082937650447
+   },
+   "all": {
+    "recall": 0.7357838715042958,
+    "hit": 0.8976744186046511,
+    "rr": 0.71015503875969,
+    "ndcg": 0.6462414780888427
+   }
+  },
+  "v2_vs_v1_test": {
+   "mean": 0.17628571428571432,
+   "ci": [
+    0.11904761904761903,
+    0.23576190476190484
+   ],
+   "gain": 50,
+   "loss": 10,
+   "tie": 115,
+   "p_sign": 1.6163814566157175e-07
+  },
+  "v2_vs_fused_test": {
+   "mean": -0.01834462638810465,
+   "ci": [
+    -0.04287878787878788,
+    0.005734989648033125
+   ],
+   "gain": 6,
+   "loss": 14,
+   "tie": 155,
+   "p_sign": 0.11531829833984375
+  },
+  "reproduces_run1": {
+   "same": 237,
+   "n": 247
+  },
+  "reproduces_run2": {
+   "same": 247,
+   "n": 250
+  },
+  "by_type_all": {
+   "causal": {
+    "fused": 0.8,
+    "v1": 0.65,
+    "mmr07_20": 0.925,
+    "rr40": 0.825,
+    "v2": 0.825
+   },
+   "cross_commit": {
+    "fused": 0.782222222222222,
+    "v1": 0.578888888888889,
+    "mmr07_20": 0.7933333333333332,
+    "rr40": 0.8155555555555555,
+    "v2": 0.7988888888888889
+   },
+   "evolution": {
+    "fused": 0.42274350649350656,
+    "v1": 0.33887064746847356,
+    "mmr07_20": 0.4102764445699228,
+    "rr40": 0.3555542223477006,
+    "v2": 0.3652039808018069
+   },
+   "factual": {
+    "fused": 0.9076923076923077,
+    "v1": 0.6461538461538462,
+    "mmr07_20": 0.8461538461538461,
+    "rr40": 0.9076923076923077,
+    "v2": 0.9076923076923077
+   }
+  }
+ },
+ "guard": {
+  "base": {
+   "n": 247,
+   "v1": {
+    "dev": {
+     "verified": 10,
+     "drafts": 40,
+     "fictional_verified": 0,
+     "verdicts": {
+      "correct": 8,
+      "partly": 2
+     }
+    },
+    "test": {
+     "verified": 20,
+     "drafts": 175,
+     "fictional_verified": 0,
+     "verdicts": null
+    },
+    "all": {
+     "verified": 30,
+     "drafts": 215,
+     "fictional_verified": 0,
+     "verdicts": null
+    }
+   },
+   "+canon": {
+    "dev": {
+     "verified": 10,
+     "drafts": 40,
+     "fictional_verified": 0,
+     "verdicts": {
+      "correct": 8,
+      "partly": 2
+     }
+    },
+    "test": {
+     "verified": 20,
+     "drafts": 175,
+     "fictional_verified": 0,
+     "verdicts": null
+    },
+    "all": {
+     "verified": 30,
+     "drafts": 215,
+     "fictional_verified": 0,
+     "verdicts": null
+    }
+   },
+   "+inherit": {
+    "dev": {
+     "verified": 10,
+     "drafts": 40,
+     "fictional_verified": 0,
+     "verdicts": {
+      "correct": 8,
+      "partly": 2
+     }
+    },
+    "test": {
+     "verified": 22,
+     "drafts": 175,
+     "fictional_verified": 0,
+     "verdicts": null
+    },
+    "all": {
+     "verified": 32,
+     "drafts": 215,
+     "fictional_verified": 0,
+     "verdicts": null
+    }
+   },
+   "+window": {
+    "dev": {
+     "verified": 13,
+     "drafts": 40,
+     "fictional_verified": 0,
+     "verdicts": {
+      "partly": 4,
+      "correct": 9
+     }
+    },
+    "test": {
+     "verified": 24,
+     "drafts": 175,
+     "fictional_verified": 0,
+     "verdicts": null
+    },
+    "all": {
+     "verified": 37,
+     "drafts": 215,
+     "fictional_verified": 0,
+     "verdicts": null
+    }
+   },
+   "v2": {
+    "dev": {
+     "verified": 14,
+     "drafts": 40,
+     "fictional_verified": 0,
+     "verdicts": {
+      "partly": 4,
+      "correct": 10
+     }
+    },
+    "test": {
+     "verified": 28,
+     "drafts": 175,
+     "fictional_verified": 0,
+     "verdicts": null
+    },
+    "all": {
+     "verified": 42,
+     "drafts": 215,
+     "fictional_verified": 0,
+     "verdicts": null
+    }
+   },
+   "v1_reproduces_run1": true
+  },
+  "large": {
+   "n": 247,
+   "v1": {
+    "dev": {
+     "verified": 18,
+     "drafts": 40,
+     "fictional_verified": 0,
+     "verdicts": {
+      "correct": 14,
+      "partly": 4
+     }
+    },
+    "test": {
+     "verified": 54,
+     "drafts": 175,
+     "fictional_verified": 0,
+     "verdicts": null
+    },
+    "all": {
+     "verified": 72,
+     "drafts": 215,
+     "fictional_verified": 0,
+     "verdicts": null
+    }
+   },
+   "v2": {
+    "dev": {
+     "verified": 25,
+     "drafts": 40,
+     "fictional_verified": 0,
+     "verdicts": {
+      "correct": 19,
+      "partly": 6
+     }
+    },
+    "test": {
+     "verified": 88,
+     "drafts": 175,
+     "fictional_verified": 0,
+     "verdicts": null
+    },
+    "all": {
+     "verified": 113,
+     "drafts": 215,
+     "fictional_verified": 0,
+     "verdicts": null
+    }
+   },
+   "v1_reproduces_run1": null
+  }
+ }
+}

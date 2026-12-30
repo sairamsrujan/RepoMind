@@ -25,6 +25,7 @@ change happened from scattered evidence, not just summarise one chunk.
 from __future__ import annotations
 
 import os
+import time
 from dataclasses import dataclass
 
 import requests
@@ -63,8 +64,8 @@ REGISTRY: dict[str, Provider] = {
         name="groq",
         base_url="https://api.groq.com/openai/v1",
         key_env="GROQ_API_KEY",
-        default_model="llama-3.3-70b-versatile",
-        label="Groq · Llama 3.3 70B",
+        default_model="openai/gpt-oss-20b",
+        label="Groq · GPT-OSS 20B",
     ),
     "gemini": Provider(
         name="gemini",
@@ -77,7 +78,7 @@ REGISTRY: dict[str, Provider] = {
         name="nvidia",
         base_url="https://integrate.api.nvidia.com/v1",
         key_env="NVIDIA_API_KEY",
-        default_model="nvidia/nemotron-3-nano-30b-a3b",
+        default_model="nvidia/nemotron-nano-3-30b-a3b",
         label="NVIDIA NIM · Nemotron 3 Nano 30B (reasoning)",
     ),
     "openrouter": Provider(
@@ -94,7 +95,7 @@ REGISTRY: dict[str, Provider] = {
     # Cerebras runs a free inference tier on an OpenAI-compatible endpoint.
     # Its value here is capacity, not novelty: every extra provider is another
     # independent daily quota, and quota — not model quality — is what limits a
-    # bulk evaluation run (see HANDOFF.md §6).
+    # bulk evaluation run.
     "cerebras": Provider(
         name="cerebras",
         base_url="https://api.cerebras.ai/v1",
@@ -103,8 +104,8 @@ REGISTRY: dict[str, Provider] = {
         # its gpt-oss-120b is the SAME model Groq serves as openai/gpt-oss-120b,
         # so do not put both on evaluation roles — canonical_model() treats them
         # as identical and roles_are_distinct() will (correctly) fail.
-        default_model="zai-glm-4.7",
-        label="Cerebras · GLM 4.7 (free tier)",
+        default_model="qwen-3.8-27b",
+        label="Cerebras · Qwen 3.8 27B",
     ),
     "ollama": Provider(
         name="ollama",
@@ -178,8 +179,10 @@ def chat(provider_name: str, prompt: str, *, model: str | None = None,
     so an exhausted free tier degrades instead of breaking the run. The second
     return value names the provider/model that actually answered.
     """
+    requested = get(provider_name)
     p = resolve(provider_name)
-    used_model = model or p.default_model
+    # A cloud model ID is not an Ollama tag when a missing key resolves local.
+    used_model = (model or p.default_model) if p == requested else p.default_model
     timeout = timeout or config.GENERATION_API_TIMEOUT
 
     if not p.is_local:
@@ -216,6 +219,7 @@ def parse_spec(spec: str) -> tuple[str, str | None]:
 
 def chat_chain(chain, prompt: str, *, temperature: float = 0.0,
                timeout: int | None = None,
+               include_local: bool = True, max_elapsed: float | None = None,
                log=None) -> tuple[str, str]:
     """Try each ``provider:model`` in ``chain`` until one answers.
 
@@ -230,23 +234,42 @@ def chat_chain(chain, prompt: str, *, temperature: float = 0.0,
     no key or network, which makes "the app still works" independent of every
     third party. Returns ``(text, label_of_what_actually_answered)``.
     """
-    specs = list(chain) + ["ollama"]
+    # A caller with its own local fallback must be able to try cloud providers
+    # without accidentally running Ollama after EACH failed provider.
+    specs = list(chain)
+    if include_local and not any(parse_spec(s)[0] == "ollama" for s in specs):
+        specs.append("ollama")
+    deadline = time.monotonic() + max_elapsed if max_elapsed is not None else None
+    seen = set()
     errors: list[str] = []
     for spec in specs:
         name, model = parse_spec(spec)
+        if name not in REGISTRY or (name == "ollama" and not include_local):
+            continue
         p = get(name)
+        used_model = model or p.default_model
+        identity = (name, used_model)
+        if identity in seen:
+            continue
+        seen.add(identity)
         if not p.available:
             errors.append(f"{name}: no key")
             continue
+        call_timeout = timeout or config.GENERATION_API_TIMEOUT
+        if deadline is not None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                errors.append("fallback time budget exhausted")
+                break
+            call_timeout = min(call_timeout, remaining)
         try:
-            used_model = model or p.default_model
             if p.is_local:
                 text = _chat_ollama(prompt, used_model, temperature,
-                                    timeout or config.GENERATION_API_TIMEOUT)
+                                    call_timeout)
             else:
                 text = _chat_openai_compatible(
                     p, prompt, used_model, temperature,
-                    timeout or config.GENERATION_API_TIMEOUT)
+                    call_timeout)
             if text and text.strip():
                 return text, f"{p.name}:{used_model}"
             errors.append(f"{name}: empty completion")
@@ -282,9 +305,8 @@ def list_models(provider_name: str, timeout: int = 20) -> list[str]:
     """Ask a provider which model ids it will actually accept.
 
     Free tiers retire models without notice, and a guessed id fails as a 404
-    that looks exactly like an outage. Query this instead of assuming — see
-    HANDOFF.md: ``gemini-2.5-flash`` and ``nvidia/nemotron-nano-3-30b-a3b``
-    were both wrong in ways that cost real debugging time.
+    that can resemble an outage. Query the current inventory instead of
+    assuming that a configured model ID remains available.
 
     Returns an empty list for the local provider (Ollama is queried separately)
     and raises :class:`ProviderError` if the endpoint refuses the key.

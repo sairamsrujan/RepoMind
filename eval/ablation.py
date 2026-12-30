@@ -221,11 +221,14 @@ def _result_for(query_pipeline, retriever, answerer, nli, question, since, until
                                                question, since, until)
         finally:
             config.ENABLE_ADAPTIVE_RETRY = old
-    return query_pipeline.run_attempt(
+    guarded = cfg.get("guard", cfg["name"] not in {
+        "1.retrieval-only", "2.+MMR", "3.+MMR+reranker"})
+    attempt = query_pipeline.run_attempt(
         retriever, answerer, nli, question, since, until,
         use_mmr=cfg["mmr"], use_reranker=cfg["reranker"],
         use_dense=cfg["dense"], use_sparse=cfg["sparse"],
-        use_graph=cfg.get("graph", False))
+        use_graph=cfg.get("graph", False), use_guard=guarded)
+    return query_pipeline.finalize_attempt(attempt) if guarded else attempt
 
 
 def run_golden_ablation(ctx, entries, metrics_list, judge, judge_state,
@@ -284,6 +287,9 @@ def run_golden_ablation(ctx, entries, metrics_list, judge, judge_state,
     if checkpoint_dir:
         ckpt = _Path(checkpoint_dir) / f"partial-{ctx.slug}.json"
         ckpt.parent.mkdir(parents=True, exist_ok=True)
+        from eval.provenance import bind_run, fingerprint
+        bind_run(ckpt.parent / f"run-{ctx.slug}.json",
+                 fingerprint(ctx, entries, metrics_list, configs), [ckpt])
 
     out: dict = {}
     if ckpt and ckpt.exists():

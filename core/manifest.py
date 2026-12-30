@@ -116,14 +116,17 @@ def validate_manifest(manifest: dict[str, Any]) -> None:
         raise ManifestError(f"Manifest missing keys: {sorted(missing)}")
     if not isinstance(manifest["schema_version"], int):
         raise ManifestError("schema_version must be an int")
-    if manifest["status"] not in VALID_STATUSES:
+    if not isinstance(manifest["status"], str) or manifest["status"] not in VALID_STATUSES:
         raise ManifestError(
             f"Invalid status {manifest['status']!r}; "
             f"expected one of {sorted(VALID_STATUSES)}"
         )
+    for section in ("repo", "coverage", "pipeline", "stats"):
+        if not isinstance(manifest[section], dict):
+            raise ManifestError(f"{section} must be an object")
     repo = manifest["repo"]
     for key in ("owner", "name", "slug"):
-        if not repo.get(key):
+        if not isinstance(repo.get(key), str) or not repo[key]:
             raise ManifestError(f"repo.{key} is required and non-empty")
     pipeline = manifest["pipeline"]
     for key in ("embedding_model", "chunker_version"):
@@ -163,7 +166,7 @@ def is_reusable(manifest: dict[str, Any]) -> tuple[bool, str]:
         )
     # embedding_dim only meaningful once an index was actually built (>0).
     dim = pipeline.get("embedding_dim", 0)
-    if dim and dim <= 0:
-        return False, "embedding_dim is non-positive"
+    if type(dim) is not int or dim <= 0:
+        return False, "embedding_dim must be a positive integer"
 
     return True, "reusable"

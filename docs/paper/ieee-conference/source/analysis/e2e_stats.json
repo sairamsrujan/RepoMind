@@ -1,0 +1,185 @@
+{
+  "n": 247,
+  "projects": [
+    "fastapi/fastapi",
+    "pallets/click",
+    "psf/black",
+    "psf/requests",
+    "pydantic/pydantic"
+  ],
+  "answerable": {
+    "n": 215,
+    "modes": {
+      "accepted": 30,
+      "excerpt": 144,
+      "refusal": 41,
+      "empty": 0,
+      "other": 0
+    }
+  },
+  "unanswerable": {
+    "n": 32,
+    "modes": {
+      "accepted": 0,
+      "excerpt": 2,
+      "refusal": 30,
+      "empty": 0,
+      "other": 0
+    }
+  },
+  "dev": {
+    "answerable": {
+      "n": 40,
+      "modes": {
+        "accepted": 10,
+        "excerpt": 25,
+        "refusal": 5,
+        "empty": 0,
+        "other": 0
+      }
+    },
+    "unanswerable": {
+      "n": 9,
+      "modes": {
+        "accepted": 0,
+        "excerpt": 2,
+        "refusal": 7,
+        "empty": 0,
+        "other": 0
+      }
+    }
+  },
+  "test": {
+    "answerable": {
+      "n": 175,
+      "modes": {
+        "accepted": 20,
+        "excerpt": 119,
+        "refusal": 36,
+        "empty": 0,
+        "other": 0
+      }
+    },
+    "unanswerable": {
+      "n": 23,
+      "modes": {
+        "accepted": 0,
+        "excerpt": 0,
+        "refusal": 23,
+        "empty": 0,
+        "other": 0
+      }
+    }
+  },
+  "by_type": {
+    "causal": {
+      "n": 40,
+      "modes": {
+        "accepted": 6,
+        "excerpt": 23,
+        "refusal": 11,
+        "empty": 0,
+        "other": 0
+      }
+    },
+    "cross_commit": {
+      "n": 60,
+      "modes": {
+        "accepted": 8,
+        "excerpt": 49,
+        "refusal": 3,
+        "empty": 0,
+        "other": 0
+      }
+    },
+    "evolution": {
+      "n": 50,
+      "modes": {
+        "accepted": 4,
+        "excerpt": 36,
+        "refusal": 10,
+        "empty": 0,
+        "other": 0
+      }
+    },
+    "factual": {
+      "n": 65,
+      "modes": {
+        "accepted": 12,
+        "excerpt": 36,
+        "refusal": 17,
+        "empty": 0,
+        "other": 0
+      }
+    }
+  },
+  "final_context": {
+    "final_recall": 0.5566365846825907,
+    "fused_recall": 0.7398628309674822,
+    "gain": 11,
+    "loss": 65,
+    "tie": 139,
+    "final_hit": 0.7674418604651163
+  },
+  "gold_citation": {
+    "accepted": {
+      "n": 30,
+      "cites_gold": 17
+    },
+    "excerpt": {
+      "n": 144,
+      "cites_gold": 95
+    }
+  },
+  "claims": {
+    "total": 499,
+    "status": {
+      "uncited": 183,
+      "contradicted": 23,
+      "unverified": 225,
+      "entailed": 68
+    },
+    "per_answer": 2.020242914979757
+  },
+  "invalid_citation_answers": 11,
+  "contradiction_answers": 22,
+  "rejection_reasons": {
+    "contradicted_claims": 22,
+    "uncited_claims": 138,
+    "fabricated_citations": 11,
+    "unverified_claims": 181,
+    "no_citations": 4
+  },
+  "declined_by_model": 0,
+  "unguarded": {
+    "drafts": 247,
+    "fabricated_citation": 11,
+    "contradicted_claim": 22,
+    "unverified_claim": 181,
+    "uncited_claim": 138,
+    "no_citation": 4,
+    "any_problem": 217,
+    "answerable_contradicted_or_fabricated": 26,
+    "contradicted_or_fabricated": 33,
+    "fictional_asserted": 0
+  },
+  "generation_ms": {
+    "median": 32578.6,
+    "p90": 46448.6,
+    "mean": 33448.51255060729
+  },
+  "guard_ms": {
+    "median": 1529.8,
+    "p90": 2929.0,
+    "mean": 2095.381781376518
+  },
+  "total_ms": {
+    "median": 42683.1,
+    "p90": 58795.1,
+    "mean": 44069.817813765185
+  },
+  "models": {
+    "qwen2.5:7b-instruct": 247
+  },
+  "accepted_unanswerable": []
+}

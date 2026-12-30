@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "correct|unsupported": 6,
+    "correct|supported": 19,
+    "partly|unsupported": 1,
+    "partly|supported": 2,
+    "wrong|unsupported": 1,
+    "wrong|supported": 1
+  },
+  "repomind": {
+    "correct|unsupported": 58,
+    "correct|supported": 45,
+    "partly|unsupported": 19,
+    "partly|supported": 4,
+    "wrong|unsupported": 4,
+    "wrong|supported": 2
+  }
+}

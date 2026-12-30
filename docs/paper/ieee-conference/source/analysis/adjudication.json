@@ -1,0 +1,155 @@
+{
+ "_note": "Labels given by an AI assistant in two passes, the second over the full cited text (verdict_second_pass.json). No person has checked them. correct = the cited source states the claim with the same relation; partly = part of the claim is unsupported, overstated, or merges different records; wrong = the cited source states something different.",
+ "fastapi/fastapi|auto-factual-007": {
+  "verdict": "correct",
+  "note": "PR title states the reason (speed up coverage processing).",
+  "answers_question": true
+ },
+ "fastapi/fastapi|auto-causal-001": {
+  "verdict": "wrong",
+  "note": "Reverses the relation: the env variable is where the Click bug appeared; the PR's workaround is passing an empty value.",
+  "answers_question": true,
+  "kind": "contradicted"
+ },
+ "fastapi/fastapi|auto-causal-005": {
+  "verdict": "correct",
+  "note": "Matches the PR's What changed / Why sections.",
+  "answers_question": true
+ },
+ "fastapi/fastapi|auto-cross_commit-004": {
+  "verdict": "correct",
+  "note": "Release notes state the migration motivation.",
+  "answers_question": true
+ },
+ "fastapi/fastapi|auto-cross_commit-011": {
+  "verdict": "partly",
+  "note": "Attributes the scopes-declaration fix (#14455, deduplication) to the corner-case fix of a different PR (#14459).",
+  "answers_question": true
+ },
+ "fastapi/fastapi|auto-evolution-003": {
+  "verdict": "correct",
+  "note": "Paraphrases the PR's stated reason.",
+  "answers_question": true
+ },
+ "fastapi/fastapi|auto-evolution-005": {
+  "verdict": "correct",
+  "note": "Near-verbatim from the release notes.",
+  "answers_question": true
+ },
+ "pallets/click|auto-factual-002": {
+  "verdict": "correct",
+  "note": "PR fixes indentation of two code blocks.",
+  "answers_question": true
+ },
+ "pallets/click|auto-factual-008": {
+  "verdict": "correct",
+  "note": "Issue text states the separator difference.",
+  "answers_question": true
+ },
+ "pallets/click|auto-factual-009": {
+  "verdict": "correct",
+  "note": "PR title: fix bad merge in changes.",
+  "answers_question": true
+ },
+ "pallets/click|auto-cross_commit-009": {
+  "verdict": "correct",
+  "note": "Claims supported (issue #3572, fixed by PR #3653), but the answer does not give the cause the PR states (a regression from #2969).",
+  "answers_question": false
+ },
+ "pallets/click|auto-cross_commit-011": {
+  "verdict": "correct",
+  "note": "PR #3676 restores a test change lost in the #3674 merge.",
+  "answers_question": true
+ },
+ "pallets/click|auto-evolution-002": {
+  "verdict": "correct",
+  "note": "Commit title: streamline option flag management (#3641).",
+  "answers_question": true
+ },
+ "psf/black|auto-factual-004": {
+  "verdict": "partly",
+  "note": "The fix is listed under Hatchling v1.16.1, not Hatch v1.16.1; the answer follows the question's wrong package name.",
+  "answers_question": true
+ },
+ "psf/black|auto-factual-005": {
+  "verdict": "correct",
+  "note": "The issue's code raises RuntimeError on an unexpected status code.",
+  "answers_question": true
+ },
+ "psf/black|auto-factual-011": {
+  "verdict": "correct",
+  "note": "Sphinx 9.0.0 release notes in the Dependabot PR state the parameter change.",
+  "answers_question": true
+ },
+ "psf/black|auto-causal-007": {
+  "verdict": "correct",
+  "note": "Commit title: fix PIP_UPLOADED_PRIOR_TO in Dockerfile.",
+  "answers_question": true
+ },
+ "psf/black|auto-evolution-009": {
+  "verdict": "partly",
+  "note": "The motivation matches, but PR #4957 only documented --force-exclude for pre-commit; it did not add the option.",
+  "answers_question": true
+ },
+ "psf/requests|auto-factual-002": {
+  "verdict": "correct",
+  "note": "Dependabot PR bodies list the rebase command.",
+  "answers_question": true
+ },
+ "psf/requests|auto-factual-003": {
+  "verdict": "correct",
+  "note": "Dependabot PR bodies list the command.",
+  "answers_question": true
+ },
+ "psf/requests|auto-factual-004": {
+  "verdict": "correct",
+  "note": "setup-python release notes state the path traversal fix.",
+  "answers_question": true
+ },
+ "psf/requests|auto-factual-006": {
+  "verdict": "correct",
+  "note": "Dependabot PR bodies state this behaviour.",
+  "answers_question": true
+ },
+ "psf/requests|auto-causal-003": {
+  "verdict": "correct",
+  "note": "PR #7576 states the relative link did not work inside .github.",
+  "answers_question": true
+ },
+ "psf/requests|auto-cross_commit-005": {
+  "verdict": "correct",
+  "note": "The issue says urllib uses the environment proxies anyway and that they interfere regardless of trust_env. The same claim by RepoMind (auto-cross_commit-005) was already labelled correct.",
+  "answers_question": true
+ },
+ "psf/requests|auto-cross_commit-011": {
+  "verdict": "correct",
+  "note": "PR #7345 states the problem it fixes.",
+  "answers_question": true
+ },
+ "pydantic/pydantic|auto-factual-011": {
+  "verdict": "correct",
+  "note": "PR title: Fix Skill layout.",
+  "answers_question": true
+ },
+ "pydantic/pydantic|auto-causal-004": {
+  "verdict": "correct",
+  "note": "Supported by the pymdown-extensions commit listed in a Dependabot PR; the change is in that dependency's documentation.",
+  "answers_question": true
+ },
+ "pydantic/pydantic|auto-causal-007": {
+  "verdict": "correct",
+  "note": "Supported, but a why-question answered with what changed; the cited commit gives no reason.",
+  "answers_question": false
+ },
+ "pydantic/pydantic|auto-cross_commit-005": {
+  "verdict": "wrong",
+  "note": "The issue quotes this documentation comment to report that it is not true: the lt constraint works.",
+  "answers_question": true,
+  "kind": "contradicted"
+ },
+ "pydantic/pydantic|auto-cross_commit-010": {
+  "verdict": "correct",
+  "note": "Restates the PR #13037 summary.",
+  "answers_question": true
+ }
+}

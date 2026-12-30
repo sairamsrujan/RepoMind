@@ -5,10 +5,13 @@ import pytest
 import requests
 
 import config
+from tests.live import enabled
 from retrieval.mmr import mmr_select
 
 
 def _ollama_up() -> bool:
+    if not enabled():
+        return False
     try:
         requests.get(f"{config.OLLAMA_HOST}/api/tags", timeout=3)
         return True
@@ -47,6 +50,8 @@ def test_mmr_lambda_one_is_pure_relevance():
 # --------------------------------------------------------------------------- #
 # Reranker — needs a cross-encoder model
 # --------------------------------------------------------------------------- #
+@pytest.mark.integration
+@pytest.mark.skipif(not enabled(), reason="use --integration for model tests")
 def test_reranker_reorders_shuffled_pair():
     from retrieval.reranker import Reranker
 
@@ -74,6 +79,7 @@ def test_reranker_reorders_shuffled_pair():
 # --------------------------------------------------------------------------- #
 # BM25 identifier recall + hybrid retrieve — needs Ollama
 # --------------------------------------------------------------------------- #
+@pytest.mark.integration
 @pytest.mark.skipif(not _ollama_up(), reason="Ollama not running")
 def test_bm25_recovers_identifier_query(tmp_path):
     import json
@@ -119,6 +125,7 @@ def test_bm25_recovers_identifier_query(tmp_path):
     assert any(c["chunk_id"] == "issue_4" for c in results)
 
 
+@pytest.mark.integration
 @pytest.mark.skipif(not _ollama_up(), reason="Ollama not running")
 def test_retrieve_trace_populates_and_preserves_result(tmp_path):
     """Phase A: passing a `trace` dict records stage counts/timings but must not

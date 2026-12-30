@@ -262,7 +262,7 @@ def test_wait_is_capped_by_max_wait(api_on, monkeypatch):
 #
 # The two paths have opposite priorities. Interactive must stay responsive, so
 # it drops straight to local (each extra cloud attempt costs a full timeout —
-# HANDOFF.md 3.4). Offline evaluation must preserve provenance, so it tries the
+# docs/DECISIONS.md). Offline evaluation must preserve provenance, so it tries the
 # remaining cloud providers before settling for a much smaller local model.
 # --------------------------------------------------------------------------- #
 def test_interactive_does_not_walk_the_chain(api_on, monkeypatch):
@@ -362,9 +362,10 @@ def test_quota_error_rotates_to_the_next_model(api_on, monkeypatch):
     monkeypatch.setattr(config, "GENERATION_API_MODEL", "model-a")
     tried = []
 
-    def fake(self, messages):
-        tried.append(config.GENERATION_API_MODEL)
-        if config.GENERATION_API_MODEL == "model-a":
+    def fake(self, messages, *, model=None, deadline=None):
+        used = model or config.GENERATION_API_MODEL
+        tried.append(used)
+        if used == "model-a":
             raise GenerationError("API error 429: tokens per day (TPD) exceeded")
         return "Rotated [pr_1]."
 
@@ -381,9 +382,9 @@ def test_rotation_restores_the_configured_model(api_on, monkeypatch):
     """A rotation must not permanently change global config."""
     monkeypatch.setattr(config, "GENERATION_ROTATION", ["model-a", "model-b"])
     monkeypatch.setattr(config, "GENERATION_API_MODEL", "model-a")
-    monkeypatch.setattr(Answerer, "_chat_api", lambda self, m: (
+    monkeypatch.setattr(Answerer, "_chat_api", lambda self, m, model=None, deadline=None: (
         (_ for _ in ()).throw(GenerationError("429 quota"))
-        if config.GENERATION_API_MODEL == "model-a" else "ok [pr_1]"))
+        if (model or config.GENERATION_API_MODEL) == "model-a" else "ok [pr_1]"))
     _local(monkeypatch)
 
     Answerer().answer("q?", CHUNKS)

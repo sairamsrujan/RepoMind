@@ -1,0 +1,136 @@
+{
+  "revision": "4c98d482ebbf7671d90e1316738847c51d9d8112",
+  "identity": {
+    "code": {
+      "config.py": "166130ec950b205eaf7e64a7026570be1586b84ab4bae01d184ba9e328e1ec15",
+      "providers.py": "4cd10ffcbc40315b67b233723837d18abbf2951f7f1f0ab2db306bf5b81fc33d",
+      "query_pipeline.py": "2cb9efcff38871f7e6b91bfaf29273a889c8304849c3026d7504f470dc5bfc1c",
+      "core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "core/context.py": "a94a1f117252259435431161fd7a5a3d2295716185ca1094cf06619c0d097043",
+      "core/manifest.py": "b4f4bb72064d444a4a332e6ee548d70b6e9ad0d6aea148c2611a4da8561aff30",
+      "core/registry.py": "4e9331c9494c65cee56ceed01dc207d196a83ceee5ba6bfad9a6b7fe0cf9e8ae",
+      "core/repo_url.py": "bb7c1178a6a83daca0ec91761ea68bb2d12d7418d38c093e43ddd9f7161222ed",
+      "ingest/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ingest/checkpoint.py": "982d145e32b6e36903b6d19dd59634af081bc481dfb37a1edd7a7d7ac95931ce",
+      "ingest/fetch_commits.py": "7dfe688d7f4a7603b3109a57e1b55d15ef6414849fd817f15794b29789ecda96",
+      "ingest/fetch_issues.py": "aafd87436f115491a5871494d29f20ae024b0c49bd10c442e1d9b7cf4ca3a5d4",
+      "ingest/fetch_prs.py": "2bf51cbb0d836c50bc98e21158177fd2374542599fbd4744f3c7a585f7d5af8d",
+      "ingest/fetch_releases.py": "173e0a01d8cf3280da4d68775843bb67ea19beccb0f685014f1e52d056f55bd7",
+      "ingest/github_client.py": "b241201e01d397d6453585948e06a4c5e121a1b287d4ff8b42de0f9664c5f97d",
+      "process/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "process/chunker.py": "dfccd90179f8f96823a22f040e3f097cee0429a6368b0c9c47f9976741bcb307",
+      "process/linker.py": "58503fee89b5a19de710b944be12bb0f6becbbbc3601c1bee0e8f5b5e2fa4f1b",
+      "index/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "index/embedder.py": "326e81e14ceac7061304c75a1f4fb0a4e672b4c252d7828a4ea65f10bb7f954a",
+      "index/vector_store.py": "798c015172512506088bb12e031a64e18254840af05efb9c9cba420ace8d865c",
+      "retrieval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retrieval/filters.py": "42449a9a1c5cd438e3562af5dddf264277926739ae60044d4b52a59025f2dd99",
+      "retrieval/graph_expansion.py": "f6022e3fc26eedaaeb63f4ce34a56e901158ea3623dd648dd51e9c08bd20938b",
+      "retrieval/mmr.py": "8618886e7f3dfbb0561e68985ae239473a8bf3a2f555d516fe5050b9161ec37b",
+      "retrieval/reranker.py": "c65725a6337a5da4871c23fb24b94e8cef38455108ba901917fd331c19920a02",
+      "retrieval/retriever.py": "38fca5bf32645de7540293f0b848aa1d049f22e98d8b8fa27462d1cd9b62c20a",
+      "generation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generation/answerer.py": "c29c4edaded8ae51a23bfc8f4c0d100e1073c6f4edc120f182b688ec3a36d4cc",
+      "generation/prompt.py": "e4cc76b5fa992f8d9217c7ea2aef4d7722ada2c833eac19e5332336b78737b0f",
+      "guard/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "guard/nli_verifier.py": "95e21622fc8e46a2a1c060358b9eb3e18a29029ffa2bd8187e4d6542d54b9696",
+      "guard/reference_validator.py": "2499a94c15322ee694c297c948dabe107995b1a88e3ee95b5c50b7f86c58427d",
+      "eval/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "eval/ablation.py": "d444b3b3a793da7b46feb817f97c5340d9f22ddbae51768043710728e21d6dfe",
+      "eval/generate_golden_set.py": "3cb0d2ef642ca5341fc2ae0f35fb9c05c391921a71c1e21f1e62c45a132910ed",
+      "eval/golden_set.py": "4c38c244975cd27b7a0f96e6713918f5bf94d096ea5afb7416f6667e571a04a1",
+      "eval/metrics.py": "537a14a756cd90cca8bba122ef73e903c72b206b3a946559800c783592b87b50",
+      "eval/provenance.py": "9bf0fc515858c7e4a3a7cb755d2538142f6caf5d09b82c048c39467bf39a1fcd",
+      "eval/run.py": "eeab86edec20ab57cace75ddc5eadc8e19de9e6022b3c4920fca105ad8421a66",
+      "eval/synth_questions.py": "87b8dc4f2f37c3d18f95c8fbc087433e9c773926580ae13f702d0943d455dbd9"
+    },
+    "settings": {
+      "GENERATION_MODEL": "qwen2.5:7b-instruct",
+      "NLI_MODEL": "cross-encoder/nli-deberta-v3-base",
+      "GENERATION_CHAIN": [
+        "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1.5",
+        "groq:openai/gpt-oss-20b",
+        "gemini:gemini-3.6-flash"
+      ],
+      "DENSE_TOP_K": 30,
+      "SPARSE_TOP_K": 30,
+      "RRF_K": 60,
+      "RRF_POOL_SIZE": 40,
+      "MMR_LAMBDA": 0.5,
+      "MMR_TOP_N": 12,
+      "FINAL_TOP_K": 6,
+      "GENERATION_TEMPERATURE": 0.1,
+      "GENERATION_MAX_TOKENS": 1024,
+      "GENERATION_PROVIDER": "ollama",
+      "GENERATION_API_BASE_URL": "https://api.groq.com/openai/v1",
+      "GENERATION_API_MODEL": "openai/gpt-oss-20b",
+      "GENERATION_API_FALLBACK": true,
+      "GENERATION_API_TIMEOUT": 60,
+      "GENERATION_API_MAX_RETRIES": 2,
+      "GENERATION_API_BACKOFF_BASE": 2.0,
+      "GENERATION_API_MAX_WAIT": 8.0,
+      "GENERATION_API_THROTTLE": 0.0,
+      "GENERATION_ROTATION": [
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b"
+      ],
+      "NLI_ENTAILMENT_THRESHOLD": 0.5,
+      "NLI_CONTRADICTION_THRESHOLD": 0.6,
+      "ENABLE_METRICS_LOGGING": true,
+      "ENABLE_ADAPTIVE_RETRY": false,
+      "RETRY_POOL_MULTIPLIER": 2,
+      "ENABLE_CROSS_REPO": false,
+      "ENABLE_GRAPH_EXPANSION": false,
+      "GRAPH_EXPANSION_MAX_SEEDS": 6,
+      "GRAPH_EXPANSION_MAX_PER_SEED": 2,
+      "GRAPH_EXPANSION_MAX_TOTAL": 6,
+      "GRAPH_EXPANSION_MAX_IN_TOPK": 2,
+      "embedding": "qwen3-embedding:0.6b",
+      "reranker": "BAAI/bge-reranker-v2-m3",
+      "judge_chain": [
+        "ollama:qwen2.5:7b-instruct"
+      ],
+      "device": "cpu"
+    },
+    "repo": "psf/requests",
+    "corpus_sha256": "fd242da2a1d9c995b80b4f97341e4c72b318ba57f893689edfb644149ff95bed",
+    "graph_sha256": "4c3abef0cb8c4770a88301379fb5c0cc4ca4d19099022cdb70cd1b91f57ee2fb",
+    "coverage": {
+      "since": "2025-07-30T06:32:13Z",
+      "until": "2026-07-25T06:32:13Z",
+      "commits": {
+        "count": 118,
+        "last_sha": ""
+      },
+      "prs": {
+        "count": 454,
+        "last_number": 0
+      },
+      "issues": {
+        "count": 242,
+        "last_number": 0
+      },
+      "releases": {
+        "count": 6
+      }
+    },
+    "pipeline": {
+      "embedding_model": "qwen3-embedding:0.6b",
+      "embedding_dim": 1024,
+      "chunker_version": 1,
+      "reranker_model": "BAAI/bge-reranker-v2-m3",
+      "nli_model": "cross-encoder/nli-deberta-v3-base"
+    },
+    "dataset_sha256": "378b744d3404a17de80e9159224cd49ea3fadcf718cb4bf90138ec8dd92ea759",
+    "metrics": [
+      "answer_relevancy",
+      "citation_precision",
+      "citation_recall",
+      "faithfulness",
+      "mrr",
+      "ndcg",
+      "recall_at_k"
+    ],
+    "extra": null
+  }
+}

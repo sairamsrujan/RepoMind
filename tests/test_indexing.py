@@ -8,6 +8,7 @@ import pytest
 import requests
 
 import config
+from tests.live import enabled
 from core import manifest as manifest_mod
 from index import vector_store
 from index.embedder import OllamaEmbedder
@@ -15,6 +16,8 @@ from process import chunker
 
 
 def _ollama_up() -> bool:
+    if not enabled():
+        return False
     try:
         requests.get(f"{config.OLLAMA_HOST}/api/tags", timeout=3)
         return True
@@ -22,9 +25,9 @@ def _ollama_up() -> bool:
         return False
 
 
-pytestmark = pytest.mark.skipif(
+pytestmark = [pytest.mark.integration, pytest.mark.skipif(
     not _ollama_up(), reason="Ollama not running"
-)
+)]
 
 
 def test_build_index_and_reuse(fixture_repo, monkeypatch):

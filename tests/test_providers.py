@@ -149,6 +149,7 @@ def test_judge_uses_configured_provider(monkeypatch):
     from eval import metrics
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.setattr(config, "JUDGE_PROVIDER", "groq")
+    monkeypatch.setattr(config, "JUDGE_CHAIN", ["groq:openai/gpt-oss-120b"])
     monkeypatch.setattr(requests, "post", lambda *a, **k: _Resp(
         body={"choices": [{"message": {"content": '{"faithfulness":1,'
                                                   '"answer_relevancy":0.9}'}}]}))

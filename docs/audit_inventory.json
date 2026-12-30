@@ -1,0 +1,1600 @@
+{
+  "scope": "Git-tracked and non-ignored first-party files; excludes ignored local/runtime data",
+  "file_count": 265,
+  "removed_tracked_files": [],
+  "failures": [
+    "docs/PROJECT_AUDIT.md: missing relative link audit_inventory.json"
+  ],
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 2474,
+      "sha256": "10060fec85593d916aa5ee50abc6a4bf0b4f0620e89903088314e7eb1ea53b4f",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 661,
+      "sha256": "0d364e21e02d0e7303751a49fb55251448a076c844c4c3a5b35cef4f89bb1c96",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1594,
+      "sha256": "abccca52976bb4b53e146cc815d67c3eefb10b34f97bc5e9e5945cd1c13e24c6",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": ".streamlit/config.toml",
+      "bytes": 483,
+      "sha256": "73f0d40b137cf6896822e16bf8fee7ff75c0c93068e70d1465ac72ce444e9ddc",
+      "structural_check": "TOML parsed"
+    },
+    {
+      "path": "HOW_TO_RUN.md",
+      "bytes": 7022,
+      "sha256": "f18e99e5b5168026522c62322c520c9ea6b657367cba04c50611d91aede24c81",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1078,
+      "sha256": "a6576fae1f1b204108a58d6a17e4e6a83ae193d5be7567a32835a4c846aa91b0",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7648,
+      "sha256": "8a92adbdb134a74791ae2f7ef5d2084f7e4927a5a2139e3bac5218c8f887784c",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "app.py",
+      "bytes": 58074,
+      "sha256": "90a3742c3bff2ddc37ca357583d6db99993407c85093c34f44e191ec971de50a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "config.py",
+      "bytes": 21940,
+      "sha256": "efa32557934dade025e9044c139a36e3d3f3b0839d4246fecf1b176e2f98ba07",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "core/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "core/context.py",
+      "bytes": 3712,
+      "sha256": "a94a1f117252259435431161fd7a5a3d2295716185ca1094cf06619c0d097043",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "core/manifest.py",
+      "bytes": 6259,
+      "sha256": "b4f4bb72064d444a4a332e6ee548d70b6e9ad0d6aea148c2611a4da8561aff30",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "core/registry.py",
+      "bytes": 5269,
+      "sha256": "4e9331c9494c65cee56ceed01dc207d196a83ceee5ba6bfad9a6b7fe0cf9e8ae",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "core/repo_url.py",
+      "bytes": 4630,
+      "sha256": "bb7c1178a6a83daca0ec91761ea68bb2d12d7418d38c093e43ddd9f7161222ed",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 2227,
+      "sha256": "1f344db763578840a8f544bf6e5b5679bdf78e5b61997b23e9b66698e88f4844",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "bytes": 4634,
+      "sha256": "83d894d255a186ab0b85471ceed5c0a07968ba5beac53596d19e9f27d65f8088",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/ENVIRONMENT.md",
+      "bytes": 3046,
+      "sha256": "a5809b94226eb492dadb53124aab79722754d8a5421897852ac4bfbab66a5cd8",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/PROJECT_AUDIT.md",
+      "bytes": 10615,
+      "sha256": "6bfc49b82c19067bada1a8f82db06bf6f527af9fb8b358416aeef96eafde6a46",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/PROJECT_MAP.md",
+      "bytes": 2802,
+      "sha256": "3a8c567b656761bb774e072e97cf2b49ad45968ee45b2a74f21b54ccadd9d4f9",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1045,
+      "sha256": "ddde77c270ea702cc6172c714671ae8d0705062d93cd707a772ce1f013127ccb",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/diagrams/README.md",
+      "bytes": 2543,
+      "sha256": "cad368d5db2409842fee446d2494c2e7b72da579a265a5ac987a20b8f81282d1",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/diagrams/activity.svg",
+      "bytes": 10406,
+      "sha256": "0f7befb41e51ae469be4906788208f2a92bfee59985583fc910529834d2f6e06",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/architecture-a4.svg",
+      "bytes": 8318,
+      "sha256": "1d612b22ee970a0f385734140ef3b57ad2d6ea663ac77b08bc44b6cc6b96f00b",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/architecture-slide.svg",
+      "bytes": 8453,
+      "sha256": "16cae53411101d833a066e86367287cb356c53aa8ad2f3a3b78b522ada06a6e2",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/architecture.svg",
+      "bytes": 8051,
+      "sha256": "976529a589f3ba57abb37a142cbf2bb0517234171f2e4f8df4484819d387519d",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/class-diagram.svg",
+      "bytes": 20775,
+      "sha256": "01c271425b3980efd961c09f7904e9bff7eb92cf0e48e2408018794b69450a30",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/README.md",
+      "bytes": 1585,
+      "sha256": "826ca2c5d38388e2ca824e8658a6d147e8a9291a475a09fb3f3c117e347991cb",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/diagrams/classroom/activity.svg",
+      "bytes": 4049,
+      "sha256": "7677e65192021b34e5caabbad7157759786aeabe9a3654577b2bcda454ca36b8",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/architecture.svg",
+      "bytes": 4529,
+      "sha256": "d3839415054231e2ad6e7ece08c4819dbae62f80727d2043528bdc9ea2309a55",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/class-diagram.svg",
+      "bytes": 5875,
+      "sha256": "37ad7e58f819f11ffafb9954df85bcf87b135e92590c2b4642a77209b6707ba8",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/component.svg",
+      "bytes": 3988,
+      "sha256": "cf8c232c35f24b303625c34a1977b567932c5b0f3c44baca490427f42dec53b1",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/index.html",
+      "bytes": 4713,
+      "sha256": "e81e5aaab6860aeb2502e8cc74504001efda02c8745e4351402ccd863ac7ad67",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "docs/diagrams/classroom/pipeline-detailed.svg",
+      "bytes": 5228,
+      "sha256": "f1cb0528f3771a6d279760a1e10052abb129170dc75cee6a8016141ab53ba5e3",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/repomind.drawio",
+      "bytes": 86369,
+      "sha256": "0b89e9566f2b08255f4b90b54c5b6c07e637785fd1b0d8c62ca08445fbed1b08",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/sequence-query.svg",
+      "bytes": 5083,
+      "sha256": "9e13e4d0cbe6c7e1bb378f22491e180a193a76e78e228326206a6993e17c4989",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/state-indexing.svg",
+      "bytes": 3534,
+      "sha256": "f42548c333b09998c0be9b7bb4d94a3080afdf40fe753eee9b4c6808293fa70b",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/classroom/use-case.svg",
+      "bytes": 3315,
+      "sha256": "535ffc3b998caca43fa5de254cec192ae05dd8ee55c57d47e9f511c5ae099c58",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/component.svg",
+      "bytes": 9919,
+      "sha256": "9ae7b7c2bcf220e4b586e99cae1c01a809869c1626683241104fbadde69911de",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/pipeline-detailed.svg",
+      "bytes": 23553,
+      "sha256": "be7dacf3379f75e9c7e0ad85d30729e2c51d03d273daa62a1186f257a4e5db06",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/pipeline-slide.svg",
+      "bytes": 17637,
+      "sha256": "f3e4c53bc94c6e7b78e7aa25b5824fddbd57468f206c134bd498382424a7365f",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/sequence-query.svg",
+      "bytes": 7393,
+      "sha256": "ba1fdc0beb6eec13ee834821d3ded8e393c68756752bec688d54f3920b53f898",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/state-indexing.svg",
+      "bytes": 6299,
+      "sha256": "e41b8899ff7c6bebe7fc783a2de82a4664490186bee7ad5f379d2f87a882e364",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/diagrams/use-case.svg",
+      "bytes": 8122,
+      "sha256": "3bd720c8a80bd48c96a8a55d79759a6ed682520e913975c7d2253f637d953088",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/README.md",
+      "bytes": 5920,
+      "sha256": "488342c39b7dc859ed37cab637ffd2243121cf4aea12513943814bbf43033a58",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/ablation_summary.json",
+      "bytes": 6363,
+      "sha256": "5d88e0784a8b0fb3455264a977cc678c1a3aa4f2c5d56746b43eb83a013c893a",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/adjudication_rescore.json",
+      "bytes": 3746,
+      "sha256": "c5feba3b36e8ec0a8bf4c0aef01a8468c97fd66fc77ad22b0803d77baf77952a",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/cache_candidates.py",
+      "bytes": 3946,
+      "sha256": "d650e5d4f73f5d13da8528a20cd8eb2d688f1a835b3c330df43d541af72be75a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/dev_split.json",
+      "bytes": 1872,
+      "sha256": "ece61e084bee31a02e08f37d075b899ca2b15cd4001fae46e2fa40cdd59ffbb6",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/device_check.py",
+      "bytes": 2651,
+      "sha256": "0e095bfa860e0751f1b70ddd1bfae36a90a8e324dfafb540f891af70d3248960",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/guard_rescore.py",
+      "bytes": 4904,
+      "sha256": "7cf43471780693352fcfe663c40c0f1d736ca8fcadbc78781a65170cd2f8c54e",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/candidates.jsonl",
+      "bytes": 234833,
+      "sha256": "4bc1ef068bd7d974c4de70a21655f65fbef22afbff7ad306b2eb3c90df79435d",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/candidates_cpu.jsonl",
+      "bytes": 1705623,
+      "sha256": "1dcc52330d3048be849241d1d71f1204991238a8453527eed368ece0d4fbf2ea",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/candidates_mps.jsonl",
+      "bytes": 1705655,
+      "sha256": "b0759b38648f0d45608dc9ab7506c45c1806edddb6025c57e9dcf802ff9dcfc0",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/device_check_partial.log",
+      "bytes": 3922,
+      "sha256": "df3250b2a47fc1313200d8609cfcd51394a0dffb46b86f6b6719482c69aaaa0c",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/guard_rescore_base.jsonl",
+      "bytes": 1233909,
+      "sha256": "906088bc7762c327b0e195c61795cbdad40ffefd97c3eca424537132347d2169",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/guard_rescore_large.jsonl",
+      "bytes": 679232,
+      "sha256": "86fe3aa7036de2b643663c4b9b6ee22b5a6417b4e766e79351321b1f1d3ce8ae",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/guard_rescore_large_cpu.jsonl",
+      "bytes": 507666,
+      "sha256": "9eda7f90478ae97702968fdc6fb3503f9f9a0d585feb3edf2ad15d54b82838f0",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/guard_rescore_large_dev.jsonl",
+      "bytes": 243045,
+      "sha256": "f50f3f628ad2c0247c223055fd0286d23f3aafc33d9aa90366e43c3f27668265",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/out/run1_dev.jsonl",
+      "bytes": 99390,
+      "sha256": "8ca8fb121e9352f2b170e8eed339892acb5f59c9a37b50458699eac88bfbc787",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/prompt_variant.py",
+      "bytes": 1632,
+      "sha256": "e3384cc5b6642638ae785f258d664952a986c87642ed48068d155e152404c962",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/score_retrieval.py",
+      "bytes": 5471,
+      "sha256": "6cdd83d74cc3ff1f029987f66b825c1a2be352b7817c1e0df221e882ba0c63c2",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/show_answers.py",
+      "bytes": 3071,
+      "sha256": "1b7f5646989b50ee2369d6a8e91f6b3d47a9ff6d5f5a25e94cb7483579311ece",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/split.py",
+      "bytes": 1209,
+      "sha256": "6c0bbdea990e51d82ed29e3b4530d2a27519351a5a3b323ef1804cacaff07907",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/summarize.py",
+      "bytes": 5906,
+      "sha256": "519a81d74850a2ca17246a5232fc9d0b6e2ed16d4c05a38a2564979ecefa7e57",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/config.py",
+      "bytes": 20031,
+      "sha256": "4e5609758dbe62e70774646bab3446c045a1fe1d617a9678206b59ba231112ac",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/generation/answerer.py",
+      "bytes": 16404,
+      "sha256": "f373497a26296194be791d2489bea6a1f4c7e25cf80ee55cac3c7d8677d777f3",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/generation/prompt.py",
+      "bytes": 4958,
+      "sha256": "fc21229bd6107af5c47f830a4b7ecb771efca463e7f3bde3a76261689aa0c94b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/guard/nli_verifier.py",
+      "bytes": 8441,
+      "sha256": "f342c2a16244e093312bbf41d991e384813f0ab79d3568c64e95511e7f4d9f11",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/guard/reference_validator.py",
+      "bytes": 2990,
+      "sha256": "2499a94c15322ee694c297c948dabe107995b1a88e3ee95b5c50b7f86c58427d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/query_pipeline.py",
+      "bytes": 13644,
+      "sha256": "f2b03ff0c13aebf3aeefd6200893824a0c9e186b8f102530134886457c13c42b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/retrieval/mmr.py",
+      "bytes": 1937,
+      "sha256": "8618886e7f3dfbb0561e68985ae239473a8bf3a2f555d516fe5050b9161ec37b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/retrieval/reranker.py",
+      "bytes": 2348,
+      "sha256": "d9d2223b48a0ef0bb839d593215c45ac61adb79505c3526b5427f63075985bfb",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/retrieval/retriever.py",
+      "bytes": 9724,
+      "sha256": "38fca5bf32645de7540293f0b848aa1d049f22e98d8b8fa27462d1cd9b62c20a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/ablation/v1_code/scripts/demo_check.py",
+      "bytes": 11557,
+      "sha256": "a8cab1f1b689db6d0ab3325f55c21ca18341b7b61051766cd36f5bed3599713c",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/adjudication.json",
+      "bytes": 5701,
+      "sha256": "36aab9febf1ae4b8aaf43f85c55183e96e23aafaadc54c40c318bf74c436f8ea",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/adjudication_run2.json",
+      "bytes": 27924,
+      "sha256": "3dde472baba28d33e0ab573dbcfcf0c293ecc7bee4f463522de7bc6de5213e66",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/adjudication_run2_gpu_segment.json",
+      "bytes": 28729,
+      "sha256": "ca8e7ef38b796f7ea4e16836e935a145ab301ccb44c1015bcbf2b718a6ef3fd8",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/ai_draft_verdicts.json",
+      "bytes": 34422,
+      "sha256": "65c37bd85d0d90392dd080a81870248bb317120af91edcec30ff85ca4c05769e",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/compare_runs.json",
+      "bytes": 903,
+      "sha256": "f3ef2df5e3a8a4297626cb86b871e08aed549367831cc109f883e7a360695474",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/compare_runs.py",
+      "bytes": 2747,
+      "sha256": "c8e4157cfb7d145ce5f5c22bdbdf60c3edfc6f948382ac399464eaadd22cf29b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/diagnose_run1.py",
+      "bytes": 2824,
+      "sha256": "3a50c8ed11c8aa7d7042c092401d1d268d9ef4983e0cfa9b8a7ae752d5bc4aef",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/diagnosis_run1.json",
+      "bytes": 202,
+      "sha256": "f67fc6c5c660e01ef1c296006e003f46ff02cd993b0b891c3aed50373f739a2e",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/e2e_stats.json",
+      "bytes": 3380,
+      "sha256": "92c966be5ce92e346ad95fc2afbd149c19102a89d7f4290c8be1458153c2227c",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/e2e_stats.py",
+      "bytes": 5655,
+      "sha256": "b6b78b3d15a323d5a42aa10eee1cd916e8d377cadb1ed7f55f863786dee19d26",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/e2e_stats_run2.json",
+      "bytes": 3360,
+      "sha256": "0c96f55b54162dcb79708de8f1aca8ec23116a0f12d5a6e27a02c346493eaff6",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/prefill_run2.py",
+      "bytes": 2532,
+      "sha256": "9093499956ab576b36cf767639d8fd3fbfd72f2c1d41029cbfc727cb8935a0ed",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/retrieval_stats.json",
+      "bytes": 7957,
+      "sha256": "edfd2b90b783b1be72550567bd3cdeb157877ed27e58258b630d3064c8cf2927",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/retrieval_stats.py",
+      "bytes": 6640,
+      "sha256": "da49d069e85981edb1554be62358fc5ef2f5f50b8d856e29d07185453517b315",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/review_sheet.py",
+      "bytes": 3252,
+      "sha256": "2c7b37bc80a260d5ed8e5b6ee8ba9a86527794d14026e109263dcea2996c281c",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/analysis/verdict_second_pass.json",
+      "bytes": 25514,
+      "sha256": "3c3ef127ceca0a5b5673b88c17bee9aa1c3827741c3d4eb5cea7ff5824b87423",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/PROTOCOL.md",
+      "bytes": 4097,
+      "sha256": "fdeb7e65b136e65d89d919dd83f46876d845d5260ec0d24f144d82a39808c52b",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/baselines.py",
+      "bytes": 4496,
+      "sha256": "f60e2d10f19471240bd82f9422225b290f46fd85c630bab345b8d6b1c7cd88ac",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/judge.py",
+      "bytes": 10810,
+      "sha256": "aa1e0415838881ddcdd765fc04fd2cc3d9b5924f48ae08284cb3405a1ed3cf1d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/judge_vs_manual.py",
+      "bytes": 2531,
+      "sha256": "e6d6e67dfbb3a46ab83fbca94c47490c0eb0533f5a2387db5c2f8a6da997c169",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/closedbook/DONE",
+      "bytes": 24,
+      "sha256": "52d16b0b3be8d2ab64b968fa555e5981e4a3a72d2f616cf0a5eedb73a7e4b3dc",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/closedbook/answers.jsonl",
+      "bytes": 143102,
+      "sha256": "e69984553a2ab1db02590b83593a78f7a2a5adae0776f8e86b52e358158bf40a",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/closedbook/provenance.json",
+      "bytes": 270,
+      "sha256": "fc32b05a6c66718e7bdea16fea8459e7e5d4289c9d7bfd9987cee9e564e87178",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/comparison_summary.json",
+      "bytes": 2870,
+      "sha256": "1f2412d850381485ed2187d91f1624ce508378379ce19f2c674f184f59f57f29",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/fictional_answers.md",
+      "bytes": 9029,
+      "sha256": "e1ef9937dc8e41bbdf64f9c658a08ae2e8f465a5752c176fca3ded4a0678302f",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/judge_vs_manual.json",
+      "bytes": 382,
+      "sha256": "81fc6a209237090b73406d895681e0a650aa082ee6b14d27da00b0eb2f1cf449",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/judge_vs_manual.md",
+      "bytes": 20710,
+      "sha256": "6b149d6a184b82cd09fc21d746f283c042d42a80a3a0ff117864a4c4efabb8e0",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/judged.jsonl",
+      "bytes": 796081,
+      "sha256": "db2c6e9a28cd45bcc88312ca5243727a0b47c0ad72f9cedae5467f1bd3d179aa",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/paired_tests.json",
+      "bytes": 1063,
+      "sha256": "3dde0f0a6cb1cc7c29f0e9eb21a77de0dcab5c19f6ed02cbbcc5621b36a266d1",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/rag/DONE",
+      "bytes": 24,
+      "sha256": "02a62ec6fe82810381d89a15b8e6d3b639638ced285c1e00cc3fe4bb251cb835",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/rag/answers.jsonl",
+      "bytes": 192605,
+      "sha256": "7782e36be573ac4957407fb45d5915e2f7a5442e909666c194b4e50606c64a46",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/rag/provenance.json",
+      "bytes": 374,
+      "sha256": "52d47fc4bd66e96530b702c6c20a0b06c2995c1f8656dbc5e59e4d1e824c359c",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/out/scores_cache.jsonl",
+      "bytes": 513899,
+      "sha256": "7ce197dd26eb2ee4efc4c3247b18b0182c2ac5f0d67dbe072f0048295e48f892",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/comparison/paired_tests.py",
+      "bytes": 1820,
+      "sha256": "ecf7cb701a8c67749864795c6dd3effcdf69ccc3b29a14e2d33363313883462b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/e2e_study.py",
+      "bytes": 6345,
+      "sha256": "0f399a3c52ed3d494da707d9264b0141a7d59065229a9fc31de26079abef3c2d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/run1/e2e.jsonl",
+      "bytes": 511904,
+      "sha256": "ce375ecacde45e714853a5de7ff7daab60158615a1ed797582f77960397c2d26",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/run1/provenance.json",
+      "bytes": 1373,
+      "sha256": "06e567cdc9adfeeda211e19032bca94ae5e676806190ad4be004789df0de1a1b",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/run2/DONE",
+      "bytes": 24,
+      "sha256": "4afedc2711c90f2d2ad5703a6444418e448fb694ab6e9cd2591ffd06fe3b7eca",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/run2/e2e.jsonl",
+      "bytes": 608024,
+      "sha256": "c98c7f1798db8c1b592e58dc7782a7d88365f55ab83c74070450769322bd8bcf",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/run2/provenance.json",
+      "bytes": 2305,
+      "sha256": "26df837fa2a2c35615ded87d65bc8c8279b430287cfc6f4254fe3e32b25d9d22",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/run2_gpu_segment/e2e.jsonl",
+      "bytes": 202287,
+      "sha256": "030933d3dd75437684676c714dffa2dd71729a28ac593ab0693d75bab53ad37c",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/e2e/run2_gpu_segment/provenance.json",
+      "bytes": 2250,
+      "sha256": "9f38ddbe11854317e86f6127b92c7bd6615feefefc75bcf4840f7f7d1e84f1df",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/figures/fig1_pipeline.png",
+      "bytes": 415049,
+      "sha256": "9b93332be9aeca4aabfebf41f1ac5bdc8a75ea82617e3d9116ab842739a3b254",
+      "structural_check": "PNG signature, chunk checksums and structure checked"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/figures/fig1_pipeline.py",
+      "bytes": 4042,
+      "sha256": "2ff2d468ee0d78596ade5eda7124d705d88cfea21f27f336ce88e5ebfc45663d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/figures/fig1_pipeline.svg",
+      "bytes": 7291,
+      "sha256": "2fb7efaa06dc11ca3d1681328c9788e1f5d1521894fe08a32b0f485b9739c0f1",
+      "structural_check": "Diagram XML parsed (visual inspection separate)"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/figures/fig2_recall.png",
+      "bytes": 119447,
+      "sha256": "57cbeff903bc49b78f2c687e07f07bb925616145796dfb5b0dc7bd0c6308e6b4",
+      "structural_check": "PNG signature, chunk checksums and structure checked"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/figures/fig2_recall.py",
+      "bytes": 2730,
+      "sha256": "6344b46ed8f5a174ad6d7bcaeb600131c3cbcc47a828bedcf9942b0d2ae24c99",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/figures/fig3_example.png",
+      "bytes": 446845,
+      "sha256": "0d13f8656f85953e7b53c7d019f805342accf82df6458f30bbed4487fb232602",
+      "structural_check": "PNG signature, chunk checksums and structure checked"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/figures/fig3_example.py",
+      "bytes": 5032,
+      "sha256": "e7885224c540c37d294c523499c05e7ca9812880685271402f4f5e8e67c8af0d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/READ_ME.txt",
+      "bytes": 1872,
+      "sha256": "9bd39155d0e5fdb0bead96e402d0f08ef0483dbbc1750e77d961ab8d83da7acd",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/cases.py",
+      "bytes": 1431,
+      "sha256": "84806c66a863dda9f6e240359e2498993c6aa6fa1196603c1cd32bd606d7cd51",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/measurements/case_provenance.json",
+      "bytes": 1163,
+      "sha256": "8fcf0d39dceb80be676da16a85febdb6aaaa987ce3882b4a1cafe6195701095b",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/measurements/cases.jsonl",
+      "bytes": 7754,
+      "sha256": "d1bb50aa48de077927d5dbf7407e0b16647d3fc1d9e26268cef48ce6a1724fae",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/measurements/provenance.json",
+      "bytes": 4077,
+      "sha256": "b7455e04b54e0c429f2239788d5adb656620d7d557e2b884d0ec4a561cde8bb3",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/measurements/rankings.jsonl",
+      "bytes": 124075,
+      "sha256": "bb49ae4a252a608cfebc5b400f48476e440f86dc118dab43e0116c3c99167208",
+      "structural_check": "JSONL parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/retrieval_study.py",
+      "bytes": 3194,
+      "sha256": "32b775728549b6592abd2715e8abc5fa59e08c562179fc80988273c267ae9f7a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/paper/ieee-conference/source/study/summarize.py",
+      "bytes": 1629,
+      "sha256": "259e0f241bf6aaefabe6b0b10a03ad5da77456c6872f777209edca8e1adb6df2",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "docs/screenshots/ui-answer.jpg",
+      "bytes": 50096,
+      "sha256": "baaddf1e890ebf425d5ad76b4b8c8415805a40ef35038353f102be4b4d65a698",
+      "structural_check": "JPEG signature and end marker checked (visual inspection separate)"
+    },
+    {
+      "path": "docs/screenshots/ui-refusal.jpg",
+      "bytes": 48359,
+      "sha256": "9ed458ba0fc6a44f24be709d1e2837d00523c586df3c953ba86b3774f9b289d7",
+      "structural_check": "JPEG signature and end marker checked (visual inspection separate)"
+    },
+    {
+      "path": "eval/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "eval/ablation.py",
+      "bytes": 20483,
+      "sha256": "d444b3b3a793da7b46feb817f97c5340d9f22ddbae51768043710728e21d6dfe",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "eval/datasets/acme_widgets.jsonl",
+      "bytes": 7557,
+      "sha256": "bd758b8cac299d24f3c6b521758b772eae3bff6a996f050111af57189b79d08f",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/acme_widgets_abstention.jsonl",
+      "bytes": 7098,
+      "sha256": "4bdcd35ffdb4893565f5f3d71ff619028d7eda2f384854d27e6726e00b4c7e42",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/fastapi_fastapi.jsonl",
+      "bytes": 20000,
+      "sha256": "ee18e5b3b2a6b8fd88d77020c95e1c71094e9ea049616bdb6b027185ceb0367f",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/fastapi_fastapi_abstention.jsonl",
+      "bytes": 7484,
+      "sha256": "d4fa0c36f6e01b12b51314aefbf1cc5e9e40feba5e299f2bae210794a6917a23",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/pallets_click.jsonl",
+      "bytes": 21709,
+      "sha256": "8f91d3d24998a70c366055c7e042498c94cfc64203e6c29bd45303ee2cea660c",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/pallets_click_abstention.jsonl",
+      "bytes": 7355,
+      "sha256": "22726a8f916b50bc199d0a5ef87c6c968a15c750501f7b7e6afa406aedc92d61",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/psf_black.jsonl",
+      "bytes": 23606,
+      "sha256": "68196c61ea56bcdb07193ac41018dec2f8e1f9998cea93cff0f119318632ad5f",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/psf_black_abstention.jsonl",
+      "bytes": 7231,
+      "sha256": "e2d385ba905ea316d7bf7aeb1c415d81bb0d934dffe0e7e2b31366de5e79c34c",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/psf_requests.jsonl",
+      "bytes": 24168,
+      "sha256": "5331406a56f7bd5f11d2895731b8f24d85338a6f7d9b76cd97af7cc9a45b797a",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/psf_requests_abstention.jsonl",
+      "bytes": 7371,
+      "sha256": "352641b84a9e5f000b004a1055a20fcc532e7ecbe928ea32bbfe04424398c5c9",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/pydantic_pydantic.jsonl",
+      "bytes": 26950,
+      "sha256": "635c3a97051b69bede71267853f8686efc202176a19e41a0ac1c7663ee04c42d",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/datasets/pydantic_pydantic_abstention.jsonl",
+      "bytes": 7180,
+      "sha256": "bc29c5d4044847d0a656a465cedf177cfc20669f45b1a8a89173382eef0fef40",
+      "structural_check": "Golden-set JSONL schema validated"
+    },
+    {
+      "path": "eval/generate_golden_set.py",
+      "bytes": 17716,
+      "sha256": "3cb0d2ef642ca5341fc2ae0f35fb9c05c391921a71c1e21f1e62c45a132910ed",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "eval/golden_set.py",
+      "bytes": 4950,
+      "sha256": "4c38c244975cd27b7a0f96e6713918f5bf94d096ea5afb7416f6667e571a04a1",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "eval/metrics.py",
+      "bytes": 8136,
+      "sha256": "537a14a756cd90cca8bba122ef73e903c72b206b3a946559800c783592b87b50",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "eval/provenance.py",
+      "bytes": 2849,
+      "sha256": "9bf0fc515858c7e4a3a7cb755d2538142f6caf5d09b82c048c39467bf39a1fcd",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "eval/run.py",
+      "bytes": 18217,
+      "sha256": "38458be47207ebf3cd71cf5aa2e279d2e43c9789c698909ac232cd298b49896e",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "eval/synth_questions.py",
+      "bytes": 3430,
+      "sha256": "87b8dc4f2f37c3d18f95c8fbc087433e9c773926580ae13f702d0943d455dbd9",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "generation/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "generation/answerer.py",
+      "bytes": 16404,
+      "sha256": "f373497a26296194be791d2489bea6a1f4c7e25cf80ee55cac3c7d8677d777f3",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "generation/prompt.py",
+      "bytes": 4958,
+      "sha256": "fc21229bd6107af5c47f830a4b7ecb771efca463e7f3bde3a76261689aa0c94b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "guard/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "guard/nli_verifier.py",
+      "bytes": 11473,
+      "sha256": "4834a48487e2328088ccb25b3c97008e1eb5015c060f926ea78c04d2f6d4316d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "guard/reference_validator.py",
+      "bytes": 4742,
+      "sha256": "2e35175b3065cca370a9cf7fe4f47e4b2615c7ce27604a3f500a981712fd3152",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "index/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "index/embedder.py",
+      "bytes": 3175,
+      "sha256": "326e81e14ceac7061304c75a1f4fb0a4e672b4c252d7828a4ea65f10bb7f954a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "index/vector_store.py",
+      "bytes": 6728,
+      "sha256": "798c015172512506088bb12e031a64e18254840af05efb9c9cba420ace8d865c",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "ingest/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "ingest/checkpoint.py",
+      "bytes": 2092,
+      "sha256": "982d145e32b6e36903b6d19dd59634af081bc481dfb37a1edd7a7d7ac95931ce",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "ingest/fetch_commits.py",
+      "bytes": 2120,
+      "sha256": "7dfe688d7f4a7603b3109a57e1b55d15ef6414849fd817f15794b29789ecda96",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "ingest/fetch_issues.py",
+      "bytes": 2286,
+      "sha256": "aafd87436f115491a5871494d29f20ae024b0c49bd10c442e1d9b7cf4ca3a5d4",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "ingest/fetch_prs.py",
+      "bytes": 3481,
+      "sha256": "2bf51cbb0d836c50bc98e21158177fd2374542599fbd4744f3c7a585f7d5af8d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "ingest/fetch_releases.py",
+      "bytes": 1997,
+      "sha256": "173e0a01d8cf3280da4d68775843bb67ea19beccb0f685014f1e52d056f55bd7",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "ingest/github_client.py",
+      "bytes": 11178,
+      "sha256": "b241201e01d397d6453585948e06a4c5e121a1b287d4ff8b42de0f9664c5f97d",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "jobs/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "jobs/runner.py",
+      "bytes": 10097,
+      "sha256": "ee76c277ee5283b4cf4c189f63e6ecf037dea91702557046d815953cc5dd852c",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "jobs/status.py",
+      "bytes": 2127,
+      "sha256": "8eab84acee5374268b5bb8493017d35c75318109d8a892dcd3c4d66156054dee",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "process/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "process/chunker.py",
+      "bytes": 10102,
+      "sha256": "dfccd90179f8f96823a22f040e3f097cee0429a6368b0c9c47f9976741bcb307",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "process/linker.py",
+      "bytes": 8253,
+      "sha256": "58503fee89b5a19de710b944be12bb0f6becbbbc3601c1bee0e8f5b5e2fa4f1b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "providers.py",
+      "bytes": 14981,
+      "sha256": "dfa2dcf0f200f5d360b6f1e2d3f892daadc0758257aebf8ae6b9d4371aba3233",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "pytest.ini",
+      "bytes": 257,
+      "sha256": "a583e00e50d7ba1691bec3e3bd4014d712b537fd80f172a8fb572f270c623c6e",
+      "structural_check": "INI parsed"
+    },
+    {
+      "path": "query_pipeline.py",
+      "bytes": 14577,
+      "sha256": "056ca4c437d02f0841d517a3dc3d206ab3ddee4f33e66e1717735704b061cc5a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "repositories/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 982,
+      "sha256": "87ff47a727c0bbe4ae01f29ecbe467edee264cf78bf3d859bb440d191e439ab7",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/README.md",
+      "bytes": 1477,
+      "sha256": "afaa386471f1fbbe4cc510d0e616f8945047ccc8bc4d124b56228bfe467e1f25",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "results/ablation-multi/ablation.csv",
+      "bytes": 3687,
+      "sha256": "af9a4169f70accd976e47dd3ec2f9e90932a7476607b99e4f7534035a536f0de",
+      "structural_check": "CSV consistent column counts"
+    },
+    {
+      "path": "results/ablation-multi/ablation.json",
+      "bytes": 341677,
+      "sha256": "14fcfd95f6cacf6ebad862211f723e8cd13e2ee9e78de51bba095e07148d7377",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/abstention-fastapi_fastapi/report.txt",
+      "bytes": 216,
+      "sha256": "ac5531603cda7a3790f7803b23d916f6820a420884453abe5ba70a0d6f4a3673",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/abstention-fastapi_fastapi/results.json",
+      "bytes": 22729,
+      "sha256": "da2f1b0bdc878c918bc6a6d496da68f89b00784886871047d59324d2330135b0",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/abstention-pallets_click/report.txt",
+      "bytes": 213,
+      "sha256": "5b06d5ab8578ad2f7f4cb1bae0e56fad1177632dd0c005563602bdaaa4284d13",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/abstention-pallets_click/results.json",
+      "bytes": 22884,
+      "sha256": "ecc5b2789d976d82cd457bc1aa9d56325b800faebb61c50d9fca7fc6de03dafd",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/abstention-psf_black/report.txt",
+      "bytes": 210,
+      "sha256": "871522b57aaf50bb5bbe8bc6cc41d1e5c3a97ba48887aae2e46d9798e363885c",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/abstention-psf_black/results.json",
+      "bytes": 24446,
+      "sha256": "d5ad8cb2e4e8a584b6eac290aee346abf5d69807d3c5982c2919714e4aaf7496",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/abstention-psf_requests/report.txt",
+      "bytes": 212,
+      "sha256": "d6655de40427605ca80ab774b0b1e05777349c9332efaf96b142db4b1fa5e723",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/abstention-psf_requests/results.json",
+      "bytes": 21424,
+      "sha256": "0854ca63418dc2c17e3ed0d3556cbf9ee822882f4f9afe77754cdf55860cad11",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/abstention-pydantic_pydantic/report.txt",
+      "bytes": 217,
+      "sha256": "72ae826e0a5f0e531f382629065346d29c71f4b83e83f85b05c4ab3d518a9b67",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/abstention-pydantic_pydantic/results.json",
+      "bytes": 23978,
+      "sha256": "95a57a651b5b0a5e015bc1c2c5d6a947be33a99d91e3113d2901870d8e692fe5",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/eval-acme_widgets/report.txt",
+      "bytes": 1475,
+      "sha256": "09c5e86c0df843c23490b5e816c4b7e8d668a940128841fbacab5c82207e1623",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/eval-acme_widgets/results.json",
+      "bytes": 23119,
+      "sha256": "dc668754fc49dfab4b71158e89750b100c7040c4783d947bd495ca8259507864",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/eval-fastapi_fastapi/report.txt",
+      "bytes": 1515,
+      "sha256": "5bcb9978281561cdbfb1a08afd92e9af089a338c37ffbcde908e5c2d74d72096",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/eval-fastapi_fastapi/results.json",
+      "bytes": 52151,
+      "sha256": "acf9709f19a3b6ecfe984a17a7eefc789931e519f44cf46ee55369c216ff2763",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/eval-pallets_click/report.txt",
+      "bytes": 1511,
+      "sha256": "e98033314db36412bc933c6d8beac17d1bb604a1235dcf241eb53b6f71b3bf69",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/eval-pallets_click/results.json",
+      "bytes": 52553,
+      "sha256": "b1d981b2b32de93ca62112092464aca754029b1647081448875df201cfa3c4d9",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/eval-psf_black/report.txt",
+      "bytes": 1509,
+      "sha256": "90d0955801647c97f4f912a849d268c827f78709ee639ab47f0277c072694361",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/eval-psf_black/results.json",
+      "bytes": 49485,
+      "sha256": "cff4a788be4aca178c0b89bdf3b56d5fe23d8a2e6a8e07850b0a4cc6e673cd0e",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/eval-psf_requests/report.txt",
+      "bytes": 1514,
+      "sha256": "1c18a222eb8d27dd37bfd6676fe36ebd6634a1fdcefda4417a623ed45b2a4f69",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/eval-psf_requests/results.json",
+      "bytes": 52307,
+      "sha256": "344ca9ae78deb0e74051e20b3150efe1e0c66d1cc5bc3ef99d6e166aa519617d",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/eval-pydantic_pydantic/report.txt",
+      "bytes": 1518,
+      "sha256": "341e436cecad696a2e761cf432a6245ba02fbe6dc5725b00337faa725c736303",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/eval-pydantic_pydantic/results.json",
+      "bytes": 54893,
+      "sha256": "12843d4b9d98c56f8ce0f991354412d474b17b21633104ba2a6afd3916580c70",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/failure_gallery.md",
+      "bytes": 10506,
+      "sha256": "bc8e279fb18b976d9a4bc8e6a9d86d5823af6efebcb4bc866667088c5535d674",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "results/validation-2026-09-27/README.md",
+      "bytes": 646,
+      "sha256": "1e6ce3c52026b1c669659c563cd17035d8a051729a735196ba6ca17a913b725e",
+      "structural_check": "UTF-8 and relative Markdown file links checked"
+    },
+    {
+      "path": "results/validation-2026-09-27/abstention-pallets_click/report.txt",
+      "bytes": 275,
+      "sha256": "3ddfa8188ffd449e02cb6fe892197cf16d57bcee45e3f7a9d4c7fa17c174a3df",
+      "structural_check": "inventoried (manual/content review required)"
+    },
+    {
+      "path": "results/validation-2026-09-27/abstention-pallets_click/results.json",
+      "bytes": 28536,
+      "sha256": "eb4c67529366ae40cbda2ba744d38ed05cdcf934945f76b033fe2c36975f4bcf",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/validation-2026-09-27/abstention-pallets_click/run.json",
+      "bytes": 6796,
+      "sha256": "20e1c2a02b0667ccf4cc29554098e02b613a16742560585427696a88f30695ec",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "results/validation-2026-09-27/abstention-psf_requests/run.json",
+      "bytes": 6795,
+      "sha256": "4e542b3b17716790daa21cf4747d8475b5f2c6d8fe76d7eb458cc68961c6aa8a",
+      "structural_check": "JSON parsed"
+    },
+    {
+      "path": "retrieval/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "retrieval/filters.py",
+      "bytes": 2786,
+      "sha256": "42449a9a1c5cd438e3562af5dddf264277926739ae60044d4b52a59025f2dd99",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "retrieval/graph_expansion.py",
+      "bytes": 6187,
+      "sha256": "82df231508190e7b9095f908f8ea8d2b323b34c265d09bbf883bdbf745e6cf52",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "retrieval/mmr.py",
+      "bytes": 1937,
+      "sha256": "8618886e7f3dfbb0561e68985ae239473a8bf3a2f555d516fe5050b9161ec37b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "retrieval/reranker.py",
+      "bytes": 2348,
+      "sha256": "d9d2223b48a0ef0bb839d593215c45ac61adb79505c3526b5427f63075985bfb",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "retrieval/retriever.py",
+      "bytes": 10309,
+      "sha256": "f61bfdc0955f09beb23d82996b7967469d2de059292885026d511b484fd56416",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/audit_project.py",
+      "bytes": 5910,
+      "sha256": "936ee782b30328f84be9afcbd9a48b8453acfa1c891f6b02fe557575f58a95e5",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/check_providers.py",
+      "bytes": 5052,
+      "sha256": "60458f313dba791a6b930a596a30472630197177753e3cd85e3656a92310b45b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/demo_check.py",
+      "bytes": 11557,
+      "sha256": "a8cab1f1b689db6d0ab3325f55c21ca18341b7b61051766cd36f5bed3599713c",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/export_failure_gallery.py",
+      "bytes": 6848,
+      "sha256": "d72f26b9fb1db6ae1cb4300d584aaedf526dc98f1d50c8ac993b5ca7dc527e2a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/freeze_environment.sh",
+      "bytes": 1990,
+      "sha256": "fe4a4e1ddfb539357faf03d2d4d41fb87a8f974c235618ec984edb4dba3ca82b",
+      "structural_check": "Bash syntax checked"
+    },
+    {
+      "path": "scripts/measure_graph_expansion.py",
+      "bytes": 4791,
+      "sha256": "15d81453d1179e50dd4a08503b0fa61722603813d7af1b09775249c28a77b762",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/run_full_evaluation.sh",
+      "bytes": 1340,
+      "sha256": "a946665dc6df173f3472f2182b296bfeaf1a90ed43eef90b2795b0181fd5be75",
+      "structural_check": "Bash syntax checked"
+    },
+    {
+      "path": "scripts/smoke_test.py",
+      "bytes": 11685,
+      "sha256": "ef33a5053dce2284f80ef63607a9d9cfe3787884eb77f6ff0f38abd1113c06fd",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/start.py",
+      "bytes": 3369,
+      "sha256": "9583bb5fd714bcb66b1d1058145a16e56ffeb79c989c2aa522c06edfe6c1abdf",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "scripts/summarise_metrics.py",
+      "bytes": 3534,
+      "sha256": "e73396e8e58510f9c2000c395fad9113351f1e4f9fb8d54854d60a4caac2b769",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "telemetry.py",
+      "bytes": 1397,
+      "sha256": "8a57126671e26da40dbfacc1d8dbd6b3d363cdcb58e4a97ea7777c0cfbc6975f",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/conftest.py",
+      "bytes": 5739,
+      "sha256": "eb24417446a48b3cae20eddc0a96d53f3848f8085175aa21d810f36868b624a8",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/live.py",
+      "bytes": 160,
+      "sha256": "ea24961ddf4dd8d6efef096c1bb9068fa6183ce5a92ac02b201c47520b55040a",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_ablation_ext.py",
+      "bytes": 3988,
+      "sha256": "eef613084d8a102d8d83bcb2befb12ba67a0818f07c9b261b82bfcc34616afa3",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_adaptive_retry.py",
+      "bytes": 5846,
+      "sha256": "cc1d2be296630a8aea418d34d56784d5517c056151180b3f26c52b4eb43a0838",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_answer_export.py",
+      "bytes": 1980,
+      "sha256": "63a6bf399dbbfb9637f26a8df1c8ae0094d16b1542b1b09fda6e266398737034",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_answer_recovery.py",
+      "bytes": 5953,
+      "sha256": "34de47d93e3110b74ff4e34d6af4bbbd390f0018506125f95edbca9104548904",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_api_generation.py",
+      "bytes": 18484,
+      "sha256": "506dc4d6ebe5868a694111c1a823ab22edc639f630cd6f36e7cdc6ec906dbe44",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_audit_regressions.py",
+      "bytes": 8424,
+      "sha256": "0115066548b5dbbd922c8349d258d81a5df4d88a43eebd5521a599fe12cd0909",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_chunker_linker.py",
+      "bytes": 3525,
+      "sha256": "29b684608dbd4c9af3ea2d524ed87dec744e17ef920a80cfa9b43fef2a632cdf",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_claim_formatting.py",
+      "bytes": 1784,
+      "sha256": "ed55dc9f99a49024ca22e207ead1503bd05dadd424c777045c51920f4f1443bd",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_cross_repo.py",
+      "bytes": 2274,
+      "sha256": "39ea13387267cc57c9965b860930142547a7f5163897cb3224707c061f047165",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_delete_repository.py",
+      "bytes": 3907,
+      "sha256": "1bec1aea81cf1ded8d86ab6b6960c1fb9b37d164cfcb984c0149252519d5d223",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_end_to_end.py",
+      "bytes": 2198,
+      "sha256": "76d337d0927c1103794e372a0d6d3597a67e664046b6580242d96bd06703ed45",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_eval.py",
+      "bytes": 3662,
+      "sha256": "b96189a1beaba3ad8514f279017840d720c267ecf7ed23abb1c5dff4e410abad",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_eval_runner.py",
+      "bytes": 8100,
+      "sha256": "e43fa4236ef9d38e9746e679edcd0a44f917f7a291623bede9187a374fcdc750",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_failure_gallery.py",
+      "bytes": 4242,
+      "sha256": "74005ebdad86a5d6b1b14f7b8354791ccdcffef13c368ea9837641e7417ee039",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_fetchers.py",
+      "bytes": 5767,
+      "sha256": "77d2e91c28dff3dfd86d5ecf7167f226a40072b7ecaa5b12c7b8190b8e9e92a4",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_generate_golden_set.py",
+      "bytes": 5041,
+      "sha256": "69f5d94b1954c4c5b927c12c797d596440acbf5dd073d1ed82bfb597c38a54fe",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_github_client.py",
+      "bytes": 4672,
+      "sha256": "b97fad6544b658be652c6f06eff66b9d63aafbd277aaa987c163aba8ee0f8c5e",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_graph_expansion.py",
+      "bytes": 6048,
+      "sha256": "e04f33f05cb5d37601ab7d4f300ca004e554420c5b4e8a76d052b2eaf43993ec",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_guard.py",
+      "bytes": 14720,
+      "sha256": "a4dcb81f0b7881ba72b6cae3ee9891ced67fba8fedb5d8b93f8fc320f6c50f77",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_guard_v2.py",
+      "bytes": 7574,
+      "sha256": "e5fc0d71cc4fa5d207aca2a65792aa2a718516abe4c856593a328b8bcf46d399",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_indexing.py",
+      "bytes": 2443,
+      "sha256": "b518aeffde46812eb4d17bf10e8d2b76a3143257272227a4f3498af771b3ee27",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_manifest_and_registry.py",
+      "bytes": 4152,
+      "sha256": "e1ad1c3336b60b78e5d1fcea9b510f7229813077bdaabd05ac8a4820742dda6c",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_provider_chain.py",
+      "bytes": 6908,
+      "sha256": "c49f965d95cda32a9811ab090b1cb95e894e6099e28ab9e9f12f4b3852333f4b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_providers.py",
+      "bytes": 6199,
+      "sha256": "0e2d17bf2c898711e757d5924467ecaddbb8965c76d41e951791cfeee2b1f25e",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_release_readiness.py",
+      "bytes": 3731,
+      "sha256": "a00c75103ecc22dd4a08f295721b115efdece3fd46bd3dac0c73b90c57fc2e34",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_repo_url.py",
+      "bytes": 2609,
+      "sha256": "f16b5a0656267bf38a3ad4287bbf2b73c57c06f95d3eb5eeb6a997ddede49d2b",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_retrieval.py",
+      "bytes": 6976,
+      "sha256": "83c2c0746859f03aaa55db785dd5f1ddc4d2cd467345d4143f1d53bd2295cd92",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_retrieval_v2.py",
+      "bytes": 2271,
+      "sha256": "eb8fbe9e6d609c9d64ca81fbbd629be4f3e44d3b35a80c9b88c2641a1fe67207",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_runner.py",
+      "bytes": 1308,
+      "sha256": "f35e2172e16aaf4b012c8af0bed9b4cad3c9084645831afeeec8cb3cacd63ce1",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_smoke.py",
+      "bytes": 10455,
+      "sha256": "5d302f41811d849cf695ca9b3930aa7cb3e46a9819ad48317e56b659e4b684bb",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_smoke_helpers.py",
+      "bytes": 1414,
+      "sha256": "7d95c2b48ec5e5d855ff7f59631e6127e2b39362a173c44f8d632544d072f793",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_start.py",
+      "bytes": 412,
+      "sha256": "fe6af84405917100cdc65c2e74d98fc38d64c07dfa8ce3d10384d511a83aa709",
+      "structural_check": "Python AST parsed"
+    },
+    {
+      "path": "tests/test_telemetry.py",
+      "bytes": 3142,
+      "sha256": "4bfa338c259fdd9e26439b78b4fc95306bbe5b3e17568bea76f9a707a3a33626",
+      "structural_check": "Python AST parsed"
+    }
+  ]
+}

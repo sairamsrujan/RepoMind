@@ -1,0 +1,142 @@
+{
+  "revision": "4c98d482ebbf7671d90e1316738847c51d9d8112",
+  "source_sha256": {
+    "retrieval/retriever.py": "38fca5bf32645de7540293f0b848aa1d049f22e98d8b8fa27462d1cd9b62c20a",
+    "eval/metrics.py": "537a14a756cd90cca8bba122ef73e903c72b206b3a946559800c783592b87b50",
+    "config.py": "4e5609758dbe62e70774646bab3446c045a1fe1d617a9678206b59ba231112ac",
+    "index/vector_store.py": "798c015172512506088bb12e031a64e18254840af05efb9c9cba420ace8d865c",
+    "index/embedder.py": "326e81e14ceac7061304c75a1f4fb0a4e672b4c252d7828a4ea65f10bb7f954a"
+  },
+  "embedding": "qwen3-embedding:0.6b",
+  "digest": "ac6da0dfba84a81fdbfbaf330198c33cd77c4cdfc53e8bc50eb581914a15621d",
+  "rrf_constant": 60,
+  "python": "3.11.15",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "versions": {
+    "chromadb": "1.5.9",
+    "rank-bm25": "0.2.2",
+    "numpy": "2.4.6"
+  },
+  "projects": {
+    "fastapi/fastapi": {
+      "dataset_sha256": "ee18e5b3b2a6b8fd88d77020c95e1c71094e9ea049616bdb6b027185ceb0367f",
+      "corpus_sha256": "d4b0c11b5578fd351e0fee70c7f8068717938d1292afa4706338cb97f3263fd4",
+      "coverage": {
+        "since": "2025-08-09T12:43:21Z",
+        "until": "2026-08-04T12:43:21Z",
+        "commits": {
+          "count": 1609,
+          "last_sha": ""
+        },
+        "prs": {
+          "count": 1548,
+          "last_number": 0
+        },
+        "issues": {
+          "count": 131,
+          "last_number": 0
+        },
+        "releases": {
+          "count": 76
+        }
+      },
+      "chunks": 5170
+    },
+    "pallets/click": {
+      "dataset_sha256": "8f91d3d24998a70c366055c7e042498c94cfc64203e6c29bd45303ee2cea660c",
+      "corpus_sha256": "aeea748886491f5e583483f69499142a9f6ac65fde95d4a34b3a29edc870a9a0",
+      "coverage": {
+        "since": "2025-07-30T06:29:07Z",
+        "until": "2026-07-25T06:29:07Z",
+        "commits": {
+          "count": 286,
+          "last_sha": ""
+        },
+        "prs": {
+          "count": 543,
+          "last_number": 0
+        },
+        "issues": {
+          "count": 118,
+          "last_number": 0
+        },
+        "releases": {
+          "count": 5
+        }
+      },
+      "chunks": 1059
+    },
+    "psf/black": {
+      "dataset_sha256": "68196c61ea56bcdb07193ac41018dec2f8e1f9998cea93cff0f119318632ad5f",
+      "corpus_sha256": "f389789ff29087b27c3fe73e25a5f985903e09702a4054888f913299af15edea",
+      "coverage": {
+        "since": "2025-08-09T13:00:09Z",
+        "until": "2026-08-04T13:00:09Z",
+        "commits": {
+          "count": 290,
+          "last_sha": ""
+        },
+        "prs": {
+          "count": 427,
+          "last_number": 0
+        },
+        "issues": {
+          "count": 200,
+          "last_number": 0
+        },
+        "releases": {
+          "count": 9
+        }
+      },
+      "chunks": 1594
+    },
+    "psf/requests": {
+      "dataset_sha256": "5331406a56f7bd5f11d2895731b8f24d85338a6f7d9b76cd97af7cc9a45b797a",
+      "corpus_sha256": "fd242da2a1d9c995b80b4f97341e4c72b318ba57f893689edfb644149ff95bed",
+      "coverage": {
+        "since": "2025-07-30T06:32:13Z",
+        "until": "2026-07-25T06:32:13Z",
+        "commits": {
+          "count": 118,
+          "last_sha": ""
+        },
+        "prs": {
+          "count": 454,
+          "last_number": 0
+        },
+        "issues": {
+          "count": 242,
+          "last_number": 0
+        },
+        "releases": {
+          "count": 6
+        }
+      },
+      "chunks": 1260
+    },
+    "pydantic/pydantic": {
+      "dataset_sha256": "635c3a97051b69bede71267853f8686efc202176a19e41a0ac1c7663ee04c42d",
+      "corpus_sha256": "f33a4c9c13d1b2d21ab154193e8e1bda47372f6c0e1cb83ddab03abf00f3c4a0",
+      "coverage": {
+        "since": "2025-08-09T13:07:07Z",
+        "until": "2026-08-04T13:07:07Z",
+        "commits": {
+          "count": 590,
+          "last_sha": ""
+        },
+        "prs": {
+          "count": 870,
+          "last_number": 0
+        },
+        "issues": {
+          "count": 744,
+          "last_number": 0
+        },
+        "releases": {
+          "count": 22
+        }
+      },
+      "chunks": 3558
+    }
+  }
+}

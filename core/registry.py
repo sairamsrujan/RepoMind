@@ -65,6 +65,8 @@ def list_repositories(repositories_dir: Path | None = None) -> list[RegistryEntr
             continue
         try:
             m = manifest_mod.read_manifest(mpath)
+            if not isinstance(m.get("repo"), dict):
+                continue
         except manifest_mod.ManifestError:
             continue  # skip corrupt manifests rather than crash the registry
         entries.append(_entry_from_manifest(m))
@@ -79,6 +81,8 @@ def find(ref: RepoRef, repositories_dir: Path | None = None) -> RegistryEntry | 
         return None
     try:
         m = manifest_mod.read_manifest(ctx.manifest_path)
+        if not isinstance(m.get("repo"), dict):
+            return None
     except manifest_mod.ManifestError:
         return None
     return _entry_from_manifest(m)
@@ -117,7 +121,10 @@ def delete_repository(slug: str, repositories_dir: Path | None = None) -> int:
     if not slug or slug in (".", "..") or "/" in slug or "\\" in slug:
         raise DeleteError(f"Unsafe repository name: {slug!r}")
 
-    target = (base / slug).resolve()
+    candidate = base / slug
+    if candidate.is_symlink():
+        raise DeleteError(f"Refusing to delete a symlink: {slug}")
+    target = candidate.resolve()
     # Must be a direct child of repositories/ — blocks traversal and symlinks.
     if target.parent != base:
         raise DeleteError(f"Refusing to delete outside {base}: {target}")
@@ -128,6 +135,14 @@ def delete_repository(slug: str, repositories_dir: Path | None = None) -> int:
     if not target.is_dir():
         raise DeleteError(f"Not a directory: {target}")
 
-    freed = sum(f.stat().st_size for f in target.rglob("*") if f.is_file())
-    shutil.rmtree(target)
+    # Share the ingestion lock so the UI cannot delete an active build.
+    from jobs.runner import RepoLock, LockError
+    ctx = RepositoryContext(RepoRef("local", "deletion"), target)
+    try:
+        with RepoLock(ctx):
+            freed = sum(f.stat().st_size for f in target.rglob("*")
+                        if f.is_file() and not f.is_symlink())
+            shutil.rmtree(target)
+    except LockError as exc:
+        raise DeleteError("An ingestion job is active; wait for it to finish.") from exc
     return freed

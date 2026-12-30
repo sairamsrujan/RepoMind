@@ -5,7 +5,7 @@ Links are derived from:
   * GraphQL ``closingIssuesReferences`` on PRs (authoritative),
   * merged-PR -> commit SHAs (from the PR's commits + merge commit),
   * PR -> release, by finding the first release published on/after the PR's
-    merge date (the release that first shipped the change).
+    merge date (a temporal association, not proof the change shipped).
 
 Output is a JSON graph (``links.json``) used by evaluation and answer context.
 """
@@ -182,7 +182,7 @@ def to_dot(graph: dict[str, Any], max_issues: int = 6,
             if len(seen) >= max_nodes:
                 break
             node(f"pr_{p}", f"PR #{p}", "ellipse", "#241f4d")
-            lines.append(f'  "pr_{p}" -> "issue_{num}" [label="closes"];')
+            lines.append(f'  "pr_{p}" -> "issue_{num}" [label="references fix"];')
             # prs may be keyed by int (in-memory) or str (loaded from JSON).
             pr_info = prs.get(p) or prs.get(str(p)) or {}
             for sha in pr_info.get("commits", [])[:max_commits_per_pr]:
@@ -191,7 +191,7 @@ def to_dot(graph: dict[str, Any], max_issues: int = 6,
             rel = pr_info.get("release")
             if rel:
                 node(f"release_{rel}", f"🏷 {rel}", "diamond", "#332a16")
-                lines.append(f'  "pr_{p}" -> "release_{rel}" [label="shipped"];')
+                lines.append(f'  "pr_{p}" -> "release_{rel}" [label="next release"];')
         # Commits that closed the issue directly, with no PR in between.
         for sha in (info.get("closed_by_commits", []) or [])[:max_commits_per_pr]:
             node(f"commit_{sha[:12]}", sha[:7], "note", "#12331f")

@@ -49,7 +49,7 @@ GEMINI_API_KEY: str | None = os.getenv("GEMINI_API_KEY")
 OLLAMA_HOST: str = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 
 # --------------------------------------------------------------------------- #
-# Models — pinned tags. NEVER use ":latest": the build must reproduce a year on.
+# Models — explicit tags for repeatable configuration (weights may still change).
 # --------------------------------------------------------------------------- #
 # Embedding model (Ollama). Changing this invalidates every index on disk — the
 # manifest reuse fingerprint includes it (core/manifest.py::is_reusable).
@@ -71,7 +71,12 @@ RERANKER_MODEL_FALLBACK: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 TORCH_DEVICE: str = os.getenv("TORCH_DEVICE", "cpu")
 
 # NLI model for the hallucination guard (sentence-transformers CrossEncoder).
-NLI_MODEL: str = os.getenv("NLI_MODEL", "cross-encoder/nli-deberta-v3-base")
+# DeBERTa-v3-large trained on MNLI, FEVER-NLI, ANLI, LingNLI and WANLI. On the
+# 50-question development split (same drafts, same thresholds) it verified 25
+# answers against 14 for cross-encoder/nli-deberta-v3-base, with none of either
+# set contradicted by its source. Set NLI_MODEL to the base model for a lighter
+# (about 3x faster) guard.
+NLI_MODEL: str = os.getenv("NLI_MODEL", "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli")
 
 # --------------------------------------------------------------------------- #
 # Evaluation model roles — three DISTINCT model families, on purpose.
@@ -109,7 +114,7 @@ JUDGE_MODEL_OLLAMA: str = os.getenv("JUDGE_MODEL_OLLAMA", "qwen2.5:7b-instruct")
 # question-gen both on NVIDIA) and must still use different models.
 JUDGE_MODEL: str = os.getenv("JUDGE_MODEL", "")
 QUESTIONGEN_MODEL: str = os.getenv("QUESTIONGEN_MODEL",
-                                   "nvidia/nemotron-3-nano-30b-a3b")
+                                   "nvidia/nemotron-nano-3-30b-a3b")
 
 # --------------------------------------------------------------------------- #
 # Provider fallback chains — the reliability mechanism.
@@ -122,7 +127,7 @@ QUESTIONGEN_MODEL: str = os.getenv("QUESTIONGEN_MODEL",
 #
 # Each role therefore has an ORDERED chain: the first entry that answers wins,
 # and the local model is always appended last (no key, no network). This is what
-# makes "the app still works in nine months" true rather than hoped for.
+# permits offline fallback when the configured local service and model are available.
 #
 # Format: "provider:model" (first colon splits; model ids may contain ':' and '/').
 # Families are kept distinct ACROSS roles so no model ever grades its own work.
@@ -132,75 +137,27 @@ def _chain(env_name: str, default: list[str]) -> list[str]:
     return [s.strip() for s in raw.split(",") if s.strip()] if raw else default
 
 
-# Model sizing note: on these free tiers the cap is tokens-per-DAY, and the
-# input cost is the same whatever model reads it (~950 prompt tokens plus six
-# evidence chunks). A 550B model therefore burns the daily budget far faster
-# than a 70B one while adding nothing to a task that is about following a
-# citation format and staying grounded. Each role below picks the SMALLEST
-# model that does its job well, not the largest one available.
-
-# ANSWERER — needs instruction-following (cite every claim as [chunk_id], refuse
-# when evidence is thin), not raw scale. This is the demo-facing model, so
-# quality is visible; ~70B is the sweet spot. Llama family.
-#
-# Groq retired llama-3.3-70b-versatile on 2026-08-16 and offers no 70B-class
-# replacement. Nemotron is promoted rather than substituted: it already answered
-# 126 of the 250 published questions to the old primary's 44, because Groq's
-# per-model daily cap kept exhausting first. The published faithfulness and
-# citation numbers are therefore already predominantly this model's output, so
-# promoting it moves the config to match reality instead of changing the result.
-#
-# NOT groq:qwen/qwen3.6-27b, which Groq recommends as the replacement: it is a
-# reasoning model and emits its <think> block, which put 23 citation-shaped
-# tokens in a two-sentence answer. Same lesson as the judge below and the
-# rotation note further down — a reasoning model is the wrong tool for a
-# format-constrained job.
-#
-# Three providers before local. Free tiers meter per provider AND per model, so
-# a third link is a third budget: the run stops dropping to the local 7B halfway
-# through. Each role's tail is a *different* Gemini id on purpose — if all three
-# chains exhaust at once they must not converge on one model and quietly turn
-# the evaluation into a model grading itself.
+# Model IDs can be retired. Explicit .env chains take precedence over these
+# defaults; scripts/check_providers.py checks current inventory membership.
 GENERATION_CHAIN: list[str] = _chain("GENERATION_CHAIN", [
-    "nvidia:nvidia/llama-3.3-nemotron-super-49b-v1.5",   # 49B, citations clean
-    "groq:openai/gpt-oss-20b",                           # 0.8s, second provider
-    "gemini:gemini-3.6-flash",                           # 3.8s, citations clean
+    "groq:openai/gpt-oss-20b",
+    "openrouter:inclusionai/ling-3.0-flash-sante:free",
+    "gemini:gemini-3.6-flash",
 ])
 
-# JUDGE — emits two calibrated floats as JSON. Wants consistency, not
-# creativity. GPT-OSS family, kept deliberately different from the Llama
-# answerer it grades and the Nemotron author below.
-#
-# Latency matters here after all, contrary to first assumptions: the judge is
-# called once per question, so a slow one dominates a whole evaluation run.
-# Measured on the identical scoring prompt:
-#
-#   groq:openai/gpt-oss-120b               0.6s
-#   openrouter:ling-3.0-flash:free         1.8s
-#   ollama:qwen2.5:7b-instruct             5.3s
-#   nvidia:deepseek-ai/deepseek-v4-flash  88.0s   <- previous default
-#
-# DeepSeek is a *reasoning* model: it thinks at length before emitting two
-# numbers, which turned a ~20s-per-question pipeline into ~165s and would have
-# made a full run take about twelve hours.
-#
-# Groq first (fastest) but it shares a token-per-minute budget with generation;
-# when that saturates, the chain moves to OpenRouter's separate quota on its
-# own, which load-balances the run without any extra logic.
+# Keep the judge separate from the primary answer model. A fallback can
+# still converge on the same model; reports record the effective identities.
 JUDGE_CHAIN: list[str] = _chain("JUDGE_CHAIN", [
     "groq:openai/gpt-oss-120b",                    # 0.6s
-    "openrouter:inclusionai/ling-3.0-flash:free",  # 1.8s, separate quota
+    "openrouter:inclusionai/ling-3.0-flash-sante:free",
     "gemini:gemini-3.7-flash",                     # 1.5s, third quota; emits
 ])                                                 # the two floats as valid JSON
 
-# QUESTION AUTHOR — must infer *why* a change happened from scattered evidence,
-# so reasoning genuinely helps here. Runs rarely (once per golden set), and
-# nemotron-3-nano is a 30B mixture-of-experts with only ~3B active parameters:
-# reasoning behaviour at a fraction of the token cost. Nemotron family.
+# Question generation uses a separate model family.
 QUESTIONGEN_CHAIN: list[str] = _chain("QUESTIONGEN_CHAIN", [
-    "nvidia:nvidia/nemotron-3-nano-30b-a3b",          # 30B MoE / 3B active
-    "openrouter:nvidia/nemotron-nano-9b-v2:free",      # 9B free backup
-    "gemini:gemini-3.5-flash",                         # third quota
+    "nvidia:nvidia/nemotron-nano-3-30b-a3b",
+    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "gemini:gemini-3.5-flash",
 ])
 
 
@@ -250,6 +207,15 @@ MMR_TOP_N: int = 12                     # candidates kept after MMR
                                         # pass; 12 keeps rerank latency
                                         # demo-acceptable on CPU)
 FINAL_TOP_K: int = 6                    # final chunks after reranking
+# Second stage. The 2026-12 benchmark showed that MMR (lambda 0.5, 12 kept)
+# discarded labelled evidence before the reranker saw it: on the 50-question
+# development split, recall@6 of the final context was 0.599 with MMR and 0.791
+# when the reranker scored the top 20 fused passages directly. MMR stays
+# available (ENABLE_MMR=true restores the previous pipeline exactly).
+ENABLE_MMR: bool = _flag("ENABLE_MMR", False)
+RERANK_POOL_SIZE: int = 20              # fused passages the reranker scores
+                                        # when MMR is off (20 cross-encoder
+                                        # passes per question)
 
 # --------------------------------------------------------------------------- #
 # Generation
@@ -282,6 +248,9 @@ GENERATION_API_FALLBACK: bool = (
     os.getenv("GENERATION_API_FALLBACK", "true").strip().lower()
     not in ("0", "false", "no"))
 GENERATION_API_TIMEOUT: int = int(os.getenv("GENERATION_API_TIMEOUT", "60"))
+# Interactive calls use shorter waits; offline jobs retain the timeout above.
+GENERATION_INTERACTIVE_TIMEOUT: int = int(os.getenv("GENERATION_INTERACTIVE_TIMEOUT", "20"))
+GENERATION_FALLBACK_BUDGET: int = int(os.getenv("GENERATION_FALLBACK_BUDGET", "30"))
 # Free tiers cap tokens-per-minute. A 429 is transient, so retry with backoff
 # before falling back to local — otherwise a long evaluation silently ends up
 # half-local and the metrics mix two different models.
@@ -299,26 +268,8 @@ GENERATION_API_THROTTLE: float = float(
     os.getenv("GENERATION_API_THROTTLE", "0"))
 
 
-# Models to rotate through when the configured one runs out of daily tokens.
-#
-# Groq bills tokens-per-DAY **per model**, which is invisible in the response
-# headers (they only expose per-minute and per-day *request* counts). Measured
-# with 22 requests spent: llama-3.3-70b showed 978/1000 requests remaining while
-# every other model still showed 999 — separate budgets, confirmed.
-#
-# So when the primary model's daily tokens are gone, four more full budgets are
-# sitting unused. Rotating is the difference between "the demo drops to a local
-# 7B after ~40 questions" and "it stays on a 70B-class model all day".
-#
-# Every entry was tested against the real citation prompt, not just for a 200
-# response. Reasoning models are EXCLUDED: qwen/qwen3.6-27b answers correctly
-# but leaks its chain-of-thought as a literal "<think>…" block, and bracketed
-# text inside that reasoning is extracted as bogus citations — which the guard
-# then correctly reports as fabricated. It failed the end-to-end test with
-# `fabricated citations: ['es']`. Same lesson as the judge (HANDOFF 3.10):
-# a reasoning model is the wrong tool for a format-constrained job.
-#
-# Order is by answer quality, so a rotation degrades gracefully.
+# Same-endpoint alternatives after a fast quota rejection. Override this
+# list when changing GENERATION_API_BASE_URL to another provider.
 GENERATION_ROTATION: list[str] = _chain("GENERATION_ROTATION", [
     "openai/gpt-oss-120b",       # verified clean [chunk_id] output
     "openai/gpt-oss-20b",        # verified clean; last resort before local
@@ -341,6 +292,18 @@ NLI_ENTAILMENT_THRESHOLD: float = 0.5   # min entailment prob to accept a claim
 NLI_CONTRADICTION_THRESHOLD: float = 0.6  # min contradiction prob to flag a claim
                                           # (higher than entailment so only a
                                           # confident contradiction is flagged)
+# The NLI cross-encoder reads at most 512 tokens, so a long cited passage used to
+# be cut off and support in its second half was never seen. Each passage longer
+# than this many characters is also scored in overlapping windows (about 300
+# tokens each) and the best window counts. 0 disables windowing. Thresholds are
+# unchanged: a window must still entail the claim on its own.
+NLI_WINDOW_CHARS: int = int(os.getenv("NLI_WINDOW_CHARS", "1000"))
+NLI_WINDOW_STRIDE: int = int(os.getenv("NLI_WINDOW_STRIDE", "500"))
+# Models often cite once at the end of a line that holds two sentences. When on,
+# a sentence without its own citation is checked against the nearest citation
+# group on the same line (the next one, else the previous one). It must still be
+# entailed by that text; a line with no citation at all stays uncited.
+NLI_INHERIT_LINE_CITATIONS: bool = _flag("NLI_INHERIT_LINE_CITATIONS", True)
 
 # --------------------------------------------------------------------------- #
 # Phase 2 feature flags (each defaults to a value that preserves today's
@@ -353,9 +316,8 @@ METRICS_DIR: Path = PROJECT_ROOT / "data" / "metrics"
 METRICS_PATH: Path = METRICS_DIR / "queries.jsonl"
 
 # Phase B: adaptive verification retry. When on, a guard rejection triggers
-# exactly ONE widened retry (bigger pools, MMR skipped) before an honest refusal.
-# This is also what turns a rejection into the visible "no verified answer"
-# card rather than a hedged paragraph.
+# exactly ONE widened retry with claim-level feedback before an honest refusal.
+# Rejection always produces a visible refusal; this flag only enables recovery.
 ENABLE_ADAPTIVE_RETRY: bool = _flag("ENABLE_ADAPTIVE_RETRY", False)
 RETRY_POOL_MULTIPLIER: int = 2          # widen dense+BM25 pools by this on retry
 
@@ -370,7 +332,7 @@ ENABLE_CROSS_REPO: bool = _flag("ENABLE_CROSS_REPO", False)
 # appended to the candidate pool and the reranker still decides the final order.
 ENABLE_GRAPH_EXPANSION: bool = _flag("ENABLE_GRAPH_EXPANSION", False)
 # Bounds — each expanded candidate costs one cross-encoder pass at rerank time,
-# and reranking is already the dominant query latency (HANDOFF.md §3.2).
+# and reranking is already the dominant query latency on the reference CPU environment.
 GRAPH_EXPANSION_MAX_SEEDS: int = 6
 GRAPH_EXPANSION_MAX_PER_SEED: int = 2
 GRAPH_EXPANSION_MAX_TOTAL: int = 6

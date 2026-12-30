@@ -125,7 +125,7 @@ MATRIX_COLUMNS = ["query_type", "n", "recall_at_k", "mrr", "ndcg",
                   "citation_precision", "citation_recall", "faithfulness",
                   "answer_relevancy", "abstention_accuracy", "latency_ms_mean"]
 
-st.set_page_config(page_title="RepoMind", page_icon="🧠", layout="wide")
+st.set_page_config(page_title="RepoMind | Repository history explorer", page_icon="🧠", layout="wide")
 
 
 # --------------------------------------------------------------------------- #
@@ -462,7 +462,7 @@ def _get_retriever(slug: str, version: str):
 def _get_answerer():
     from generation.answerer import Answerer
 
-    return Answerer()
+    return Answerer(use_chain=True, api_timeout=config.GENERATION_INTERACTIVE_TIMEOUT)
 
 
 @st.cache_resource(show_spinner=False)
@@ -519,20 +519,29 @@ def render_progress(ctx: RepositoryContext) -> str | None:
 # --------------------------------------------------------------------------- #
 # Q&A
 # --------------------------------------------------------------------------- #
-_CITE_RE = re.compile(r"\[([A-Za-z0-9_#\-]+)\]")
+from generation.answerer import _CITATION_RE as _CITE_RE, normalise_citation_brackets
+from guard.reference_validator import resolve_citation_ids
 
 
 def linkify_citations(text: str, chunks: list[dict]) -> str:
     """Replace [chunk_id] with a markdown link to the real GitHub URL."""
     url_by_id = {c["chunk_id"]: c.get("github_url", "") for c in chunks}
-    base_url = {c["chunk_id"].split("#", 1)[0]: c.get("github_url", "") for c in chunks}
 
     def _sub(m):
         cid = m.group(1)
-        url = url_by_id.get(cid) or base_url.get(cid.split("#", 1)[0])
+        ids = resolve_citation_ids(cid, url_by_id)
+        url = url_by_id[ids[0]] if ids else ""
         return f"[`{cid}`]({url})" if url else f"`{cid}`"
 
-    return _CITE_RE.sub(_sub, text)
+    # Source excerpts are literal text: do not rewrite citation-shaped strings
+    # inside fenced code blocks into Markdown links.
+    parts, end = [], 0
+    for block in re.finditer(r'(?m)^(`{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$', text):
+        parts.append(_CITE_RE.sub(_sub, normalise_citation_brackets(text[end:block.start()])))
+        parts.append(block.group())
+        end = block.end()
+    parts.append(_CITE_RE.sub(_sub, normalise_citation_brackets(text[end:])))
+    return ''.join(parts)
 
 
 def _year_out_of_range(question: str, since: str, until: str) -> str | None:
@@ -610,10 +619,10 @@ def _run_qa(ctx, question, since, until) -> None:
     trace: dict = {} if config.ENABLE_METRICS_LOGGING else None
     _q0 = time.perf_counter()
 
-    retriever = _get_retriever(ctx.slug, str(version))
-    answerer = _get_answerer()
-    nli = _get_nli()
     try:
+        retriever = _get_retriever(ctx.slug, str(version))
+        answerer = _get_answerer()
+        nli = _get_nli()
         with st.spinner("Retrieving, answering, and verifying…"):
             pr = query_pipeline.answer_query(
                 retriever, answerer, nli, question, since, until, trace=trace)
@@ -657,6 +666,7 @@ def _run_qa(ctx, question, since, until) -> None:
         "retry_reason": pr.retry_reason,
         "retry_succeeded": pr.retry_succeeded,
         "refusal": pr.refusal,
+        "evidence_only": pr.evidence_only,
         # getattr, not attribute access: Streamlit re-runs app.py on save
         # without reloading imported modules, so a newly-added field can be
         # missing from an in-memory PipelineResult. Degrade, don't crash.
@@ -680,6 +690,7 @@ def _run_qa(ctx, question, since, until) -> None:
         "guard_ms": pr.guard_ms,
         "total_ms": (time.perf_counter() - _q0) * 1000.0,
         "guard_verdict": "pass" if pr.guard_pass else "fail",
+        "evidence_only": pr.evidence_only,
         "guard_reason": query_pipeline.guard_reason(ref_report, nli_report),
         "num_citations": n_cited,
         "num_valid_citations": len(ref_report.valid_citations),
@@ -697,9 +708,10 @@ def _answer_markdown(ans: dict) -> str:
     lines = [
         f"# RepoMind answer — {ans['slug'].replace('_', '/')}",
         "", f"**Question:** {ans['question']}", "", "## Answer", "",
-        ans["text"], "",
+        linkify_citations(ans["text"], ans["chunks"]), "",
         f"- Citations verified: {'yes' if ans['citations_ok'] else 'NO'}",
         f"- Grounded (NLI): {'yes' if ans['grounded'] else 'flagged'}",
+        f"- Source excerpts only: {'yes' if ans.get('evidence_only') else 'no'}",
         f"- Unverified claims: {ans['n_unverified']}", "",
         "## Evidence", "",
     ]
@@ -722,9 +734,11 @@ def _render_answer(ans: dict) -> None:
     # Phase B: an honest refusal after a failed retry — never shown as a
     # verified answer. Show the refusal text and what was retrieved, nothing else.
     if ans.get("refusal"):
+        retry_pill = (_pill('🔁 answer regenerated after guard rejection', 'warn')
+                      if ans.get("retry_attempted") else "")
         st.markdown(
             "<div class='rm-pills'>"
-            f"{_pill('🔁 answer regenerated after guard rejection', 'warn')}"
+            f"{retry_pill}"
             f"{_pill('⚠ could not verify — declined to answer', 'bad')}</div>",
             unsafe_allow_html=True)
         with st.container(border=True):
@@ -747,7 +761,8 @@ def _render_answer(ans: dict) -> None:
     declined = ans.get("declined") and not ans.get("refusal")
 
     with st.container(border=True):
-        st.markdown("#### 🔍 No answer found" if declined else "#### 💬 Answer")
+        st.markdown("#### Source excerpts" if ans.get('evidence_only') else
+                    ("#### 🔍 No answer found" if declined else "#### 💬 Answer"))
         if declined:
             st.caption("The indexed history contains nothing that answers this. "
                        "The evidence below was searched and did not match.")
@@ -759,6 +774,9 @@ def _render_answer(ans: dict) -> None:
         # not about an answer — so it must not be presented as a green tick.
         cite_pill = _pill(f"{len(chunks)} chunks searched, none matched", "neu")
         ground_pill = _pill("✓ declined honestly — no unsupported claim", "warn")
+    elif ans.get("evidence_only"):
+        cite_pill = _pill("Source excerpts from retrieved records", "neu")
+        ground_pill = _pill("Explanation unverified — check the source excerpts", "warn")
     elif ans.get("uncited"):
         # Claims with no citation at all. NLI has nothing to check, so
         # "grounded" would be trivially true here — saying so would be the
@@ -777,7 +795,7 @@ def _render_answer(ans: dict) -> None:
                      "neu" if ans["n_unverified"] == 0 else "warn")
     retry_pill = (_pill("🔁 answer regenerated after guard rejection", "warn")
                   if ans.get("retry_attempted") else "")
-    fallback_pill = (_pill("☁️→💻 cloud unavailable, answered locally", "warn")
+    fallback_pill = (_pill(f"Fallback used: {ans.get('model', 'unknown model')}", "warn")
                      if ans.get("fell_back") else "")
     st.markdown(
         f"<div class='rm-pills'>{fallback_pill}{retry_pill}{cite_pill}"
@@ -804,6 +822,7 @@ def _render_answer(ans: dict) -> None:
         data=_answer_markdown(ans),
         file_name=f"repomind_{ans['slug']}_answer.md",
         mime="text/markdown",
+        on_click="ignore",
     )
 
     with st.expander(f"🔎 Evidence used ({len(chunks)} chunks)"):
@@ -882,8 +901,9 @@ def relationship_graph_section(ctx: RepositoryContext) -> None:
     if n_links == 0:
         return
     with st.expander(f"🕸️ Evolution graph — {n_links} issue↔PR↔commit links"):
-        st.caption("How issues were resolved: which PR closed them, which "
-                   "commits implemented the fix, and which release shipped it.")
+        st.caption("Related issues, PRs and commits. Fix references can come "
+                   "from text; release links indicate the next published "
+                   "release, not verified tag ancestry.")
         # Render a bounded sample, not the whole graph. Unbounded, a large repo
         # produced 100-200 nodes laid out left-to-right, which is unreadable on
         # screen. Say so plainly rather than letting it look like the full picture.
@@ -989,7 +1009,7 @@ def _sidebar() -> None:
         # Show the model that will actually answer, not just the local default.
         if config.api_generation_enabled():
             st.caption(f"Generation · ☁️ `{config.GENERATION_API_MODEL}`")
-            st.caption(f"↳ falls back to `{config.GENERATION_MODEL}` if offline")
+            st.caption(f"↳ API alternatives, then local `{config.GENERATION_MODEL}`")
         else:
             st.caption(f"Generation · 💻 `{config.GENERATION_MODEL}`")
         st.caption(f"Reranker · `{config.RERANKER_MODEL.split('/')[-1]}`")
@@ -997,10 +1017,10 @@ def _sidebar() -> None:
 
         st.divider()
         if config.GITHUB_TOKEN:
-            st.success("GITHUB_TOKEN set — full ingestion enabled.")
+            st.success("GitHub token configured. Access depends on its permissions.")
         else:
             st.warning("No GITHUB_TOKEN — pull requests (GraphQL) are skipped. "
-                       "Add one to `.env` for full ingestion.")
+                       "Add one to `.env` to enable authenticated ingestion.")
 
 
 # --------------------------------------------------------------------------- #
@@ -1059,7 +1079,8 @@ def cross_repo_panel() -> None:
             ok = pr.guard_pass
             st.markdown(
                 "<div class='rm-pills'>"
-                + _pill("✓ grounded" if ok else "⚠ guard flagged",
+                + _pill("Source excerpts only" if pr.evidence_only else
+                        ("✓ grounded" if ok else "⚠ guard flagged"),
                         "ok" if ok else "warn")
                 + "</div>", unsafe_allow_html=True)
 
@@ -1125,6 +1146,10 @@ def render_eval_matrix(results: dict) -> None:
         st.info("No per-category results in this run.")
         return
 
+    if not results.get("provenance"):
+        st.warning("Historical run: predates the corrected guard and evaluation "
+                   "checks. These scores do not measure the current application.")
+
     # Provenance: scores are only comparable across runs using the same models.
     models = results.get("models") or {}
     if models:
@@ -1133,10 +1158,10 @@ def render_eval_matrix(results: dict) -> None:
             f"Produced by generation `{gen}` · judge "
             f"`{models.get('judge_provider','?')}:{models.get('judge_model','?')}`"
         )
-        if gen != config.GENERATION_MODEL:
+        if gen != config.effective_generation_model():
             st.warning(
                 f"This run used generation model `{gen}`, but the app currently "
-                f"answers with `{config.GENERATION_MODEL}`. Scores from different "
+                f"answers with `{config.effective_generation_model()}`. Scores from different "
                 f"models are not directly comparable."
             )
     else:
@@ -1246,6 +1271,8 @@ def main() -> None:
     st.markdown(
         "<div class='rm-hero'><span class='emoji'>🧠</span>"
         "<h1>RepoMind</h1></div>"
+        "<p style='text-align:center;font-size:0.95rem;color:#64748b;margin-top:-0.5rem;'>"
+        "Repository history, explained with cited evidence.</p>"
         "<p class='rm-sub'>Ask why a GitHub repository evolved the way it did — "
         "answers grounded in retrieved commits, PRs, issues, reviews &amp; "
         "releases, and verified before you see them.</p>",
@@ -1323,6 +1350,7 @@ def main() -> None:
     ok, reason = manifest_mod.is_reusable(manifest)
     if not ok and status == "ready":
         st.warning(f"This index is stale ({reason}). Re-index to refresh.")
+        return
     stats_panel(manifest)
     relationship_graph_section(ctx)
     evaluation_panel(ctx, manifest)

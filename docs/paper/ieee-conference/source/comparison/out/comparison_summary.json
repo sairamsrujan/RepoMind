@@ -1,0 +1,122 @@
+{
+  "plain_llm": {
+    "answerable": 215,
+    "shown": 156,
+    "invented_citation": 0,
+    "fictional": 35,
+    "fictional_shown": 23,
+    "median_s": 3.4,
+    "primary": {
+      "supported": 2,
+      "unsupported_shown": 154,
+      "precision": 0.013,
+      "sentences": 209,
+      "unsupported_sentences": 201,
+      "unsupported_sentence_share": 0.962
+    },
+    "secondary": {
+      "supported": 2,
+      "unsupported_shown": 154,
+      "precision": 0.013,
+      "sentences": 209,
+      "unsupported_sentences": 201,
+      "unsupported_sentence_share": 0.962
+    }
+  },
+  "standard_rag": {
+    "answerable": 215,
+    "shown": 186,
+    "invented_citation": 4,
+    "fictional": 35,
+    "fictional_shown": 4,
+    "median_s": 21.3,
+    "primary": {
+      "supported": 51,
+      "unsupported_shown": 135,
+      "precision": 0.274,
+      "sentences": 378,
+      "unsupported_sentences": 194,
+      "unsupported_sentence_share": 0.513
+    },
+    "secondary": {
+      "supported": 37,
+      "unsupported_shown": 149,
+      "precision": 0.199,
+      "sentences": 378,
+      "unsupported_sentences": 257,
+      "unsupported_sentence_share": 0.68
+    }
+  },
+  "baseline": {
+    "answerable": 215,
+    "shown": 30,
+    "invented_citation": 0,
+    "fictional": 32,
+    "fictional_shown": 0,
+    "median_s": 42.7,
+    "primary": {
+      "supported": 22,
+      "unsupported_shown": 8,
+      "precision": 0.733,
+      "sentences": 31,
+      "unsupported_sentences": 8,
+      "unsupported_sentence_share": 0.258
+    },
+    "secondary": {
+      "supported": 13,
+      "unsupported_shown": 17,
+      "precision": 0.433,
+      "sentences": 31,
+      "unsupported_sentences": 17,
+      "unsupported_sentence_share": 0.548
+    }
+  },
+  "repomind_no_guard": {
+    "answerable": 215,
+    "shown": 199,
+    "invented_citation": 7,
+    "fictional": 35,
+    "fictional_shown": 2,
+    "median_s": 54.4,
+    "primary": {
+      "supported": 61,
+      "unsupported_shown": 138,
+      "precision": 0.307,
+      "sentences": 410,
+      "unsupported_sentences": 209,
+      "unsupported_sentence_share": 0.51
+    },
+    "secondary": {
+      "supported": 41,
+      "unsupported_shown": 158,
+      "precision": 0.206,
+      "sentences": 410,
+      "unsupported_sentences": 276,
+      "unsupported_sentence_share": 0.673
+    }
+  },
+  "repomind": {
+    "answerable": 215,
+    "shown": 132,
+    "invented_citation": 0,
+    "fictional": 35,
+    "fictional_shown": 0,
+    "median_s": 54.4,
+    "primary": {
+      "supported": 51,
+      "unsupported_shown": 81,
+      "precision": 0.386,
+      "sentences": 242,
+      "unsupported_sentences": 108,
+      "unsupported_sentence_share": 0.446
+    },
+    "secondary": {
+      "supported": 33,
+      "unsupported_shown": 99,
+      "precision": 0.25,
+      "sentences": 242,
+      "unsupported_sentences": 158,
+      "unsupported_sentence_share": 0.653
+    }
+  }
+}

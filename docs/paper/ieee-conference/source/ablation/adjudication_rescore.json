@@ -1,0 +1,75 @@
+{
+ "_about": "Manual verdicts for run-1 drafts that pass a re-checked guard variant but were not verified in run 1. Same draft text for every variant, so one verdict per question. correct = every claim supported by the cited text and answers the question; partly = a claim distorts or over-extends the source; wrong = contradicted by the source.",
+ "fastapi/fastapi|auto-factual-006": {
+  "verdict": "correct",
+  "note": "Issue #14271 reports the missing Authorize button and padlock and that the security section of openapi.json is omitted in 0.120.3 (the issue says 'it would seem')."
+ },
+ "fastapi/fastapi|auto-factual-008": {
+  "verdict": "partly",
+  "note": "Issue #617: hot reload skips cleanup and exhausted PostgreSQL connections, but the FileLock is the author's own resource, not something 'used for managing database connections'."
+ },
+ "fastapi/fastapi|auto-causal-008": {
+  "verdict": "partly",
+  "note": "Same draft and same distortion as factual-008."
+ },
+ "fastapi/fastapi|auto-causal-003": {
+  "verdict": "partly",
+  "note": "The roadmap says work is alternated with Typer, SQLModel and Asyncer; 'it's all connected' is said of Pydantic, Starlette and Uvicorn, so the stated reason is transferred to other projects."
+ },
+ "pallets/click|auto-causal-001": {
+  "verdict": "correct",
+  "note": "Issue #2986: native ANSI on Windows >= 10 and Colorama's last release in Oct 2022."
+ },
+ "pallets/click|auto-causal-006": {
+  "verdict": "correct",
+  "note": "Issue #3089 proposes Click-generated help and a low-level customizable path, to support standard and advanced users."
+ },
+ "pallets/click|auto-evolution-003": {
+  "verdict": "correct",
+  "note": "Issue #2886: index.rst last because rst files and an md index could not be combined."
+ },
+ "pallets/click|auto-evolution-010": {
+  "verdict": "correct",
+  "note": "PR #3369: start is a cmd.exe built-in, so subprocess.call needs shell=True for non-local URLs."
+ },
+ "psf/black|auto-cross_commit-008": {
+  "verdict": "correct",
+  "note": "PR #4973: continued lines were treated as separate logical units; blib2to3 kept backslash-newlines that CPython removes."
+ },
+ "psf/black|auto-unanswerable-003": {
+  "verdict": "decline",
+  "note": "Draft says the evidence has nothing about the rename; the pipeline displays it as a decline, not a verified answer."
+ },
+ "psf/requests|auto-causal-001": {
+  "verdict": "partly",
+  "note": "PR #7316 records the timeout change but says the root cause is unclear; the stated reason ('a potential issue where None might have led to unexpected behavior') is not in the source."
+ },
+ "psf/requests|auto-causal-004": {
+  "verdict": "correct",
+  "note": "PR #7046: package_data had no effect because the files are not part of the package."
+ },
+ "psf/requests|auto-cross_commit-010": {
+  "verdict": "correct",
+  "note": "Issue #5950 and PR #7246: 'if toReturn:' is False for empty strings; fixed with 'is not None'."
+ },
+ "psf/requests|auto-unanswerable-000": {
+  "verdict": "decline",
+  "note": "Draft says the evidence has nothing about DynamicRetryEnabled."
+ },
+ "pydantic/pydantic|auto-unanswerable-001": {
+  "verdict": "decline",
+  "note": "Draft says the evidence does not explain the (fictional) replacement."
+ },
+ "pydantic/pydantic|auto-factual-005": {
+  "verdict": "correct",
+  "note": "PR #12841: val_json_bytes is the expected input encoding in validation mode, ser_json_bytes the output encoding in serialization mode."
+ },
+ "pydantic/pydantic|auto-factual-012": {
+  "verdict": "correct",
+  "note": "PR #13566 bumps pypa/gh-action-pypi-publish from 1.14.0 to 1.14.1."
+ },
+ "pydantic/pydantic|auto-causal-002": {
+  "verdict": "correct",
+  "note": "PR #12680: discriminator inference did not unwrap RootModel to its inner Literal schema."
+ }
+}

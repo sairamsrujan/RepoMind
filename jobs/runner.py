@@ -65,15 +65,20 @@ class RepoLock:
     def acquire(self) -> "RepoLock":
         self.path.parent.mkdir(parents=True, exist_ok=True)
         if self.path.exists():
-            age = time.time() - self.path.stat().st_mtime
-            if age < self.STALE_SECONDS and self._holder_alive():
+            # A competing creator may not have written its PID yet.
+            initializing = (not self.path.read_text().strip()
+                            and time.time() - self.path.stat().st_mtime < 5)
+            if initializing or self._holder_alive():
                 raise LockError(
                     f"Another ingestion is already running for this repo "
                     f"(lock: {self.path})."
                 )
             # Stale lock -> steal it.
             self.path.unlink(missing_ok=True)
-        fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        try:
+            fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError as exc:
+            raise LockError(f"Another ingestion acquired {self.path}") from exc
         os.write(fd, str(os.getpid()).encode())
         os.close(fd)
         return self
@@ -87,6 +92,8 @@ class RepoLock:
             return False
         try:
             os.kill(pid, 0)
+            return True
+        except PermissionError:
             return True
         except OSError:
             return False
@@ -123,10 +130,19 @@ def run_ingestion(
     try:
         lock.acquire()
     except LockError as exc:
-        _status("failed", str(exc), error=str(exc))
+        # Do not overwrite progress belonging to the active lock holder.
         raise
 
     try:
+        # A checkpoint describes a fixed snapshot. Resuming with today's window
+        # would relabel old data as freshly fetched (or mix different windows).
+        if ctx.checkpoint_path.exists() and ctx.manifest_path.exists():
+            previous = manifest_mod.read_manifest(ctx.manifest_path)
+            coverage = previous.get("coverage", {})
+            if coverage.get("since") and coverage.get("until"):
+                since, until = coverage["since"], coverage["until"]
+                warnings.append("Resuming the saved coverage window. To fetch a new "
+                                "window, remove this index through the UI and index again.")
         # Manifest: mark pending/fetching.
         m = manifest_mod.new_manifest(ref)
         m["coverage"]["since"] = since
@@ -220,6 +236,10 @@ def run_ingestion(
         return m
     except Exception as exc:  # noqa: BLE001 - surface any failure to the UI
         _status("failed", f"Ingestion failed: {exc}", error=str(exc))
+        if ctx.manifest_path.exists():
+            failed = manifest_mod.read_manifest(ctx.manifest_path)
+            failed["status"] = "failed"
+            manifest_mod.write_manifest(ctx.manifest_path, failed)
         raise
     finally:
         lock.release()

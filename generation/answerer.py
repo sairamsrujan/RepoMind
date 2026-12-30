@@ -135,31 +135,23 @@ class GenerationError(RuntimeError):
 class Answerer:
     """Grounded answering via local Ollama, or a hosted model with fallback.
 
-    ``use_chain`` selects between the two very different failure priorities:
-
-    * **Interactive (default, False)** — when cloud generation fails, drop
-      straight to the local model. Each additional cloud attempt costs a full
-      timeout, and HANDOFF.md §3.4 records that stacking provider waits added
-      ~120s to every query before falling back to a model that answers in ~10s.
-      A demo must stay responsive.
-
-    * **Offline evaluation (True)** — latency does not matter, but *provenance*
-      does. A free tier's daily token cap is exhausted after a few dozen
-      questions, and dropping straight to local means most of a long run is
-      answered by a 7B model while the report claims a 70B one. Walking the rest
-      of ``GENERATION_CHAIN`` first keeps the run on comparable cloud models.
+    ``use_chain=True`` tries the configured cloud alternatives before one
+    explicit local fallback. ``api_timeout`` bounds individual interactive
+    waits; the cloud fallback chain also has a total time budget.
     """
 
     def __init__(self, model: str | None = None, host: str | None = None,
-                 use_chain: bool = False):
+                 use_chain: bool = False, api_timeout: float | None = None):
         self.model = model or config.GENERATION_MODEL
         self.host = (host or config.OLLAMA_HOST).rstrip("/")
         self.use_chain = use_chain
+        self.api_timeout = api_timeout or config.GENERATION_API_TIMEOUT
 
     # ------------------------------------------------------------------ #
     # Cloud (OpenAI-compatible) path
     # ------------------------------------------------------------------ #
-    def _chat_api(self, messages: list[dict[str, str]]) -> str:
+    def _chat_api(self, messages: list[dict[str, str]], *, model: str | None = None,
+                  deadline: float | None = None) -> str:
         """Call an OpenAI-compatible chat endpoint. Raises on any failure.
 
         Rate limits (429) are transient, so they are retried with backoff —
@@ -170,7 +162,7 @@ class Answerer:
         """
         url = f"{config.GENERATION_API_BASE_URL.rstrip('/')}/chat/completions"
         payload = {
-            "model": config.GENERATION_API_MODEL,
+            "model": model or config.GENERATION_API_MODEL,
             "messages": messages,
             "temperature": config.GENERATION_TEMPERATURE,
             "max_tokens": config.GENERATION_MAX_TOKENS,
@@ -178,11 +170,15 @@ class Answerer:
         headers = {"Authorization": f"Bearer {config.GENERATION_API_KEY}",
                    "Content-Type": "application/json"}
 
+        deadline = min(deadline, time.monotonic() + self.api_timeout) if deadline is not None else time.monotonic() + self.api_timeout
         last_err = ""
         for attempt in range(config.GENERATION_API_MAX_RETRIES + 1):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
             try:
                 resp = requests.post(url, headers=headers, json=payload,
-                                     timeout=config.GENERATION_API_TIMEOUT)
+                                     timeout=remaining)
             except requests.RequestException as exc:
                 raise GenerationError(f"API request failed: {exc}") from exc
 
@@ -198,6 +194,8 @@ class Answerer:
                     _retry_after_seconds(resp) or
                     config.GENERATION_API_BACKOFF_BASE * (2 ** attempt),
                     config.GENERATION_API_MAX_WAIT)
+                if wait >= deadline - time.monotonic():
+                    break
                 _log.info("Provider busy (%s); retrying in %.1fs "
                           "(attempt %d/%d)", resp.status_code, wait,
                           attempt + 1, config.GENERATION_API_MAX_RETRIES)
@@ -216,7 +214,7 @@ class Answerer:
                 raise GenerationError("API returned an empty completion")
             return text
 
-        raise GenerationError(last_err or "API retries exhausted")
+        raise GenerationError(last_err or "API timeout budget exhausted")
 
     def _chat_ollama(self, messages: list[dict[str, str]]) -> str:
         url = f"{self.host}/api/chat"
@@ -247,24 +245,24 @@ class Answerer:
                                   f"{resp.text[:200]}")
         return resp.json().get("message", {}).get("content", "")
 
-    def _try_alternate_models(self, messages) -> "AnswerResult | None":
+    def _try_alternate_models(self, messages, attempted: set[str],
+                              deadline: float) -> "AnswerResult | None":
         """Retry on the other models in ``GENERATION_ROTATION``.
 
         Free-tier token budgets are per model, so one model being out of daily
         quota says nothing about the next. Returns ``None`` if every alternate
         is also exhausted, leaving the caller to fall back locally.
         """
-        original = config.GENERATION_API_MODEL
         for alt in config.GENERATION_ROTATION:
-            if alt == original:
+            if time.monotonic() >= deadline:
+                break
+            if alt in attempted:
                 continue
+            attempted.add(alt)
             try:
-                config.GENERATION_API_MODEL = alt
-                text = self._chat_api(messages)
+                text = self._chat_api(messages, model=alt, deadline=deadline)
             except Exception:  # noqa: BLE001 - this one is out too; try the next
                 continue
-            finally:
-                config.GENERATION_API_MODEL = original
             if text and text.strip():
                 _log.info("Rotated generation to %s (previous model out of quota)",
                           alt)
@@ -279,12 +277,22 @@ class Answerer:
         chunks: list[dict[str, Any]],
         coverage_since: str = "",
         coverage_until: str = "",
+        *, feedback: str = "",
     ) -> AnswerResult:
         messages = build_messages(question, chunks, coverage_since, coverage_until)
+        if feedback:
+            messages[1]["content"] += (
+                "\nThe previous draft failed verification. Rewrite the answer "
+                "using only the evidence. Cite the implementation record for "
+                "what changed and the issue or PR for its motivation. A feature "
+                "request alone does not prove implementation. Keep each "
+                "sentence self-contained and cite every claim. Feedback:\n"
+                + feedback)
 
         # Cloud first when configured; fall back to local on ANY failure so the
         # app never goes down because a third-party provider did.
         if config.api_generation_enabled():
+            attempted = {config.GENERATION_API_MODEL}
             try:
                 if config.GENERATION_API_THROTTLE:
                     time.sleep(config.GENERATION_API_THROTTLE)
@@ -297,6 +305,7 @@ class Answerer:
                 if not config.GENERATION_API_FALLBACK:
                     raise
                 reason = str(exc)[:200]
+                fallback_deadline = time.monotonic() + config.GENERATION_FALLBACK_BUDGET
                 _log.warning("Cloud generation failed: %s", reason)
 
                 # Quota exhaustion is CHEAP to fail over from: the provider
@@ -305,31 +314,33 @@ class Answerer:
                 # the others are still full — rotating to the next one keeps the
                 # answer on a 70B-class cloud model instead of dropping to the
                 # local 7B. This is safe on the interactive path precisely
-                # because a 429 costs no wall-clock time (contrast HANDOFF 3.4,
-                # which is about *waiting* on a provider, not switching away).
+                # because an immediate quota rejection avoids another timeout.
                 if _is_quota_or_rate_error(exc):
-                    alt = self._try_alternate_models(messages)
+                    alt = self._try_alternate_models(messages, attempted, fallback_deadline)
                     if alt is not None:
                         alt.fallback_reason = reason
                         return alt
 
-                # Offline evaluation only — see the class docstring. The
-                # interactive path skips this entirely and goes straight to
-                # local, because each attempt here costs a full timeout.
                 if self.use_chain:
                     import providers
 
                     prompt = _messages_to_prompt(messages)
-                    for spec in config.GENERATION_CHAIN[1:]:
-                        try:
-                            text, used = providers.chat_chain(
-                                [spec], prompt,
-                                temperature=config.GENERATION_TEMPERATURE)
-                        except Exception:  # noqa: BLE001 - try the next link
+                    cloud_specs = []
+                    primary_url = config.GENERATION_API_BASE_URL.rstrip('/')
+                    for spec in config.GENERATION_CHAIN:
+                        name, model = providers.parse_spec(spec)
+                        if name not in providers.REGISTRY or name == 'ollama':
                             continue
-                        # chat_chain appends ollama itself; only accept a real
-                        # cloud answer here so the local path stays the single
-                        # explicit fallback below.
+                        p = providers.get(name)
+                        if p.base_url.rstrip('/') == primary_url and (model or p.default_model) in attempted:
+                            continue
+                        cloud_specs.append(spec)
+                    try:
+                        text, used = providers.chat_chain(
+                            cloud_specs, prompt, include_local=False,
+                            timeout=self.api_timeout,
+                            max_elapsed=max(0, fallback_deadline - time.monotonic()),
+                            temperature=config.GENERATION_TEMPERATURE)
                         if text.strip() and not used.startswith("ollama"):
                             _log.info("Generation fell through to %s", used)
                             return AnswerResult(
@@ -337,6 +348,8 @@ class Answerer:
                                 cited_chunk_ids=extract_citations(text),
                                 model=used, fell_back=True,
                                 fallback_reason=reason)
+                    except Exception as chain_exc:  # noqa: BLE001 - local is last
+                        _log.info("Cloud alternatives unavailable: %s", str(chain_exc)[:200])
 
                 _log.warning("Using local model")
                 text = self._chat_ollama(messages)

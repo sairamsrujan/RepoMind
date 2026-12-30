@@ -96,7 +96,7 @@
   <text x="1128" y="512" text-anchor="middle" font-size="14.5" font-weight="600" fill="#166534">✓ Verified answer</text>
 
   <rect x="1022" y="550" width="213" height="48" rx="9" fill="#fef2f2" stroke="#dc2626"/>
-  <text x="1128" y="580" text-anchor="middle" font-size="14.5" font-weight="600" fill="#991b1b">✗ Honest refusal</text>
+  <text x="1128" y="580" text-anchor="middle" font-size="14.5" font-weight="600" fill="#991b1b">Evidence / refusal</text>
 
   <line x1="305" y1="540" x2="333" y2="540" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)"/>
   <line x1="573" y1="540" x2="601" y2="540" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#a)"/>
