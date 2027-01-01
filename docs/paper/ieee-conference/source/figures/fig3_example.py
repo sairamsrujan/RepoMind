@@ -24,7 +24,7 @@ for style in ("", " Bold", " Italic"):
 plt.rcParams.update({"font.family": "Times New Roman"})
 
 rows = {(r["project"], r["id"]): r for r in map(json.loads, (SRC / "e2e/run2/e2e.jsonl").read_text().splitlines())}
-ok = rows[("pallets/click", "auto-evolution-010")]
+ok = rows[("fastapi/fastapi", "auto-factual-009")]  # cites PR #14777, merged on 4 Feb 2026
 bad = rows[("psf/requests", "auto-causal-006")]
 assert ok["mode"] == "accepted" and bad["mode"] == "refusal"
 chunks = {json.loads(l)["chunk_id"]: json.loads(l)["text"] for l in
@@ -84,7 +84,7 @@ panel_a = block([
     ("Citation check:", f"passed; {ok['valid_citations'][0]} is among the six retrieved passages.", ""),
     ("NLI check:", f"sentence 1 entailed ({ok_claims[0]['entailment']:.3f}, citation taken from the end of "
                    f"its line); sentence 2 entailed ({ok_claims[1]['entailment']:.3f}).", ""),
-    ("Shown to the user:", "the answer, with a link to PR #3369.", ""),
+    ("Shown to the user:", "the answer, with a link to PR #14777.", ""),
 ], inner)
 con = next(c for c in bad["claims"] if c["status"] == "contradicted")
 panel_b = block([
@@ -120,7 +120,7 @@ def draw(y0, h, title, lines):
         y += LEAD
 
 
-draw(1, hA, "(a) A verified answer (Click)", panel_a)
+draw(1, hA, "(a) A verified answer (FastAPI)", panel_a)
 draw(1 + hA + GAP, hB, "(b) A withheld draft (Requests)", panel_b)
 out = SRC / "figures/fig3_example.png"
 fig.savefig(out, dpi=600, facecolor="white")
