@@ -1,0 +1,37 @@
+{
+  "rows": 250,
+  "generator": [
+    "llama3:latest"
+  ],
+  "drafts": {
+    "answerable": 215,
+    "shown": 209,
+    "supported": 88,
+    "unsupported": 121,
+    "precision": 0.4211,
+    "invented_citation": 17,
+    "fictional": 35,
+    "fictional_shown": 12
+  },
+  "repomind": {
+    "answerable": 215,
+    "shown": 133,
+    "supported": 70,
+    "unsupported": 63,
+    "precision": 0.5263,
+    "invented_citation": 0,
+    "fictional": 35,
+    "fictional_shown": 1
+  },
+  "modes_answerable": {
+    "accepted": 133,
+    "excerpt": 50,
+    "refusal": 32
+  },
+  "modes_fictional": {
+    "accepted": 1,
+    "excerpt": 5,
+    "refusal": 29
+  },
+  "same_outcome": 150
+}

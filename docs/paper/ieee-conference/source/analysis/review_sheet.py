@@ -31,8 +31,8 @@ lines = [f"# Verified answers to check by hand ({run})", "",
          f"{len(acc)} answers were displayed as verified in end-to-end {run}. For each one, read the cited "
          "source text and mark the verdict: **Correct** (the source states this, with the same relation), "
          "**Partly** (some of it is unsupported or overstated), or **Wrong** (the source says something "
-         "different). A preliminary verdict from the drafting assistant is shown under each item; the paper's "
-         f"manual-check counts use those verdicts, so change {adj_file} and rebuild if you disagree. "
+         "different). The verdict given by an AI assistant is shown under each item; the paper's "
+         f"answer labels are those verdicts, so change {adj_file} and rebuild if you disagree. "
          "*Decline* marks a verified text that only says the evidence does not answer the question.", ""]
 for i, r in enumerate(acc, 1):
     ref = datasets[(r["project"], r["id"])]

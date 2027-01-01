@@ -76,3 +76,20 @@ McNemar test of RepoMind against each other system, on "showed an unsupported
 answer" and on "showed a supported answer". No score changed. (2) The logged time
 of run 2 includes the guard, so Table V now gives RepoMind drafts the median of
 total time minus guard time instead of the logged total.
+
+Amendment, 31 Dec 2026, after scoring: (1) `paired_tests.py` adds the difference in
+precision between RepoMind and each other system with a 95% bootstrap interval over the
+215 questions. No score changed. (2) The baseline run was completed with its three missing
+fictional-premise questions (see `e2e/run1/provenance.json`), so its fictional count is now
+out of 35 instead of 32; none of the three was answered.
+
+Amendment, 31 Dec 2026, after scoring: `coverage.py` ranks RepoMind's verified answers by the
+entailment score of their weakest claim and reports precision at lower coverage. It is a
+post-hoc analysis of logged scores, is named as such in the paper, and changed no setting.
+
+Amendment, 1 Jan 2027, after scoring: `breakdown.py` splits the scored answers of the main run by
+"begins with why" against the rest, by question category and by project, and gives the difference in
+precision between the unguarded RepoMind drafts and standard RAG with its 95% bootstrap interval.
+It was added because the overall numbers hide where RepoMind does not help: standard RAG is slightly
+ahead on the 40 causal questions and in the Requests project, and the retrieval alone gives no clear
+gain. The breakdown is post-hoc, is named as such in the paper, and changed no score or setting.

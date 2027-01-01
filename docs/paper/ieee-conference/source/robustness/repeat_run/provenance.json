@@ -1,0 +1,42 @@
+{
+  "source_sha256": {
+    "query_pipeline.py": "056ca4c437d02f0841d517a3dc3d206ab3ddee4f33e66e1717735704b061cc5a",
+    "guard/nli_verifier.py": "4834a48487e2328088ccb25b3c97008e1eb5015c060f926ea78c04d2f6d4316d",
+    "guard/reference_validator.py": "2e35175b3065cca370a9cf7fe4f47e4b2615c7ce27604a3f500a981712fd3152",
+    "generation/answerer.py": "f373497a26296194be791d2489bea6a1f4c7e25cf80ee55cac3c7d8677d777f3",
+    "generation/prompt.py": "fc21229bd6107af5c47f830a4b7ecb771efca463e7f3bde3a76261689aa0c94b",
+    "retrieval/mmr.py": "8618886e7f3dfbb0561e68985ae239473a8bf3a2f555d516fe5050b9161ec37b",
+    "retrieval/reranker.py": "d9d2223b48a0ef0bb839d593215c45ac61adb79505c3526b5427f63075985bfb",
+    "retrieval/retriever.py": "f61bfdc0955f09beb23d82996b7967469d2de059292885026d511b484fd56416",
+    "scripts/demo_check.py": "a8cab1f1b689db6d0ab3325f55c21ca18341b7b61051766cd36f5bed3599713c",
+    "config.py": "efa32557934dade025e9044c139a36e3d3f3b0839d4246fecf1b176e2f98ba07"
+  },
+  "generator": "qwen2.5:7b-instruct",
+  "provider": "ollama",
+  "temperature": 0.1,
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "nli": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+  "torch_device": "cpu",
+  "entail_threshold": 0.5,
+  "contra_threshold": 0.6,
+  "adaptive_retry": false,
+  "graph_expansion": false,
+  "retrieval": {
+    "DENSE_TOP_K": 30,
+    "SPARSE_TOP_K": 30,
+    "RRF_K": 60,
+    "RRF_POOL_SIZE": 40,
+    "MMR_LAMBDA": 0.5,
+    "MMR_TOP_N": 12,
+    "FINAL_TOP_K": 6,
+    "RERANK_POOL_SIZE": 20
+  },
+  "use_mmr": false,
+  "nli_window_chars": 1000,
+  "nli_window_stride": 500,
+  "nli_inherit_line_citations": true,
+  "system_prompt_sha256": "97d43695b64a0a753f784993524b8b41e8499a0ba04cdcf753da40f184575493",
+  "subset": "all",
+  "selection": "every row of the five real-project mixed datasets",
+  "started": "2026-12-31T23:28:43+0530"
+}

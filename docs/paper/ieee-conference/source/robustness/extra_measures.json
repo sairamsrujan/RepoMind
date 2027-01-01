@@ -1,0 +1,24 @@
+{
+  "qwen": {
+    "guard_effect_on_precision": {
+      "mean": 0.07983097304705344,
+      "ci": [
+        0.03744113029827317,
+        0.12381889763779524
+      ]
+    },
+    "verified_answers": 132,
+    "mean_words": 45.53787878787879
+  },
+  "llama3": {
+    "guard_effect_on_precision": {
+      "mean": 0.10526315789473684,
+      "ci": [
+        0.05738209159261787,
+        0.15639097744360897
+      ]
+    },
+    "verified_answers": 133,
+    "mean_words": 30.69924812030075
+  }
+}

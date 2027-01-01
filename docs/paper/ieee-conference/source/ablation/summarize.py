@@ -4,7 +4,7 @@ Inputs (all in ablation/):
   out/candidates_cpu.jsonl      second-stage cache for every question (cache_candidates.py)
   out/guard_rescore_base.jsonl  run-1 drafts re-checked with nli-deberta-v3-base
   out/guard_rescore_large_cpu.jsonl run-1 drafts re-checked with DeBERTa-v3-large (MNLI/FEVER/ANLI/Ling/WANLI), CPU
-  adjudication_rescore.json     manual verdicts for drafts first verified by a new guard variant
+  adjudication_rescore.json     AI-given labels for drafts first verified by a new guard variant
   dev_split.json                the 50 development questions
 Run from the RepoMind root with PYTHONPATH=. (uses query_pipeline.looks_like_declination).
 """

@@ -21,5 +21,6 @@
   "adaptive_retry": false,
   "graph_expansion": false,
   "selection": "every row of the five real-project mixed datasets",
-  "started": "2026-12-17T19:46:29+0530"
+  "started": "2026-12-17T19:46:29+0530",
+  "completion_note": "The local model server stopped before the last three Pydantic questions (auto-unanswerable-004 to 006, all fictional-premise). They were run on 2026-12-31 with the archived first-version code (ablation/v1_code, same SHA-256 hashes as above), the same indexes, models, prompt, temperature and CPU setting (e2e_study.py with use_mmr=True, the first version's fixed behaviour). As a check, the four fictional-premise Pydantic questions already logged were run again: all four retrieved the same six passages and ended in the same refusal. The logged rows were kept."
 }

@@ -1,0 +1,213 @@
+{
+  "begins_with_why": {
+    "yes": {
+      "questions": 171,
+      "standard_rag": {
+        "supported": 30,
+        "shown": 155,
+        "precision": 0.1935483870967742
+      },
+      "repomind_no_guard": {
+        "supported": 35,
+        "shown": 161,
+        "precision": 0.21739130434782608
+      },
+      "repomind": {
+        "supported": 31,
+        "shown": 107,
+        "precision": 0.2897196261682243
+      }
+    },
+    "no": {
+      "questions": 44,
+      "standard_rag": {
+        "supported": 21,
+        "shown": 31,
+        "precision": 0.6774193548387096
+      },
+      "repomind_no_guard": {
+        "supported": 26,
+        "shown": 38,
+        "precision": 0.6842105263157895
+      },
+      "repomind": {
+        "supported": 20,
+        "shown": 25,
+        "precision": 0.8
+      }
+    }
+  },
+  "category": {
+    "causal": {
+      "questions": 40,
+      "standard_rag": {
+        "supported": 12,
+        "shown": 35,
+        "precision": 0.34285714285714286
+      },
+      "repomind_no_guard": {
+        "supported": 10,
+        "shown": 36,
+        "precision": 0.2777777777777778
+      },
+      "repomind": {
+        "supported": 7,
+        "shown": 23,
+        "precision": 0.30434782608695654
+      }
+    },
+    "cross_commit": {
+      "questions": 60,
+      "standard_rag": {
+        "supported": 15,
+        "shown": 58,
+        "precision": 0.25862068965517243
+      },
+      "repomind_no_guard": {
+        "supported": 19,
+        "shown": 58,
+        "precision": 0.3275862068965517
+      },
+      "repomind": {
+        "supported": 16,
+        "shown": 38,
+        "precision": 0.42105263157894735
+      }
+    },
+    "evolution": {
+      "questions": 50,
+      "standard_rag": {
+        "supported": 7,
+        "shown": 43,
+        "precision": 0.16279069767441862
+      },
+      "repomind_no_guard": {
+        "supported": 7,
+        "shown": 48,
+        "precision": 0.14583333333333334
+      },
+      "repomind": {
+        "supported": 6,
+        "shown": 32,
+        "precision": 0.1875
+      }
+    },
+    "factual": {
+      "questions": 65,
+      "standard_rag": {
+        "supported": 17,
+        "shown": 50,
+        "precision": 0.34
+      },
+      "repomind_no_guard": {
+        "supported": 25,
+        "shown": 57,
+        "precision": 0.43859649122807015
+      },
+      "repomind": {
+        "supported": 22,
+        "shown": 39,
+        "precision": 0.5641025641025641
+      }
+    }
+  },
+  "project": {
+    "fastapi/fastapi": {
+      "questions": 43,
+      "standard_rag": {
+        "supported": 11,
+        "shown": 37,
+        "precision": 0.2972972972972973
+      },
+      "repomind_no_guard": {
+        "supported": 14,
+        "shown": 39,
+        "precision": 0.358974358974359
+      },
+      "repomind": {
+        "supported": 10,
+        "shown": 21,
+        "precision": 0.47619047619047616
+      }
+    },
+    "pallets/click": {
+      "questions": 43,
+      "standard_rag": {
+        "supported": 5,
+        "shown": 40,
+        "precision": 0.125
+      },
+      "repomind_no_guard": {
+        "supported": 9,
+        "shown": 43,
+        "precision": 0.20930232558139536
+      },
+      "repomind": {
+        "supported": 8,
+        "shown": 29,
+        "precision": 0.27586206896551724
+      }
+    },
+    "psf/black": {
+      "questions": 43,
+      "standard_rag": {
+        "supported": 11,
+        "shown": 40,
+        "precision": 0.275
+      },
+      "repomind_no_guard": {
+        "supported": 14,
+        "shown": 43,
+        "precision": 0.32558139534883723
+      },
+      "repomind": {
+        "supported": 13,
+        "shown": 28,
+        "precision": 0.4642857142857143
+      }
+    },
+    "psf/requests": {
+      "questions": 43,
+      "standard_rag": {
+        "supported": 14,
+        "shown": 35,
+        "precision": 0.4
+      },
+      "repomind_no_guard": {
+        "supported": 11,
+        "shown": 38,
+        "precision": 0.2894736842105263
+      },
+      "repomind": {
+        "supported": 10,
+        "shown": 28,
+        "precision": 0.35714285714285715
+      }
+    },
+    "pydantic/pydantic": {
+      "questions": 43,
+      "standard_rag": {
+        "supported": 10,
+        "shown": 34,
+        "precision": 0.29411764705882354
+      },
+      "repomind_no_guard": {
+        "supported": 13,
+        "shown": 36,
+        "precision": 0.3611111111111111
+      },
+      "repomind": {
+        "supported": 10,
+        "shown": 26,
+        "precision": 0.38461538461538464
+      }
+    }
+  },
+  "drafts_minus_standard_rag": {
+    "mean": 0.03233911492948616,
+    "ci": [
+      -0.031395031395031414,
+      0.09618404522613067
+    ]
+  }
+}

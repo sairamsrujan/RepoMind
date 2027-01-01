@@ -1,0 +1,9 @@
+{
+  "questions": 250,
+  "same_passages": 250,
+  "same_draft": 92,
+  "same_draft_same_outcome": 92,
+  "same_draft_same_claim_scores": 92,
+  "same_draft_shown_and_scored": 75,
+  "same_draft_same_checker_scores": 75
+}

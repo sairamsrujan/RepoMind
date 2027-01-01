@@ -1,5 +1,5 @@
 {
-  "n": 247,
+  "n": 250,
   "projects": [
     "fastapi/fastapi",
     "pallets/click",
@@ -18,11 +18,11 @@
     }
   },
   "unanswerable": {
-    "n": 32,
+    "n": 35,
     "modes": {
       "accepted": 0,
       "excerpt": 2,
-      "refusal": 30,
+      "refusal": 33,
       "empty": 0,
       "other": 0
     }
@@ -39,11 +39,11 @@
       }
     },
     "unanswerable": {
-      "n": 9,
+      "n": 10,
       "modes": {
         "accepted": 0,
         "excerpt": 2,
-        "refusal": 7,
+        "refusal": 8,
         "empty": 0,
         "other": 0
       }
@@ -61,11 +61,11 @@
       }
     },
     "unanswerable": {
-      "n": 23,
+      "n": 25,
       "modes": {
         "accepted": 0,
         "excerpt": 0,
-        "refusal": 23,
+        "refusal": 25,
         "empty": 0,
         "other": 0
       }
@@ -132,54 +132,54 @@
     }
   },
   "claims": {
-    "total": 499,
+    "total": 509,
     "status": {
-      "uncited": 183,
+      "uncited": 189,
       "contradicted": 23,
-      "unverified": 225,
+      "unverified": 229,
       "entailed": 68
     },
-    "per_answer": 2.020242914979757
+    "per_answer": 2.036
   },
-  "invalid_citation_answers": 11,
+  "invalid_citation_answers": 12,
   "contradiction_answers": 22,
   "rejection_reasons": {
     "contradicted_claims": 22,
-    "uncited_claims": 138,
-    "fabricated_citations": 11,
-    "unverified_claims": 181,
+    "uncited_claims": 141,
+    "fabricated_citations": 12,
+    "unverified_claims": 184,
     "no_citations": 4
   },
   "declined_by_model": 0,
   "unguarded": {
-    "drafts": 247,
-    "fabricated_citation": 11,
+    "drafts": 250,
+    "fabricated_citation": 12,
     "contradicted_claim": 22,
-    "unverified_claim": 181,
-    "uncited_claim": 138,
+    "unverified_claim": 184,
+    "uncited_claim": 141,
     "no_citation": 4,
-    "any_problem": 217,
+    "any_problem": 220,
     "answerable_contradicted_or_fabricated": 26,
-    "contradicted_or_fabricated": 33,
+    "contradicted_or_fabricated": 34,
     "fictional_asserted": 0
   },
   "generation_ms": {
-    "median": 32578.6,
+    "median": 32540.65,
     "p90": 46448.6,
-    "mean": 33448.51255060729
+    "mean": 33381.2036
   },
   "guard_ms": {
-    "median": 1529.8,
+    "median": 1529.4,
     "p90": 2929.0,
-    "mean": 2095.381781376518
+    "mean": 2084.5672
   },
   "total_ms": {
-    "median": 42683.1,
+    "median": 42611.3,
     "p90": 58795.1,
-    "mean": 44069.817813765185
+    "mean": 43975.8928
   },
   "models": {
-    "qwen2.5:7b-instruct": 247
+    "qwen2.5:7b-instruct": 250
   },
   "accepted_unanswerable": []
 }

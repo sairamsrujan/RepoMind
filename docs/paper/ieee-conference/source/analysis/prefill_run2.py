@@ -1,4 +1,4 @@
-"""List run-2 verified answers that still need a manual verdict.
+"""List run-2 verified answers that still need a label.
 
 A run-2 answer whose text is identical to a run-1 draft already judged (in
 analysis/adjudication.json or ablation/adjudication_rescore.json) inherits that

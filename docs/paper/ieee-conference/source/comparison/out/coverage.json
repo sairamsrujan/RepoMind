@@ -1,0 +1,60 @@
+{
+ "sweep": {
+  "0.5": {
+   "verified": 132,
+   "supported": 51,
+   "precision": 0.38636363636363635,
+   "labelled_full": 0.7803030303030303
+  },
+  "0.6": {
+   "verified": 125,
+   "supported": 49,
+   "precision": 0.392,
+   "labelled_full": 0.8
+  },
+  "0.7": {
+   "verified": 123,
+   "supported": 48,
+   "precision": 0.3902439024390244,
+   "labelled_full": 0.8048780487804879
+  },
+  "0.8": {
+   "verified": 113,
+   "supported": 48,
+   "precision": 0.4247787610619469,
+   "labelled_full": 0.8407079646017699
+  },
+  "0.9": {
+   "verified": 108,
+   "supported": 48,
+   "precision": 0.4444444444444444,
+   "labelled_full": 0.8333333333333334
+  },
+  "0.95": {
+   "verified": 101,
+   "supported": 46,
+   "precision": 0.45544554455445546,
+   "labelled_full": 0.8415841584158416
+  },
+  "0.99": {
+   "verified": 85,
+   "supported": 43,
+   "precision": 0.5058823529411764,
+   "labelled_full": 0.8705882352941177
+  }
+ },
+ "equal_coverage": {
+  "answers": 30,
+  "repomind_precision": 0.7166666666666667,
+  "baseline_precision": 0.7333333333333333,
+  "repomind_labelled_full": 0.9166666666666666,
+  "baseline_labelled_full": 0.8333333333333334,
+  "nearby": {
+   "20": 0.783,
+   "25": 0.747,
+   "30": 0.717,
+   "35": 0.686,
+   "40": 0.6
+  }
+ }
+}

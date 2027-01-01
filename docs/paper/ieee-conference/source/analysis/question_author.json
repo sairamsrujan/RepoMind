@@ -1,0 +1,11 @@
+{
+ "note": "own = FastAPI and Click, phrased by the generator itself; other = Requests, Black and Pydantic",
+ "own": {
+  "verified": 50,
+  "n": 86
+ },
+ "other": {
+  "verified": 82,
+  "n": 129
+ }
+}

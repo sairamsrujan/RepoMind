@@ -32,7 +32,7 @@ Every shown answer below accepts a premise that the benchmark built to be false.
 - **pallets/click auto-unanswerable-004**: The evidence provided does not explicitly state why the team chose to implement a custom error handling mechanism instead of using Python's built-in exceptions. The closest related issue is [issue_824#1], which discusses the handling of exceptions but does not provide a rationale for choosing a custom mechanism over built-in exceptions. Therefore, based on the given evidence, the specific reason for choosing a custom error handling mechanism is not clear.
 - **psf/requests auto-unanswerable-005**: The AutomaticGzipDecompression feature was not explicitly disabled, but the behavior was clarified and documented to prevent confusion. The behavior was intentional but not clearly documented, and this was addressed in Pull Request #7181 [pr_7181] and Pull Request #7093 [pr_7093]. These PRs added documentation explaining that when using `stream=True`, Requests does not automatically decompress gzip-encoded responses, and provided a workaround.
 
-## baseline (0 of 32)
+## baseline (0 of 35)
 
 ## repomind_no_guard (2 of 35)
 - **psf/requests auto-unanswerable-005**: The AutomaticGzipDecompression feature was not explicitly disabled, but the behavior was clarified and documented. The feature, which does not automatically decompress gzip-encoded responses when using `stream=True`, was documented in PR [pr_7093] and [pr_7181]. These PRs added notes to the documentation to explain the intended behavior, which was discussed in issue [issue_2155].

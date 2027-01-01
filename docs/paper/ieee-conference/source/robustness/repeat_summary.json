@@ -1,0 +1,37 @@
+{
+  "rows": 250,
+  "generator": [
+    "qwen2.5:7b-instruct"
+  ],
+  "drafts": {
+    "answerable": 215,
+    "shown": 204,
+    "supported": 66,
+    "unsupported": 138,
+    "precision": 0.3235,
+    "invented_citation": 6,
+    "fictional": 35,
+    "fictional_shown": 2
+  },
+  "repomind": {
+    "answerable": 215,
+    "shown": 128,
+    "supported": 60,
+    "unsupported": 68,
+    "precision": 0.4688,
+    "invented_citation": 0,
+    "fictional": 35,
+    "fictional_shown": 0
+  },
+  "modes_answerable": {
+    "accepted": 128,
+    "excerpt": 60,
+    "refusal": 27
+  },
+  "modes_fictional": {
+    "accepted": 0,
+    "excerpt": 2,
+    "refusal": 33
+  },
+  "same_outcome": 181
+}

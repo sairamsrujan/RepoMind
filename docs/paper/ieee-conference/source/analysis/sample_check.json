@@ -1,0 +1,245 @@
+{
+ "n": 30,
+ "people": 1,
+ "same": 23,
+ "kappa": 0.4,
+ "authors": {
+  "correct": 21,
+  "partly": 7,
+  "wrong": 2
+ },
+ "labels": {
+  "correct": 25,
+  "wrong": 2,
+  "partly": 3
+ },
+ "author_full_ci": [
+  0.521,
+  0.833
+ ],
+ "checker": {
+  "accepts_author_full": 12,
+  "author_full": 21,
+  "accepts_other": 1,
+  "other": 9
+ },
+ "sessions": [
+  {
+   "author": 1,
+   "answers": 30,
+   "minutes": 39
+  }
+ ],
+ "rows": [
+  {
+   "key": "pallets/click|auto-factual-015",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "psf/black|auto-evolution-002",
+   "by": 1,
+   "author": "partly",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "pallets/click|auto-factual-002",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "pydantic/pydantic|auto-cross_commit-010",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "pydantic/pydantic|auto-factual-013",
+   "by": 1,
+   "author": "wrong",
+   "label": "wrong",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/black|auto-evolution-010",
+   "by": 1,
+   "author": "partly",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "fastapi/fastapi|auto-evolution-010",
+   "by": 1,
+   "author": "partly",
+   "label": "partly",
+   "checker_supports": false
+  },
+  {
+   "key": "pallets/click|auto-cross_commit-003",
+   "by": 1,
+   "author": "partly",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "pydantic/pydantic|auto-factual-011",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "psf/requests|auto-factual-004",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "psf/black|auto-factual-003",
+   "by": 1,
+   "author": "partly",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "pydantic/pydantic|auto-causal-001",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/requests|auto-factual-003",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "psf/black|auto-factual-009",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/black|auto-cross_commit-008",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "pallets/click|auto-factual-008",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/requests|auto-evolution-008",
+   "by": 1,
+   "author": "partly",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/requests|auto-cross_commit-004",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "pallets/click|auto-cross_commit-012",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "pydantic/pydantic|auto-evolution-009",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "psf/requests|auto-cross_commit-012",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/black|auto-cross_commit-004",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "pydantic/pydantic|auto-cross_commit-005",
+   "by": 1,
+   "author": "correct",
+   "label": "wrong",
+   "checker_supports": true
+  },
+  {
+   "key": "pallets/click|auto-evolution-004",
+   "by": 1,
+   "author": "partly",
+   "label": "partly",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/requests|auto-cross_commit-006",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/black|auto-cross_commit-009",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  },
+  {
+   "key": "pydantic/pydantic|auto-cross_commit-007",
+   "by": 1,
+   "author": "wrong",
+   "label": "partly",
+   "checker_supports": false
+  },
+  {
+   "key": "psf/requests|auto-factual-011",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "psf/black|auto-cross_commit-002",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": true
+  },
+  {
+   "key": "pallets/click|auto-factual-004",
+   "by": 1,
+   "author": "correct",
+   "label": "correct",
+   "checker_supports": false
+  }
+ ]
+}

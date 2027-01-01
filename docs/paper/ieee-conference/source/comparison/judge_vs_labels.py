@@ -1,11 +1,11 @@
 """List the verified answers on which the fact checker and the answer labels disagree.
 
 Reads out/judged.jsonl and the labels in analysis/adjudication*.json (given by an AI assistant) and
-writes out/judge_vs_manual.md: the agreement counts, then every disagreement with
+writes out/judge_vs_labels.md: the agreement counts, then every disagreement with
 the sentence the checker scored lowest. These cases come first
 on the authors' checking pages.
 
-    python comparison/judge_vs_manual.py      (from the source folder)
+    python comparison/judge_vs_labels.py      (from the source folder)
 """
 import json
 from collections import Counter
@@ -43,8 +43,8 @@ def main():
                          f"{'supported' if supported else 'unsupported'}; lowest {low['primary']:.3f}): "
                          f"{low['sentence']}")
         lines.append("")
-    (OUT / "judge_vs_manual.md").write_text("\n".join(lines))
-    (OUT / "judge_vs_manual.json").write_text(json.dumps(summary, indent=2))
+    (OUT / "judge_vs_labels.md").write_text("\n".join(lines))
+    (OUT / "judge_vs_labels.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))
 
 

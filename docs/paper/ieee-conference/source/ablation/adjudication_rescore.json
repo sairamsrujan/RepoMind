@@ -1,5 +1,5 @@
 {
- "_about": "Manual verdicts for run-1 drafts that pass a re-checked guard variant but were not verified in run 1. Same draft text for every variant, so one verdict per question. correct = every claim supported by the cited text and answers the question; partly = a claim distorts or over-extends the source; wrong = contradicted by the source.",
+ "_about": "Verdicts given by an AI assistant for run-1 drafts that pass a re-checked guard variant but were not verified in run 1. Same draft text for every variant, so one verdict per question. correct = every claim supported by the cited text and answers the question; partly = a claim distorts or over-extends the source; wrong = contradicted by the source.",
  "fastapi/fastapi|auto-factual-006": {
   "verdict": "correct",
   "note": "Issue #14271 reports the missing Authorize button and padlock and that the security section of openapi.json is omitted in 0.120.3 (the issue says 'it would seem')."
